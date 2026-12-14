@@ -7,15 +7,17 @@ const L = process.env.L || "http://localhost:3718";
  const c=await b.newContext({viewport:{width:1440,height:900},locale:"nb-NO",ignoreHTTPSErrors:true}); const p=await c.newPage(); const feil=[]; p.on("pageerror",e=>feil.push(e.message)); p.on("console",x=>{if(x.type()==="error")feil.push(x.text())});
  await p.goto(L+"/",{waitUntil:"networkidle"});
  const S=".fs[data-pc]"; const navn=()=>p.locator(S+" .fs-info b").innerText(); const ut={};
+ // Venter til raden står stille. Navnet leses bare da, ellers kan det leses midt i en bevegelse.
+ const ro=async()=>{ let f=null; for(let i=0;i<50;i++){ const x=await p.evaluate((S)=>[...document.querySelectorAll(S+" .fs-kort")].map(k=>k.style.transform).join("|"),S); if(x===f) return; f=x; await p.waitForTimeout(120);} };
  const n0=await navn();
  // 1 går av seg selv
  await p.mouse.move(10,10); await p.waitForTimeout(4700); let n1=await navn(); ut.gaarAvSegSelv = n1!==n0;
- const bane=await p.locator(S+" .fs-bane").boundingBox(); await p.mouse.move(bane.x+bane.width/2, bane.y+bane.height/2); await p.waitForTimeout(4700); { const x=await navn(); ut.gaarOgsaaMedMusOver = x!==n1; n1=x; }
+ const bane=await p.locator(S+" .fs-bane").boundingBox(); await p.mouse.move(bane.x+bane.width/2, bane.y+bane.height/2); await p.waitForTimeout(4700); await ro(); { const x=await navn(); ut.gaarOgsaaMedMusOver = x!==n1; n1=x; }
  // 3 pil høyre / venstre
  await p.locator(S+' .fs-pil[aria-label="Neste kort"]').click(); await p.waitForTimeout(700); const n2=await navn(); ut.pilNeste = n2!==n1;
  await p.locator(S+' .fs-pil[aria-label="Forrige kort"]').click(); await p.waitForTimeout(700); ut.pilForrige = (await navn())===n1;
  // 4 etter bruk venter den litt, og går så videre av seg selv igjen
- await p.mouse.move(10,10); await p.waitForTimeout(4200); ut.venterEtterBruk = (await navn())===n1; await p.waitForTimeout(9000); { const x=await navn(); ut.gaarVidereEtterPause = x!==n1; n1=x; }
+ await p.mouse.move(10,10); await p.waitForTimeout(4200); ut.venterEtterBruk = (await navn())===n1; await p.waitForTimeout(9000); await ro(); { const x=await navn(); ut.gaarVidereEtterPause = x!==n1; n1=x; }
  // 5 piltaster
  await p.locator(S+' .fs-pil[aria-label="Neste kort"]').focus(); await p.keyboard.press("ArrowRight"); await p.waitForTimeout(700); const n3=await navn(); ut.piltastHoyre = n3!==n1; await p.keyboard.press("ArrowLeft"); await p.waitForTimeout(700); ut.piltastVenstre=(await navn())===n1;
  // 6 dra med musa
