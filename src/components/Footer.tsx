@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CookieButton } from "./CookieConsent";
 import { AccountLinks } from "./AccountLinks";
+import { GUIDER_LIVE } from "@/lib/guider";
 
 const COLS = [
   {
@@ -19,6 +20,8 @@ const COLS = [
       ["/selg", "Legg ut kort"],
       ["/annonseloft", "Annonseløft"],
       ["/sporsmal", "Spørsmål og svar"],
+      // Lenken vises først når guidene er publisert
+      ...(GUIDER_LIVE ? [["/guider", "Guider"]] : []),
     ],
   },
   {
