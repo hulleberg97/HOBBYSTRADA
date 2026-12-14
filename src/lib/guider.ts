@@ -9,7 +9,7 @@
  * Tekstene er utkast som ikke er gjennomgått av Låvli ennå. Se dokumentet
  * «Utkast: fire guider til hobbystrada.no» for punktene som skal vurderes.
  */
-export const GUIDER_LIVE = false;
+export const GUIDER_LIVE = true;
 
 export type Blokk =
   | { type: "p"; tekst: string }
