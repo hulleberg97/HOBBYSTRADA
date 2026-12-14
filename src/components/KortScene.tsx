@@ -2,16 +2,29 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeftIcon, ArrowRightIcon, BadgeCheckIcon, CrownIcon, MapPinIcon, PenLineIcon, ShirtIcon, StarIcon } from "lucide-react";
 import { ExampleBadge } from "./ExampleBadge";
 import { Slab } from "./HeroFan";
 import type { KarusellKort } from "./KortKarusell";
 
-/** Hvor ofte scenen går til neste kort av seg selv. Den stopper for godt når noen tar på den, og går ikke hvis besøkende har bedt om mindre bevegelse. */
+/** Hvor ofte scenen går til neste kort av seg selv. På telefon stopper den når noen tar på den, på PC venter den litt og går videre. */
 const NESTE_MS = 3800;
 /** PC: så lenge står raden stille etter at noen har bladd, dratt eller klikket, før den går videre av seg selv. */
 const VENT_PC_MS = 8000;
+/**
+ * Bevegelsen er en dempet fjær: raden trekkes mot kortet den skal til og bremser mykt inn, uten å sprette.
+ * Tallet er hvor stram fjæra er. Høyere tall = raskere. 11 med myk start bruker omtrent 0,8 sekund, 14 omtrent 0,45.
+ * Fjæra tar med seg farten raden allerede har, så det blir ikke noe rykk når du slipper den eller klikker midt i en bevegelse.
+ */
+const STIV_AUTO = 11;
+const STIV_HAND = 14;
+/** Når raden går av seg selv, glir også målet mykt frem (over så mange sekunder), så bevegelsen starter rolig i stedet for brått. */
+const MYK_START_AUTO = 0.11;
+/** Det samme for pilklikk og trykk på et sidekort, men kortere, så det fortsatt kjennes umiddelbart. Gjelder ikke når raden slippes i fart. */
+const MYK_START_HAND = 0.045;
+/** Et sveip som slippes i fart, bæres videre: så mange sekunder av farten legges til før raden velger kortet den lander på. */
+const BAER_FARTEN = 0.16;
 /**
  * BRYTER: false = kortene glir likt hos alle, også når maskinen har «mindre bevegelse» slått på (eierens ønske: PC skal
  * gå slik som telefonen). true = med den innstillingen tones kortene over uten å gli, og piler og klikk bytter uten bevegelse.
@@ -110,6 +123,19 @@ export function KortScene({
   const brukt = useRef(false);
   const igjen = useRef(0);
   const tone = useRef(0);
+  const dim = useRef<(HTMLSpanElement | null)[]>([]);
+  const forrige = useRef<{ skjult: boolean | null; z: string; av: boolean | null; syn: string; dim: string }[]>([]);
+  const aktivNaa = useRef(0);
+  const bredSkjerm = useRef(false);
+  // Fjæra: farten (kort per sekund), kortet raden er på vei til, hvor stram den er, og om den går nå
+  const fart = useRef(0);
+  const maal = useRef(0);
+  const stiv = useRef(STIV_HAND);
+  const folg = useRef(0);
+  const myk = useRef(0);
+  const sist = useRef(0);
+  const gaar = useRef(false);
+  const draRamme = useRef(0);
   /**
    * Noen har tatt på raden. På telefon står den stille etter det. På PC venter den litt og går så videre av seg selv,
    * fordi musa ofte hviler over kortene uten at noen bruker dem.
@@ -122,38 +148,112 @@ export function KortScene({
       brukt.current = false;
     }, VENT_PC_MS);
   };
-  const dra = useRef<{ x: number; y: number; pos: number; sistX: number; tid: number; fart: number; drar: boolean; steg: number } | null>(null);
+  const dra = useRef<{ x: number; y: number; pos: number; sistX: number; tid: number; fart: number; drar: boolean; steg: number; neste: number } | null>(null);
   const dratt = useRef(false);
 
+  /**
+   * Flytter kortene til posisjon «p». Skriver bare det nettleseren kan flytte uten å tegne kortene på nytt
+   * (plassering og gjennomsiktighet), og bare når noe faktisk er endret. Det er dette som holder bevegelsen jevn.
+   */
   const tegn = (p: number) => {
     pos.current = p;
+    const bredt = pc || bredSkjerm.current;
     for (let i = 0; i < plasser; i++) {
       const k = el.current[i];
       if (!k) continue;
-      const s = plass(wrap(i - p, plasser), pc);
+      const d = wrap(i - p, plasser);
+      const f = forrige.current[i] ?? (forrige.current[i] = { skjult: null, z: "", av: null, syn: "", dim: "" });
+      // Kortene utenfor det synlige holdes klare (usynlige), så de er ferdig tegnet når de glir inn.
+      // Bare i en lang rad skjules de som står lengst unna helt, for å spare minne.
+      if (Math.abs(d) > 4.5) {
+        if (f.skjult !== true) {
+          k.style.visibility = "hidden";
+          f.skjult = true;
+        }
+        continue;
+      }
+      const s = plass(d, pc);
+      const synlighet = bredt ? s.bred : s.smal;
       k.style.transform = s.transform;
-      k.style.zIndex = s.zIndex;
-      k.style.setProperty("--dim", s.dim);
-      k.style.setProperty("--o", s.smal);
-      k.style.setProperty("--o2", s.bred);
-      k.style.visibility = s.bred === "0.000" ? "hidden" : "";
-      k.toggleAttribute("data-fjern", s.smal === "0.000");
+      if (f.syn !== synlighet) {
+        // Et kort som ikke skal synes får en ørliten synlighet (0,1 %) i stedet for null. Øyet ser det ikke,
+        // men nettleseren tegner det ferdig på forhånd, så det ikke må tegnes idet det glir inn.
+        k.style.opacity = synlighet === "0.000" ? "0.001" : synlighet;
+        f.syn = synlighet;
+      }
+      if (f.dim !== s.dim) {
+        const lag = dim.current[i];
+        if (lag) lag.style.opacity = s.dim;
+        f.dim = s.dim;
+      }
+      if (f.skjult !== false) {
+        k.style.visibility = "visible";
+        f.skjult = false;
+      }
+      if (f.z !== s.zIndex) {
+        k.style.zIndex = s.zIndex;
+        f.z = s.zIndex;
+      }
+      const av = synlighet === "0.000";
+      if (f.av !== av) {
+        k.style.pointerEvents = av ? "none" : "";
+        k.toggleAttribute("data-fjern", s.smal === "0.000");
+        f.av = av;
+      }
+      // Bare den eldre utgaven uten holder bruker denne (merket på kortet tones bort på sidekortene)
+      if (!holder) k.style.setProperty("--dim", s.dim);
     }
     const naa = mod(Math.round(p), plasser) % n;
-    setAktiv((f) => (f === naa ? f : naa));
+    if (naa !== aktivNaa.current) {
+      aktivNaa.current = naa;
+      setAktiv(naa);
+    }
   };
-  const gaTil = (mal: number, ms = 420, myk = false) => {
+  /** Ett bilde av fjærbevegelsen. Regnes eksakt ut fra tiden som er gått, så den er like jevn på 60 og 120 bilder i sekundet. */
+  const fjaer = (na: number) => {
+    const dt = Math.min(0.034, Math.max(0.001, (na - sist.current) / 1000));
+    sist.current = na;
+    const w = stiv.current;
+    // Punktet fjæra trekker mot. Med myk start glir det gradvis mot målet, ellers står det på målet med en gang.
+    folg.current = myk.current > 0 ? maal.current + (folg.current - maal.current) * Math.exp(-dt / myk.current) : maal.current;
+    const d = pos.current - folg.current;
+    const tmp = (fart.current + w * d) * dt;
+    const e = Math.exp(-w * dt);
+    const ny = folg.current + (d + tmp) * e;
+    fart.current = (fart.current - w * tmp) * e;
+    if (Math.abs(ny - maal.current) < 0.0006 && Math.abs(fart.current) < 0.012 && Math.abs(folg.current - maal.current) < 0.0006) {
+      fart.current = 0;
+      gaar.current = false;
+      return tegn(maal.current);
+    }
+    tegn(ny);
+    ramme.current = requestAnimationFrame(fjaer);
+  };
+  /** Sender raden til kort «mal». Går den allerede, bytter den bare mål og fortsetter med farten den har. */
+  const gaTil = (mal: number, w = STIV_HAND, startfart?: number, mykStart = startfart === undefined ? MYK_START_HAND : 0) => {
+    maal.current = mal;
+    stiv.current = w;
+    myk.current = mykStart;
+    // Fra ro starter punktet fjæra følger der raden står. Midt i en bevegelse fortsetter det derfra det er.
+    if (!gaar.current) folg.current = pos.current;
+    if (startfart !== undefined) fart.current = startfart;
+    if (rolig()) {
+      cancelAnimationFrame(ramme.current);
+      gaar.current = false;
+      fart.current = 0;
+      return tegn(mal);
+    }
+    if (gaar.current) return;
+    if (mal === pos.current && fart.current === 0) return tegn(mal);
+    gaar.current = true;
+    sist.current = performance.now();
+    ramme.current = requestAnimationFrame(fjaer);
+  };
+  /** Stopper raden der den står (noen har tatt tak i den). */
+  const stopp = () => {
     cancelAnimationFrame(ramme.current);
-    const fra = pos.current;
-    if (rolig() || mal === fra) return tegn(mal);
-    const start = performance.now();
-    const steg = (na: number) => {
-      const t = Math.min(1, (na - start) / ms);
-      const e = myk ? (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2) : 1 - Math.pow(1 - t, 3);
-      tegn(fra + (mal - fra) * e);
-      if (t < 1) ramme.current = requestAnimationFrame(steg);
-    };
-    ramme.current = requestAnimationFrame(steg);
+    gaar.current = false;
+    fart.current = 0;
   };
 
   /**
@@ -181,23 +281,111 @@ export function KortScene({
       if (!r || r.width === 0 || r.height === 0 || r.bottom < 0 || r.top > window.innerHeight) return;
       const neste = Math.round(pos.current) + 1;
       if (rolig()) byttRolig(neste);
-      else gaTil(neste, 640, true);
+      else gaTil(neste, STIV_AUTO, undefined, MYK_START_AUTO);
     }, NESTE_MS);
     return () => {
       window.clearInterval(klokke);
       window.clearTimeout(igjen.current);
       window.clearTimeout(tone.current);
       cancelAnimationFrame(ramme.current);
+      cancelAnimationFrame(draRamme.current);
     };
     // gaTil og tegn bruker bare refs, så klokken settes opp én gang
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [plasser]);
 
+  useEffect(() => {
+    // Smal eller bred skjerm avgjør hvor mange sidekort som synes. Følger med når vinduet endrer størrelse.
+    const mq = window.matchMedia("(min-width: 700px)");
+    const oppdater = () => {
+      bredSkjerm.current = mq.matches;
+      forrige.current = [];
+      if (!gaar.current) tegn(pos.current);
+    };
+    oppdater();
+    mq.addEventListener("change", oppdater);
+    // Bildene pakkes ut på forhånd, så et kort ikke må vente på bildet sitt idet det glir inn
+    const r = bane.current?.getBoundingClientRect();
+    if (r && r.width > 0) bane.current?.querySelectorAll("img").forEach((b) => b.decode?.().catch(() => {}));
+    return () => mq.removeEventListener("change", oppdater);
+    // tegn bruker bare refs
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [plasser]);
+
+  // Kortene lages én gang. Når infolinjen bytter tekst midt i en bevegelse, trenger ikke kortene å bli regnet ut på nytt.
+  const kortene = useMemo(
+    () => 
+      Array.from({ length: plasser }, (_, i) => {
+          const x = kort[i % n];
+          const s = plass(wrap(i, plasser), pc);
+          const kopi = i >= n;
+          return (
+            <Link
+              key={i}
+              ref={(a) => {
+                el.current[i] = a;
+              }}
+              href={x.href}
+              prefetch={false}
+              draggable={false}
+              className="fs-kort"
+              aria-label={`${x.navn}, ${x.pris}`}
+              aria-hidden={kopi ? "true" : undefined}
+              tabIndex={kopi ? -1 : undefined}
+              data-fjern={s.smal === "0.000" ? "" : undefined}
+              style={{ transform: s.transform, zIndex: Number(s.zIndex), visibility: s.bred === "0.000" ? "hidden" : undefined, ["--dim" as string]: s.dim, ["--o" as string]: s.smal, ["--o2" as string]: s.bred }}
+              onClick={(e) => {
+                // Et trykk på et sidekort henter det frem. Bare kortet i midten åpner annonsen.
+                const d = wrap(i - pos.current, plasser);
+                if (Math.abs(d) < 0.3) return;
+                e.preventDefault();
+                merkBrukt();
+                gaTil(Math.round(pos.current + d));
+              }}
+              onFocus={() => {
+                // Tastatur: kortet som får fokus hentes frem
+                const d = wrap(i - pos.current, plasser);
+                if (Math.abs(d) >= 0.3 && !dra.current) {
+                  merkBrukt();
+                  gaTil(Math.round(pos.current + d));
+                }
+              }}
+            >
+              {holder && x.l ? (
+                <Slab l={x.l} eager={i === 0} lasting="eager" speil={false} eksMerke={x.visEks !== false} sizes={pc ? "420px" : undefined} />
+              ) : (
+                <>
+                  <Image src={x.src} alt="" {...BILDE} loading="eager" preload={i === 0} fetchPriority={i === 0 ? "high" : "low"} draggable={false} />
+                  {apen && x.eksempel && (
+                    <span className="fs-kortmerke eks-rad">
+                      <ExampleBadge />
+                    </span>
+                  )}
+                </>
+              )}
+              <span
+                ref={(a) => {
+                  dim.current[i] = a;
+                }}
+                className="fs-dim"
+                style={{ opacity: s.dim }}
+                aria-hidden="true"
+              />
+            </Link>
+          );
+        })
+    ,
+    // Klikk og fokus bruker bare refs og funksjoner som ikke endrer seg
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [kort, plasser, pc, holder, apen],
+  );
+
   if (!n) return null;
   const k = kort[aktiv];
   const flytt = (vei: number) => {
     merkBrukt();
-    gaTil(Math.round(pos.current) + vei);
+    // Flere raske klikk etter hverandre teller alle: neste kort regnes fra dit raden er på vei
+    gaTil((gaar.current ? maal.current : Math.round(pos.current)) + vei);
   };
   const infolinje = (
     <Link href={k.href} prefetch={false} className="fs-info">
@@ -297,9 +485,9 @@ export function KortScene({
         className="fs-bane"
         onPointerDown={(e) => {
           if (e.pointerType === "mouse" && e.button !== 0) return;
-          cancelAnimationFrame(ramme.current);
+          stopp();
           const b = el.current[0]?.offsetWidth ?? 150;
-          dra.current = { x: e.clientX, y: e.clientY, pos: pos.current, sistX: e.clientX, tid: e.timeStamp, fart: 0, drar: false, steg: (b * steg) / 100 };
+          dra.current = { x: e.clientX, y: e.clientY, pos: pos.current, sistX: e.clientX, tid: e.timeStamp, fart: 0, drar: false, steg: (b * steg) / 100, neste: pos.current };
           dratt.current = false;
         }}
         onPointerMove={(e) => {
@@ -317,20 +505,40 @@ export function KortScene({
           d.fart = 0.7 * ((e.clientX - d.sistX) / dt) + 0.3 * d.fart;
           d.sistX = e.clientX;
           d.tid = e.timeStamp;
-          tegn(d.pos - dx / d.steg);
+          // Flere musebevegelser kan komme mellom to bilder. Raden tegnes én gang per bilde, med den siste.
+          d.neste = d.pos - dx / d.steg;
+          if (!draRamme.current) {
+            draRamme.current = requestAnimationFrame(() => {
+              draRamme.current = 0;
+              if (dra.current?.drar) tegn(dra.current.neste);
+            });
+          }
         }}
         onPointerUp={(e) => {
           const d = dra.current;
           dra.current = null;
-          if (!d?.drar) return;
-          // Sluppet i fart: raden går ett kort videre i den retningen, ellers til nærmeste kort
-          const fart = e.timeStamp - d.tid < 90 ? d.fart : 0;
-          const mal = Math.abs(fart) > 0.35 ? (fart < 0 ? Math.floor(pos.current) + 1 : Math.ceil(pos.current) - 1) : Math.round(pos.current);
-          gaTil(Math.max(Math.round(d.pos) - 2, Math.min(Math.round(d.pos) + 2, mal)), 380);
+          if (!d?.drar) {
+            // Et trykk midt i en bevegelse stoppet raden: den faller på plass på nærmeste kort
+            if (d && pos.current !== Math.round(pos.current)) gaTil(Math.round(pos.current));
+            return;
+          }
+          cancelAnimationFrame(draRamme.current);
+          draRamme.current = 0;
+          pos.current = d.neste;
+          // Sluppet i fart: raden går ett kort videre i den retningen, ellers til nærmeste kort.
+          // Fjæra starter med farten hånden hadde, så raden fortsetter i ett drag uten rykk.
+          const slipp = e.timeStamp - d.tid < 90 ? d.fart : 0;
+          const startfart = Math.max(-14, Math.min(14, (-slipp * 1000) / d.steg));
+          // Farten bæres litt videre før raden velger kort. Et tydelig sveip går alltid minst ett kort i sveipets retning.
+          let mal = Math.round(pos.current + startfart * BAER_FARTEN);
+          if (Math.abs(slipp) > 0.35) mal = slipp < 0 ? Math.max(mal, Math.floor(pos.current) + 1) : Math.min(mal, Math.ceil(pos.current) - 1);
+          gaTil(Math.max(Math.round(d.pos) - 2, Math.min(Math.round(d.pos) + 2, mal)), STIV_HAND, startfart);
         }}
         onPointerCancel={() => {
           // Nettleseren tok over (siden rulles opp eller ned): raden faller på plass på nærmeste kort
-          if (dra.current?.drar) gaTil(Math.round(pos.current), 300);
+          cancelAnimationFrame(draRamme.current);
+          draRamme.current = 0;
+          if (dra.current?.drar) gaTil(Math.round(pos.current));
           dra.current = null;
         }}
         onClickCapture={(e) => {
@@ -340,57 +548,7 @@ export function KortScene({
           e.stopPropagation();
         }}
       >
-        {Array.from({ length: plasser }, (_, i) => {
-          const x = kort[i % n];
-          const s = plass(wrap(i, plasser), pc);
-          const kopi = i >= n;
-          return (
-            <Link
-              key={i}
-              ref={(a) => {
-                el.current[i] = a;
-              }}
-              href={x.href}
-              prefetch={false}
-              draggable={false}
-              className="fs-kort"
-              aria-label={`${x.navn}, ${x.pris}`}
-              aria-hidden={kopi ? "true" : undefined}
-              tabIndex={kopi ? -1 : undefined}
-              data-fjern={s.smal === "0.000" ? "" : undefined}
-              style={{ transform: s.transform, zIndex: Number(s.zIndex), visibility: s.bred === "0.000" ? "hidden" : undefined, ["--dim" as string]: s.dim, ["--o" as string]: s.smal, ["--o2" as string]: s.bred }}
-              onClick={(e) => {
-                // Et trykk på et sidekort henter det frem. Bare kortet i midten åpner annonsen.
-                const d = wrap(i - pos.current, plasser);
-                if (Math.abs(d) < 0.3) return;
-                e.preventDefault();
-                merkBrukt();
-                gaTil(Math.round(pos.current + d));
-              }}
-              onFocus={() => {
-                // Tastatur: kortet som får fokus hentes frem
-                const d = wrap(i - pos.current, plasser);
-                if (Math.abs(d) >= 0.3 && !dra.current) {
-                  merkBrukt();
-                  gaTil(Math.round(pos.current + d));
-                }
-              }}
-            >
-              {holder && x.l ? (
-                <Slab l={x.l} eager={i === 0} lasting="eager" speil={false} eksMerke={x.visEks !== false} sizes={pc ? "420px" : undefined} />
-              ) : (
-                <>
-                  <Image src={x.src} alt="" {...BILDE} loading="eager" preload={i === 0} fetchPriority={i === 0 ? "high" : "low"} draggable={false} />
-                  {apen && x.eksempel && (
-                    <span className="fs-kortmerke eks-rad">
-                      <ExampleBadge />
-                    </span>
-                  )}
-                </>
-              )}
-            </Link>
-          );
-        })}
+        {kortene}
       </div>
       {pc ? (
         <div className="fs-styr">

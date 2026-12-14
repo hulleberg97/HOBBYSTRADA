@@ -823,9 +823,10 @@ html[data-pill] .mag-rull-ramme .fan-pill { background: rgb(255 255 255 / 0.7) !
 .fs-merke { position: absolute; left: 0; top: 0; z-index: 30; display: inline-flex; }
 .fs-merke .eks-merke { height: 22px; border-radius: 28px 0 10px 0; padding-left: 14px; }
 .fs-bane { position: relative; height: calc(var(--kw) * 1.4 + 44px); touch-action: pan-y; }
-.fs-kort { position: absolute; left: 50%; top: 28px; width: var(--kw); height: calc(var(--kw) * 1.4); margin-left: calc(var(--kw) / -2); border-radius: 14px; opacity: var(--o, 1); will-change: transform; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
+.fs-kort { position: absolute; left: 50%; top: 28px; width: var(--kw); height: calc(var(--kw) * 1.4); margin-left: calc(var(--kw) / -2); border-radius: 14px; opacity: var(--o, 1); will-change: transform, opacity; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
 .fs-kort img { display: block; width: 100%; height: 100%; object-fit: cover; border: 5px solid #fff; border-radius: 14px; background: #e5e9f0; box-shadow: 0 0 0 1px rgb(11 20 38 / 0.16), 0 22px 30px -18px rgb(11 20 38 / 0.65); -webkit-user-drag: none; }
-.fs-kort::after { content: ""; position: absolute; inset: 0; border-radius: 14px; background: #fff; opacity: var(--dim, 0); pointer-events: none; }
+/* Det lyse sløret som demper sidekortene. Eget lag, så nettleseren kan endre styrken uten å tegne kortet på nytt. */
+.fs-dim { position: absolute; inset: 0; border-radius: inherit; background: #fff; opacity: 0; pointer-events: none; will-change: opacity; }
 .fs-info { position: relative; z-index: 2; display: block; margin: 6px 12px 0; padding: 11px 16px 11px; border-radius: 16px; background: #fff; box-shadow: 0 0 0 1px rgb(11 20 38 / 0.08), 0 16px 24px -20px rgb(11 20 38 / 0.5); color: #0b1426; -webkit-tap-highlight-color: transparent; }
 .fs-inn { display: block; animation: fs-inn 0.32s ease both; }
 .fs-rad { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; min-width: 0; }
@@ -862,7 +863,6 @@ html[data-pill] .mag-rull-ramme .fan-pill { background: rgb(255 255 255 / 0.7) !
 .fs[data-holder] .fs-bane { height: calc(var(--kw) * 1.61 + 30px); }
 .fs[data-holder] .fs-kort { height: auto; border-radius: 12px; }
 .fs[data-holder] .fs-kort img { border: 0; border-radius: 0; background: none; box-shadow: none; }
-.fs[data-holder] .fs-kort::after { border-radius: 12px; }
 html .fs .fan-slab { box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.95), inset 0 -4px 6px -2px rgb(100 116 139 / 0.3), 0 0 0 1px rgb(11 20 38 / 0.1), 0 26px 32px -20px rgb(11 20 38 / 0.6) !important; }
 @media (max-height: 700px) { .fs[data-holder] { --kw: clamp(126px, 43vw, 168px); } }
 @media (max-height: 600px) { .fs[data-holder] { --kw: clamp(110px, 37vw, 144px); } }
@@ -906,8 +906,6 @@ html[data-vis="magasin"] .mag:has(.mag-kortscene) .mag-knapper { margin-top: 20p
 .fs[data-pc] .fs-bane:active { cursor: grabbing; }
 .fs[data-pc] .fs-kort { top: 10px; opacity: var(--o2, 1); cursor: pointer; }
 .fs[data-pc] .fs-kort[data-fjern] { pointer-events: auto; }
-.fs[data-pc] .fs-kort::after { transition: opacity 0.2s ease; }
-.fs[data-pc] .fs-kort:hover::after { opacity: calc(var(--dim, 0) * 0.35); }
 .fs[data-pc] .fs-kort:focus-visible { outline: 2px solid #0b1426; outline-offset: 4px; }
 .fs-styr { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 6px; padding-inline: 24px; }
 .fs[data-pc] .fs-styr .fs-info { flex: 0 1 clamp(420px, calc(var(--kw) * 1.7), 580px); min-width: 0; max-width: clamp(420px, calc(var(--kw) * 1.7), 580px); margin: 0; padding: 10px 12px 10px 20px; border-radius: 16px; transition: box-shadow 0.2s ease; }
