@@ -10,6 +10,8 @@ import type { KarusellKort } from "./KortKarusell";
 
 /** Hvor ofte scenen går til neste kort av seg selv. Den stopper for godt når noen tar på den, og går ikke hvis besøkende har bedt om mindre bevegelse. */
 const NESTE_MS = 3800;
+/** PC: så lenge står raden stille etter at noen har bladd, dratt eller klikket, før den går videre av seg selv. */
+const VENT_PC_MS = 8000;
 /** Samme bilde brukes som kort og som fargeskjær i bakgrunnen, så nettleseren henter det bare én gang. */
 const BILDE = { width: 300, height: 420, sizes: "174px" } as const;
 
@@ -73,7 +75,7 @@ function TypeIkon({ type }: { type: string }) {
  */
 /**
  * «pc»: utgaven for PC. Større kort med to synlige på hver side, pilknapper ved siden av infolinjen, piltaster på tastaturet,
- * og raden kan dras med musa. Den står stille mens musa er over.
+ * og raden kan dras med musa. Den går av seg selv hele tiden, med en kort pause etter at noen har bladd.
  */
 export function KortScene({
   kort,
@@ -94,13 +96,25 @@ export function KortScene({
   const minst = pc ? 6 : 4;
   const plasser = n >= minst ? n : n * Math.ceil(minst / Math.max(n, 1));
   const steg = pc ? OPPSETT.pc.steg : OPPSETT.mobil.steg;
-  const over = useRef(false);
   const [aktiv, setAktiv] = useState(0);
   const bane = useRef<HTMLDivElement>(null);
   const el = useRef<(HTMLAnchorElement | null)[]>([]);
   const pos = useRef(0);
   const ramme = useRef(0);
   const brukt = useRef(false);
+  const igjen = useRef(0);
+  /**
+   * Noen har tatt på raden. På telefon står den stille etter det. På PC venter den litt og går så videre av seg selv,
+   * fordi musa ofte hviler over kortene uten at noen bruker dem.
+   */
+  const merkBrukt = () => {
+    brukt.current = true;
+    if (!pc) return;
+    window.clearTimeout(igjen.current);
+    igjen.current = window.setTimeout(() => {
+      brukt.current = false;
+    }, VENT_PC_MS);
+  };
   const dra = useRef<{ x: number; y: number; pos: number; sistX: number; tid: number; fart: number; drar: boolean; steg: number } | null>(null);
   const dratt = useRef(false);
 
@@ -138,7 +152,7 @@ export function KortScene({
   useEffect(() => {
     if (plasser < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const klokke = window.setInterval(() => {
-      if (brukt.current || dra.current || over.current || document.hidden) return;
+      if (brukt.current || dra.current || document.hidden) return;
       // Skjult utgave (telefonutgaven på PC og omvendt) står stille
       if (!bane.current || bane.current.offsetParent === null) return;
       const r = bane.current?.getBoundingClientRect();
@@ -147,6 +161,7 @@ export function KortScene({
     }, NESTE_MS);
     return () => {
       window.clearInterval(klokke);
+      window.clearTimeout(igjen.current);
       cancelAnimationFrame(ramme.current);
     };
     // gaTil og tegn bruker bare refs, så klokken settes opp én gang
@@ -156,7 +171,7 @@ export function KortScene({
   if (!n) return null;
   const k = kort[aktiv];
   const flytt = (vei: number) => {
-    brukt.current = true;
+    merkBrukt();
     gaTil(Math.round(pos.current) + vei);
   };
   const infolinje = (
@@ -227,8 +242,6 @@ export function KortScene({
       data-pc={pc ? "" : undefined}
       aria-roledescription="karusell"
       aria-label="Utvalgte annonser"
-      onPointerEnter={pc ? (e) => void (e.pointerType === "mouse" && (over.current = true)) : undefined}
-      onPointerLeave={pc ? () => void (over.current = false) : undefined}
       onKeyDown={
         pc
           ? (e) => {
@@ -272,7 +285,7 @@ export function KortScene({
             if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(e.clientY - d.y)) return;
             d.drar = true;
             dratt.current = true;
-            brukt.current = true;
+            merkBrukt();
             bane.current?.setPointerCapture?.(e.pointerId);
           }
           const dt = Math.max(1, e.timeStamp - d.tid);
@@ -326,20 +339,20 @@ export function KortScene({
                 const d = wrap(i - pos.current, plasser);
                 if (Math.abs(d) < 0.3) return;
                 e.preventDefault();
-                brukt.current = true;
+                merkBrukt();
                 gaTil(Math.round(pos.current + d));
               }}
               onFocus={() => {
                 // Tastatur: kortet som får fokus hentes frem
                 const d = wrap(i - pos.current, plasser);
                 if (Math.abs(d) >= 0.3 && !dra.current) {
-                  brukt.current = true;
+                  merkBrukt();
                   gaTil(Math.round(pos.current + d));
                 }
               }}
             >
               {holder && x.l ? (
-                <Slab l={x.l} eager={i === 0} lasting="eager" speil={false} eksMerke={x.visEks !== false} sizes={pc ? "250px" : undefined} />
+                <Slab l={x.l} eager={i === 0} lasting="eager" speil={false} eksMerke={x.visEks !== false} sizes={pc ? "380px" : undefined} />
               ) : (
                 <>
                   <Image src={x.src} alt="" {...BILDE} loading="eager" preload={i === 0} fetchPriority={i === 0 ? "high" : "low"} draggable={false} />

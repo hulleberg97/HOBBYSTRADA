@@ -1,7 +1,7 @@
 const { chromium } = require("playwright");
 const L = process.env.L || "http://localhost:3718";
 (async()=>{ const b=await chromium.launch(process.env.L?{proxy:{server:process.env.HTTPS_PROXY}}:{});
- for (const [w,h] of [[1440,900],[1366,768],[1920,1080],[1100,800],[1280,720]]) { const c=await b.newContext({viewport:{width:w,height:h},locale:"nb-NO",ignoreHTTPSErrors:true}); const p=await c.newPage();
+ for (const [w,h] of [[1440,900],[1440,790],[1366,768],[1366,650],[1920,1080],[1100,800],[1280,720]]) { const c=await b.newContext({viewport:{width:w,height:h},locale:"nb-NO",ignoreHTTPSErrors:true}); const p=await c.newPage();
   await p.goto(L+"/",{waitUntil:"networkidle"}); await p.waitForTimeout(400); await p.screenshot({path:`ny-${w}.png`});
   console.log(w,h,JSON.stringify(await p.evaluate(()=>{const m=document.querySelector(".mag").getBoundingClientRect();const i=document.querySelector(".fs[data-pc] .fs-info").getBoundingClientRect();return {luftOver:Math.round(document.querySelector(".mag h1").getBoundingClientRect().y-m.y),luftUnder:Math.round(m.bottom-i.bottom),kortbredde:Math.round(document.querySelector(".fs[data-pc] .fs-kort").getBoundingClientRect().width),infoBunnInnenfor:i.bottom<=innerHeight,over:document.documentElement.scrollWidth>innerWidth}}))); await c.close(); }
  const c=await b.newContext({viewport:{width:1440,height:900},locale:"nb-NO",ignoreHTTPSErrors:true}); const p=await c.newPage(); const feil=[]; p.on("pageerror",e=>feil.push(e.message)); p.on("console",x=>{if(x.type()==="error")feil.push(x.text())});
@@ -9,14 +9,13 @@ const L = process.env.L || "http://localhost:3718";
  const S=".fs[data-pc]"; const navn=()=>p.locator(S+" .fs-info b").innerText(); const ut={};
  const n0=await navn();
  // 1 går av seg selv
- await p.mouse.move(10,10); await p.waitForTimeout(4700); const n1=await navn(); ut.gaarAvSegSelv = n1!==n0;
- // 2 står stille mens musa er over
- const bane=await p.locator(S+" .fs-bane").boundingBox(); await p.mouse.move(bane.x+bane.width/2, bane.y+bane.height/2); await p.waitForTimeout(4700); ut.stillerMedMusOver = (await navn())===n1;
+ await p.mouse.move(10,10); await p.waitForTimeout(4700); let n1=await navn(); ut.gaarAvSegSelv = n1!==n0;
+ const bane=await p.locator(S+" .fs-bane").boundingBox(); await p.mouse.move(bane.x+bane.width/2, bane.y+bane.height/2); await p.waitForTimeout(4700); { const x=await navn(); ut.gaarOgsaaMedMusOver = x!==n1; n1=x; }
  // 3 pil høyre / venstre
  await p.locator(S+' .fs-pil[aria-label="Neste kort"]').click(); await p.waitForTimeout(700); const n2=await navn(); ut.pilNeste = n2!==n1;
  await p.locator(S+' .fs-pil[aria-label="Forrige kort"]').click(); await p.waitForTimeout(700); ut.pilForrige = (await navn())===n1;
- // 4 etter bruk går den ikke videre av seg selv
- await p.mouse.move(10,10); await p.waitForTimeout(4700); ut.stopperEtterBruk = (await navn())===n1;
+ // 4 etter bruk venter den litt, og går så videre av seg selv igjen
+ await p.mouse.move(10,10); await p.waitForTimeout(4200); ut.venterEtterBruk = (await navn())===n1; await p.waitForTimeout(9000); { const x=await navn(); ut.gaarVidereEtterPause = x!==n1; n1=x; }
  // 5 piltaster
  await p.locator(S+' .fs-pil[aria-label="Neste kort"]').focus(); await p.keyboard.press("ArrowRight"); await p.waitForTimeout(700); const n3=await navn(); ut.piltastHoyre = n3!==n1; await p.keyboard.press("ArrowLeft"); await p.waitForTimeout(700); ut.piltastVenstre=(await navn())===n1;
  // 6 dra med musa
