@@ -12,6 +12,12 @@ import type { KarusellKort } from "./KortKarusell";
 const NESTE_MS = 3800;
 /** PC: så lenge står raden stille etter at noen har bladd, dratt eller klikket, før den går videre av seg selv. */
 const VENT_PC_MS = 8000;
+/**
+ * BRYTER: false = kortene glir likt hos alle, også når maskinen har «mindre bevegelse» slått på (eierens ønske: PC skal
+ * gå slik som telefonen). true = med den innstillingen tones kortene over uten å gli, og piler og klikk bytter uten bevegelse.
+ */
+const ROLIG_VED_MINDRE_BEVEGELSE = false as boolean;
+const rolig = () => ROLIG_VED_MINDRE_BEVEGELSE && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 /** Samme bilde brukes som kort og som fargeskjær i bakgrunnen, så nettleseren henter det bare én gang. */
 const BILDE = { width: 300, height: 420, sizes: "174px" } as const;
 
@@ -139,7 +145,7 @@ export function KortScene({
   const gaTil = (mal: number, ms = 420, myk = false) => {
     cancelAnimationFrame(ramme.current);
     const fra = pos.current;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || mal === fra) return tegn(mal);
+    if (rolig() || mal === fra) return tegn(mal);
     const start = performance.now();
     const steg = (na: number) => {
       const t = Math.min(1, (na - start) / ms);
@@ -174,7 +180,7 @@ export function KortScene({
       const r = bane.current?.getBoundingClientRect();
       if (!r || r.width === 0 || r.height === 0 || r.bottom < 0 || r.top > window.innerHeight) return;
       const neste = Math.round(pos.current) + 1;
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) byttRolig(neste);
+      if (rolig()) byttRolig(neste);
       else gaTil(neste, 640, true);
     }, NESTE_MS);
     return () => {
