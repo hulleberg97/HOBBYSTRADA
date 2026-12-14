@@ -919,6 +919,30 @@ html[data-vis="magasin"] .mag:has(.mag-kortscene) .mag-knapper { margin-top: 20p
 .fs-pil { flex: none; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; background: #fff; color: #0b1426; box-shadow: 0 0 0 1px rgb(11 20 38 / 0.14); cursor: pointer; transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease; }
 .fs-pil:hover { background: #0b1426; color: #fff; }
 .fs-pil:active { transform: scale(0.94); }
+/* ── PC (vindu fra 1024 px): overskrift, knapper, infolinje og piler følger samme målestokk som kortene ──
+   --u er én enhet som vokser med vinduet (0,88 % av høyden, aldri mer enn bredden tåler). Alt i toppen er satt i --u,
+   så forholdet mellom knapper og kort er det samme på en liten bærbar og en stor skjerm.
+   Kortbredden er høyden som er igjen: 100svh − (116px + 30,6u), delt på kortets høyde/bredde (1,61). */
+@media (min-width: 1024px) {
+  html[data-vis="magasin"] .mag:has(.mag-kortscene) { --u: clamp(6px, min(0.88svh, 0.72vw), 10px); }
+  html[data-vis="magasin"] .mag:has(.mag-kortscene) .mag-topp { padding-top: var(--u); }
+  html[data-vis="magasin"] .mag:has(.mag-kortscene) .mt-h { font-size: calc(var(--u) * 7.45); line-height: 0.96; }
+  html[data-vis="magasin"] .mag:has(.mag-kortscene) .mag-topp p { margin-top: calc(var(--u) * 1.5); font-size: calc(5px + var(--u) * 1.4); line-height: 1.5; }
+  html[data-vis="magasin"] .mag:has(.mag-kortscene) .mag-knapper { margin-top: calc(var(--u) * 2.3); gap: 10px; }
+  html[data-vis="magasin"] .mag:has(.mag-kortscene) .mag-knapper > a { height: calc(20px + var(--u) * 3.1); padding-inline: calc(10px + var(--u) * 1.55); font-size: calc(6px + var(--u) * 1.05); }
+  html[data-vis="magasin"] .mag:has(.mag-kortscene) .mag-knapper > a svg { width: 1.15em; height: 1.15em; }
+  html[data-vis="magasin"] .mag:has(.mag-kortscene) .mag-kortscene { padding-bottom: calc(var(--u) * 2); }
+  html[data-vis="magasin"] .mag:has(.mag-kortscene) .fs[data-pc] { --kw: clamp(180px, min(calc((100svh - 116px - var(--u) * 30.6) / 1.61), 24vw), 420px); }
+  html[data-vis="magasin"] .mag:has(.mag-kortscene) .fs[data-pc] .fs-bane { height: calc(var(--kw) * 1.61 + var(--u) * 3.5); }
+  html[data-vis="magasin"] .mag:has(.mag-kortscene) .fs[data-pc] .fs-kort { top: calc(var(--u) * 1.25); }
+  html[data-vis="magasin"] .mag:has(.mag-kortscene) .fs-styr { margin-top: calc(var(--u) * 0.75); gap: calc(var(--u) * 1.5); }
+  html[data-vis="magasin"] .mag:has(.mag-kortscene) .fs[data-pc] .fs-styr .fs-info { display: flex; flex-direction: column; justify-content: center; box-sizing: border-box; height: calc(var(--u) * 7.2); padding-block: 0; padding-inline: calc(var(--u) * 2.5) calc(var(--u) * 1.5); border-radius: calc(var(--u) * 2); }
+  html[data-vis="magasin"] .mag:has(.mag-kortscene) .fs[data-pc] .fs-k b { font-size: calc(5px + var(--u) * 1.5); }
+  html[data-vis="magasin"] .mag:has(.mag-kortscene) .fs[data-pc] .fs-k small { font-size: calc(4px + var(--u) * 1.15); }
+  html[data-vis="magasin"] .mag:has(.mag-kortscene) .fs[data-pc] .fs-k strong { font-size: calc(6px + var(--u) * 1.8); }
+  html[data-vis="magasin"] .mag:has(.mag-kortscene) .fs[data-pc] .fs-k i { width: calc(var(--u) * 3.8); height: calc(var(--u) * 3.8); }
+  html[data-vis="magasin"] .mag:has(.mag-kortscene) .fs-pil { width: calc(12px + var(--u) * 4); height: calc(12px + var(--u) * 4); }
+}
 @media (prefers-reduced-motion: reduce) { .fs, .fs-inn { animation: none; } .fs-farge img { transition: none; } }
 /* De aller smaleste telefonene: mindre kortbilde og tekst, så navnet får plass */
 @media (max-width: 359px) { .fk-bilde { width: 104px; } .fk-bilde img { height: 124px; } .fk-tekst { padding: 19px 12px 14px 12px; } .fk-tekst b { font-size: 15.5px; } .fk-tekst strong { font-size: 21px; } }
