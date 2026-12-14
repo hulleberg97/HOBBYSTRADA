@@ -8,8 +8,7 @@ import { KortScene } from "./KortScene";
 import { ListingCard } from "./ListingCard";
 import { EKS_I_KARUSELL, EKS_PA_ANNONSEKORT } from "@/lib/eksempel";
 import { TYPES, hasType } from "@/lib/filters";
-import { formatPrice } from "@/lib/format";
-import { frontpageRow } from "@/lib/frontpage-row";
+import { karusellKort } from "@/lib/karusell";
 import { marketOrder } from "@/lib/listings";
 import type { Listing } from "@/lib/types";
 
@@ -91,24 +90,7 @@ export function MobilForside({ all }: { all: Listing[] }) {
   // Har vi færre enn sju egne kort, går de samme kortene rundt flere ganger i buen
   const buen = TOPP === "bue" && egne.length >= 3 ? Array.from({ length: I_BUEN }, (_, i) => egne[i % Math.min(egne.length, I_BUEN)]) : [];
   // Karusellen øverst viser samme kort som kortraden på PC, i samme rekkefølge: betalt plassering først, så kortene admin har valgt
-  const karusell = (TOPP !== "bue" ? frontpageRow(all) : [])
-    .filter((l) => l.image)
-    .slice(0, I_KARUSELLEN)
-    .map((l) => ({
-      href: `/annonse/${l.slug}`,
-      src: l.image!,
-      navn: l.player,
-      sett: l.set ?? "",
-      pris: formatPrice(l.price),
-      sted: l.location ?? "",
-      // Typen uten «Nummerert» (opplaget står ved siden av), høyst to typer
-      type: l.types.filter((t) => t !== "Nummerert").slice(0, 2).join(" + "),
-      opplag: l.numbered ?? "",
-      eksempel: Boolean(l.isExample) && EKS_I_KARUSELL,
-      visEks: EKS_I_KARUSELL,
-      loft: l.frontpage ? "Toppannonse" : l.featured ? "Fremhevet" : "",
-      l,
-    }));
+  const karusell = TOPP !== "bue" ? karusellKort(all, I_KARUSELLEN, EKS_I_KARUSELL) : [];
   const ord = (tekst: string, start: number) =>
     tekst.split(" ").flatMap((w, i) => [
       i ? " " : null,

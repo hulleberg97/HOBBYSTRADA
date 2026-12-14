@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { ArrowRightIcon, BadgeCheckIcon, CrownIcon, MapPinIcon, PenLineIcon, ShirtIcon, StarIcon } from "lucide-react";
+import { ArrowLeftIcon, ArrowRightIcon, BadgeCheckIcon, CrownIcon, MapPinIcon, PenLineIcon, ShirtIcon, StarIcon } from "lucide-react";
 import { ExampleBadge } from "./ExampleBadge";
 import { Slab } from "./HeroFan";
 import type { KarusellKort } from "./KortKarusell";
@@ -15,26 +15,35 @@ const BILDE = { width: 300, height: 420, sizes: "174px" } as const;
 
 const wrap = (d: number, n: number) => ((((d + n / 2) % n) + n) % n) - n / 2;
 const mod = (i: number, n: number) => ((i % n) + n) % n;
-/** Avstanden mellom to kort, i prosent av kortets bredde. */
-const STEG = 78;
+/**
+ * Oppsettet av raden. «steg» er avstanden fra kortet i midten til nabokortet, og «steg2» videre til neste kort,
+ * begge i prosent av kortets bredde. «s1» og «s2» er hvor mye nabokortet og kortet etter det krymper.
+ * På PC står kortene litt lenger fra hverandre, og to kort på hver side er fullt synlige.
+ */
+const OPPSETT = {
+  mobil: { steg: 78, steg2: 68, s1: 0.24, s2: 0.08, d1: 0.28, d2: 0.16 },
+  pc: { steg: 88, steg2: 74, s1: 0.18, s2: 0.13, d1: 0.16, d2: 0.2 },
+} as const;
 
 /**
  * Hvor et kort står når det er «d» plasser fra midten (d = 0 er kortet som er fremme).
  * Forskyvningen er i prosent av kortets egen bredde, så oppsettet følger kortstørrelsen på alle skjermer.
  */
-function plass(d: number) {
+function plass(d: number, pc = false) {
+  const L = pc ? OPPSETT.pc : OPPSETT.mobil;
   const a = Math.abs(d);
   // Nabokortene står litt inn bak kortet i midten, så hele kortet med rammen synes. Kortene to plasser unna synes bare på brede skjermer.
-  const x = Math.sign(d) * (Math.min(a, 1) * STEG + Math.max(a - 1, 0) * 68);
-  const skala = 1 - 0.24 * Math.min(a, 1) - 0.08 * Math.min(Math.max(a - 1, 0), 1);
+  const x = Math.sign(d) * (Math.min(a, 1) * L.steg + Math.max(a - 1, 0) * L.steg2);
+  const skala = 1 - L.s1 * Math.min(a, 1) - L.s2 * Math.min(Math.max(a - 1, 0), 1);
   // På telefon tones kortene ut etter nabokortet. På brede skjermer (se .fs-kort i globals.css) synes også kortene to plasser unna.
-  const bred = a <= 1 ? 1 : a <= 2 ? 1 - 0.45 * (a - 1) : Math.max(0, 0.55 * (3 - a));
+  // På PC er to kort på hver side helt synlige, og kortet tones bort på vei ut til den tredje plassen.
+  const bred = pc ? (a <= 2 ? 1 : Math.max(0, 3 - a)) : a <= 1 ? 1 : a <= 2 ? 1 - 0.45 * (a - 1) : Math.max(0, 0.55 * (3 - a));
   return {
     transform: `translateX(${x.toFixed(2)}%) scale(${skala.toFixed(4)})`,
     smal: (a <= 1 ? 1 : Math.max(0, 2 - a)).toFixed(3),
     bred: bred.toFixed(3),
     zIndex: String(Math.round(20 - a * 4)),
-    dim: (0.28 * Math.min(a, 1) + 0.16 * Math.min(Math.max(a - 1, 0), 1)).toFixed(3),
+    dim: (L.d1 * Math.min(a, 1) + L.d2 * Math.min(Math.max(a - 1, 0), 1)).toFixed(3),
   };
 }
 
@@ -62,20 +71,30 @@ function TypeIkon({ type }: { type: string }) {
  * «info»: hvor mye feltet under kortene viser. «full»: sett, sted, navn, pris, korttype og opplag.
  * «kompakt»: én smal linje med navn og sett til venstre og pris og pil til høyre. «ren»: som kompakt, uten ramme og pil, midtstilt.
  */
+/**
+ * «pc»: utgaven for PC. Større kort med to synlige på hver side, pilknapper ved siden av infolinjen, piltaster på tastaturet,
+ * og raden kan dras med musa. Den står stille mens musa er over.
+ */
 export function KortScene({
   kort,
   apen = false,
   holder = false,
   info = "full",
+  pc = false,
 }: {
   kort: KarusellKort[];
   apen?: boolean;
   holder?: boolean;
   info?: "full" | "kompakt" | "ren";
+  pc?: boolean;
 }) {
   const n = kort.length;
   // Raden går rundt uten ende. Med færre enn fire kort gjentas de, så det alltid står et kort på hver side.
-  const plasser = n >= 4 ? n : n * Math.ceil(4 / n);
+  // På PC synes to kort på hver side, så der trengs minst seks plasser.
+  const minst = pc ? 6 : 4;
+  const plasser = n >= minst ? n : n * Math.ceil(minst / Math.max(n, 1));
+  const steg = pc ? OPPSETT.pc.steg : OPPSETT.mobil.steg;
+  const over = useRef(false);
   const [aktiv, setAktiv] = useState(0);
   const bane = useRef<HTMLDivElement>(null);
   const el = useRef<(HTMLAnchorElement | null)[]>([]);
@@ -90,7 +109,7 @@ export function KortScene({
     for (let i = 0; i < plasser; i++) {
       const k = el.current[i];
       if (!k) continue;
-      const s = plass(wrap(i - p, plasser));
+      const s = plass(wrap(i - p, plasser), pc);
       k.style.transform = s.transform;
       k.style.zIndex = s.zIndex;
       k.style.setProperty("--dim", s.dim);
@@ -119,7 +138,9 @@ export function KortScene({
   useEffect(() => {
     if (plasser < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const klokke = window.setInterval(() => {
-      if (brukt.current || dra.current || document.hidden) return;
+      if (brukt.current || dra.current || over.current || document.hidden) return;
+      // Skjult utgave (telefonutgaven på PC og omvendt) står stille
+      if (!bane.current || bane.current.offsetParent === null) return;
       const r = bane.current?.getBoundingClientRect();
       if (!r || r.bottom < 0 || r.top > window.innerHeight) return;
       gaTil(Math.round(pos.current) + 1, 640, true);
@@ -134,8 +155,90 @@ export function KortScene({
 
   if (!n) return null;
   const k = kort[aktiv];
+  const flytt = (vei: number) => {
+    brukt.current = true;
+    gaTil(Math.round(pos.current) + vei);
+  };
+  const infolinje = (
+    <Link href={k.href} prefetch={false} className="fs-info">
+      {info === "full" ? (
+        <span key={aktiv} className="fs-inn">
+          <span className="fs-rad">
+            <small>{k.sett}</small>
+            {k.sted && (
+              <em>
+                <MapPinIcon className="h-[13px] w-[13px] shrink-0" strokeWidth={1.9} aria-hidden="true" />
+                {k.sted}
+              </em>
+            )}
+          </span>
+          <span className="fs-rad fs-hoved">
+            <b>{k.navn}</b>
+            <strong>{k.pris}</strong>
+          </span>
+          <span className="fs-rad fs-bunn">
+            <span className="fs-fakta">
+              {(k.type || k.opplag) && (
+                <span className="fk-type">
+                  {k.type && <TypeIkon type={k.type} />}
+                  {k.type && <span>{k.type}</span>}
+                  {k.opplag && <u>{k.type ? `· ${k.opplag}` : `Opplag ${k.opplag}`}</u>}
+                </span>
+              )}
+              {k.loft && (
+                <span title={k.loft} className="inline-flex shrink-0 items-center gap-1 rounded-full bg-accent px-2 py-1 text-[11px] font-semibold text-accent-foreground">
+                  {k.loft === "Toppannonse" && <CrownIcon className="h-3 w-3" aria-hidden="true" />}
+                  Annonseløft
+                </span>
+              )}
+            </span>
+            <i aria-hidden="true">
+              <ArrowRightIcon className="h-4 w-4" />
+            </i>
+          </span>
+        </span>
+      ) : (
+        <span key={aktiv} className="fs-inn fs-k">
+          <b>{k.navn}</b>
+          <small>
+            {k.sett}
+            {/* Betalt plassering merkes alltid (markedsføringsloven § 8) */}
+            {k.loft && (
+              <span title={k.loft} className="fs-k-loft">
+                {k.loft === "Toppannonse" && <CrownIcon className="h-3 w-3" aria-hidden="true" />}
+                Annonseløft
+              </span>
+            )}
+          </small>
+          <strong>{k.pris}</strong>
+          <i aria-hidden="true">
+            <ArrowRightIcon className="h-3.5 w-3.5" />
+          </i>
+        </span>
+      )}
+    </Link>
+  );
   return (
-    <section className="fs" data-apen={apen ? "" : undefined} data-holder={holder ? "" : undefined} data-info={info === "full" ? undefined : info} aria-roledescription="karusell" aria-label="Utvalgte annonser">
+    <section
+      className="fs"
+      data-apen={apen ? "" : undefined}
+      data-holder={holder ? "" : undefined}
+      data-info={info === "full" ? undefined : info}
+      data-pc={pc ? "" : undefined}
+      aria-roledescription="karusell"
+      aria-label="Utvalgte annonser"
+      onPointerEnter={pc ? (e) => void (e.pointerType === "mouse" && (over.current = true)) : undefined}
+      onPointerLeave={pc ? () => void (over.current = false) : undefined}
+      onKeyDown={
+        pc
+          ? (e) => {
+              if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+              e.preventDefault();
+              flytt(e.key === "ArrowLeft" ? -1 : 1);
+            }
+          : undefined
+      }
+    >
       {!apen && (
         <>
           {/* Fargeskjæret: kortet som er fremme ligger uskarpt bak et lyst slør */}
@@ -158,7 +261,7 @@ export function KortScene({
           if (e.pointerType === "mouse" && e.button !== 0) return;
           cancelAnimationFrame(ramme.current);
           const b = el.current[0]?.offsetWidth ?? 150;
-          dra.current = { x: e.clientX, y: e.clientY, pos: pos.current, sistX: e.clientX, tid: e.timeStamp, fart: 0, drar: false, steg: (b * STEG) / 100 };
+          dra.current = { x: e.clientX, y: e.clientY, pos: pos.current, sistX: e.clientX, tid: e.timeStamp, fart: 0, drar: false, steg: (b * steg) / 100 };
           dratt.current = false;
         }}
         onPointerMove={(e) => {
@@ -201,7 +304,7 @@ export function KortScene({
       >
         {Array.from({ length: plasser }, (_, i) => {
           const x = kort[i % n];
-          const s = plass(wrap(i, plasser));
+          const s = plass(wrap(i, plasser), pc);
           const kopi = i >= n;
           return (
             <Link
@@ -236,7 +339,7 @@ export function KortScene({
               }}
             >
               {holder && x.l ? (
-                <Slab l={x.l} eager={i === 0} lasting="eager" speil={false} eksMerke={x.visEks !== false} />
+                <Slab l={x.l} eager={i === 0} lasting="eager" speil={false} eksMerke={x.visEks !== false} sizes={pc ? "250px" : undefined} />
               ) : (
                 <>
                   <Image src={x.src} alt="" {...BILDE} loading="eager" preload={i === 0} fetchPriority={i === 0 ? "high" : "low"} draggable={false} />
@@ -251,63 +354,19 @@ export function KortScene({
           );
         })}
       </div>
-      <Link href={k.href} prefetch={false} className="fs-info">
-        {info === "full" ? (
-          <span key={aktiv} className="fs-inn">
-            <span className="fs-rad">
-              <small>{k.sett}</small>
-              {k.sted && (
-                <em>
-                  <MapPinIcon className="h-[13px] w-[13px] shrink-0" strokeWidth={1.9} aria-hidden="true" />
-                  {k.sted}
-                </em>
-              )}
-            </span>
-            <span className="fs-rad fs-hoved">
-              <b>{k.navn}</b>
-              <strong>{k.pris}</strong>
-            </span>
-            <span className="fs-rad fs-bunn">
-              <span className="fs-fakta">
-                {(k.type || k.opplag) && (
-                  <span className="fk-type">
-                    {k.type && <TypeIkon type={k.type} />}
-                    {k.type && <span>{k.type}</span>}
-                    {k.opplag && <u>{k.type ? `· ${k.opplag}` : `Opplag ${k.opplag}`}</u>}
-                  </span>
-                )}
-                {k.loft && (
-                  <span title={k.loft} className="inline-flex shrink-0 items-center gap-1 rounded-full bg-accent px-2 py-1 text-[11px] font-semibold text-accent-foreground">
-                    {k.loft === "Toppannonse" && <CrownIcon className="h-3 w-3" aria-hidden="true" />}
-                    Annonseløft
-                  </span>
-                )}
-              </span>
-              <i aria-hidden="true">
-                <ArrowRightIcon className="h-4 w-4" />
-              </i>
-            </span>
-          </span>
-        ) : (
-          <span key={aktiv} className="fs-inn fs-k">
-            <b>{k.navn}</b>
-            <small>
-              {k.sett}
-              {/* Betalt plassering merkes alltid (markedsføringsloven § 8) */}
-              {k.loft && (
-                <span title={k.loft} className="fs-k-loft">
-                  {k.loft === "Toppannonse" && <CrownIcon className="h-3 w-3" aria-hidden="true" />}
-                  Annonseløft
-                </span>
-              )}
-            </small>
-            <strong>{k.pris}</strong>
-            <i aria-hidden="true">
-              <ArrowRightIcon className="h-3.5 w-3.5" />
-            </i>
-          </span>
-        )}
-      </Link>
+      {pc ? (
+        <div className="fs-styr">
+          <button type="button" className="fs-pil" aria-label="Forrige kort" onClick={() => flytt(-1)}>
+            <ArrowLeftIcon className="h-5 w-5" aria-hidden="true" />
+          </button>
+          {infolinje}
+          <button type="button" className="fs-pil" aria-label="Neste kort" onClick={() => flytt(1)}>
+            <ArrowRightIcon className="h-5 w-5" aria-hidden="true" />
+          </button>
+        </div>
+      ) : (
+        infolinje
+      )}
     </section>
   );
 }
