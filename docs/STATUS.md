@@ -74,3 +74,13 @@ Les denne først i en ny sesjon. Den oppsummerer hvor prosjektet står, hvordan 
 - Instagram-melding til breakere (uformell).
 - Instagram-karuseller ligger i scratchpad/zip fra tidligere («HOBBYSTRADA - Instagram …»); eieren har ikke valgt chat-variant E/F/G ennå.
 - Tilbakemelding fra kontakt («Ed»): sveip på forsiden (gjort), skrivefeil (venter på skjermbilder), vurdere løftet visuell identitet. Tre retninger (A Samleren, B Stadion, C Chrome) ble vist som bilder 2. nov; eieren har ikke valgt.
+
+## FORSLAG TIL NY OVERSKRIFT OG OPPSETT 14. des (bare skisser, ingenting bygget)
+Eieren ba om forslag til ny overskrift og nytt oppsett for forsiden. Fire skisser er tegnet oppå den ekte
+forsiden (PC 1440×860 og telefon 390×780) med `docs/utkast-forside/overskrift-og-oppsett.js`:
+- A «Der samlere finner *hverandre*» – PC: tekst og knapper til venstre, stor vifte til høyre.
+- B «Finn kortet. Gjør *avtalen*.» – vifta først, overskrift og knapper i én linje under.
+- C «Fotballkortene du *leter* etter» – kategoriene rett under overskriften i stedet for de to knappene.
+- D «*Samlingen* din starter her» – større overskrift, knappene på hver side av infolinjen på PC.
+Anbefalt: C (har «fotballkort» i overskriften, og kategoriene gir en vei inn). Venter på eierens valg.
+Det valgte forslaget bygges som ordentlig utkast på egen gren før noe går live.
