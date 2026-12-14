@@ -100,12 +100,15 @@ export function Slab({
   lasting = "lazy",
   speil = true,
   eksMerke = true,
+  sizes = "(max-width: 640px) 40vw, 200px",
 }: {
   l: Listing;
   eager?: boolean;
   mark?: SlabMark;
   lasting?: "lazy" | "eager";
   speil?: boolean;
+  /** Hvor bredt kortet vises, så nettleseren henter riktig bildestørrelse. */
+  sizes?: string;
   /** Vis merket «Eksempelannonse» nederst på holderen. Styres av bryteren i src/lib/eksempel.ts på forsiden. */
   eksMerke?: boolean;
 }) {
@@ -133,7 +136,7 @@ export function Slab({
             height={560}
             loading={lasting}
             fetchPriority={eager ? "high" : "low"}
-            sizes="(max-width: 640px) 40vw, 200px"
+            sizes={sizes}
             className="h-full w-full object-cover"
           />
         ) : (

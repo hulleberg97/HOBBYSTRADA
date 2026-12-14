@@ -15,6 +15,8 @@ import {
 } from "lucide-react";
 import { Slab } from "@/components/HeroFan";
 import { MagRull } from "@/components/MagRull";
+import { KortScene } from "@/components/KortScene";
+import { karusellKort } from "@/lib/karusell";
 import { MobilForside } from "@/components/MobilForside";
 import { EKS_PA_ANNONSEKORT } from "@/lib/eksempel";
 import { formatPrice } from "@/lib/format";
@@ -27,6 +29,13 @@ import { categoryCounts, getListings, newest } from "@/lib/listings";
 export const revalidate = 60;
 
 export const metadata = { alternates: { canonical: "/" } };
+
+/**
+ * BRYTER for toppen av forsiden på PC.
+ * «rull»: kortraden som glir sakte bortover (slik PC-forsiden var til og med 14. desember).
+ * «scene»: samme karusell som på telefon, tilpasset PC.
+ */
+const PC_TOPP = "scene" as "rull" | "scene";
 
 export default async function Home() {
   const all = await getListings();
@@ -74,31 +83,40 @@ export default async function Home() {
               </div>
             </div>
           </div>
-          {/* Forsideraden glir sakte bortover uten stans (tre kopier, så den aldri får en synlig skjøt). Stopper når musa er over, og kan sveipes på mobil. */}
-          <div className="mag-rull-ramme relative mx-auto w-full max-w-[1320px] select-none overflow-hidden px-6 [touch-action:pan-y] sm:px-8">
-            <MagRull className="mag-rull flex w-max pt-3" aria-label="Flere kort">
-              {[0, 1, 2].flatMap((k) =>
-                fanList.map((l, i) => (
-                  <li key={`${k}-${l.slug}`} data-slug={l.slug} className="relative mr-3 shrink-0 lg:mr-4" aria-hidden={k > 0 ? true : undefined}>
-                    <Link href={`/annonse/${l.slug}`} className="block transition hover:opacity-90" tabIndex={k > 0 ? -1 : undefined}>
-                      <Slab l={l} eager={k === 0 && i < 6} />
-                    </Link>
-                    {/* Liten prislapp under hvert kort, glir med raden */}
-                    <Link
-                      href={`/annonse/${l.slug}`}
-                      tabIndex={-1}
-                      className="pill-hver fan-pill absolute left-1/2 top-full z-10 mt-2 hidden -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-[#f7f5f0] py-1 pl-3 pr-1 text-[12px] font-semibold text-[#0b1426] shadow-[0_8px_24px_-14px_rgb(11_20_38/0.35)] ring-1 ring-inset ring-[#ebe6da]"
-                    >
-                      <span className="text-[#8a6a24]">{formatPrice(l.price)}</span>
-                      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#cfa653]">
-                        <ArrowRightIcon className="h-3 w-3" aria-hidden="true" />
-                      </span>
-                    </Link>
-                  </li>
-                )),
-              )}
-            </MagRull>
-          </div>
+          {PC_TOPP === "scene" ? (
+            // Samme karusell som på telefon, tilpasset PC: større kort, to synlige på hver side, pilknapper og piltaster
+            <div className="mag-kortscene">
+              <KortScene kort={karusellKort(all, 8, true)} apen holder pc info="kompakt" />
+            </div>
+          ) : (
+            <>
+              {/* Forsideraden glir sakte bortover uten stans (tre kopier, så den aldri får en synlig skjøt). Stopper når musa er over, og kan sveipes på mobil. */}
+              <div className="mag-rull-ramme relative mx-auto w-full max-w-[1320px] select-none overflow-hidden px-6 [touch-action:pan-y] sm:px-8">
+                <MagRull className="mag-rull flex w-max pt-3" aria-label="Flere kort">
+                  {[0, 1, 2].flatMap((k) =>
+                    fanList.map((l, i) => (
+                      <li key={`${k}-${l.slug}`} data-slug={l.slug} className="relative mr-3 shrink-0 lg:mr-4" aria-hidden={k > 0 ? true : undefined}>
+                        <Link href={`/annonse/${l.slug}`} className="block transition hover:opacity-90" tabIndex={k > 0 ? -1 : undefined}>
+                          <Slab l={l} eager={k === 0 && i < 6} />
+                        </Link>
+                        {/* Liten prislapp under hvert kort, glir med raden */}
+                        <Link
+                          href={`/annonse/${l.slug}`}
+                          tabIndex={-1}
+                          className="pill-hver fan-pill absolute left-1/2 top-full z-10 mt-2 hidden -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-[#f7f5f0] py-1 pl-3 pr-1 text-[12px] font-semibold text-[#0b1426] shadow-[0_8px_24px_-14px_rgb(11_20_38/0.35)] ring-1 ring-inset ring-[#ebe6da]"
+                        >
+                          <span className="text-[#8a6a24]">{formatPrice(l.price)}</span>
+                          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#cfa653]">
+                            <ArrowRightIcon className="h-3 w-3" aria-hidden="true" />
+                          </span>
+                        </Link>
+                      </li>
+                    )),
+                  )}
+                </MagRull>
+              </div>
+            </>
+          )}
         </section>
       )}
       <section className="kun-pc bg-background">
