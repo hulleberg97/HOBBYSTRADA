@@ -103,6 +103,7 @@ export function KortScene({
   const ramme = useRef(0);
   const brukt = useRef(false);
   const igjen = useRef(0);
+  const tone = useRef(0);
   /**
    * Noen har tatt på raden. På telefon står den stille etter det. På PC venter den litt og går så videre av seg selv,
    * fordi musa ofte hviler over kortene uten at noen bruker dem.
@@ -149,19 +150,37 @@ export function KortScene({
     ramme.current = requestAnimationFrame(steg);
   };
 
+  /**
+   * Bytte uten glidning, for dem som har slått på «mindre bevegelse» på maskinen: raden tones ut, kortene bytter plass
+   * mens den er usynlig, og den tones inn igjen. Vifta går dermed av seg selv hos alle, også med den innstillingen.
+   */
+  const byttRolig = (mal: number) => {
+    const b = bane.current;
+    if (!b) return tegn(mal);
+    window.clearTimeout(tone.current);
+    b.style.transition = "opacity 220ms ease";
+    b.style.opacity = "0";
+    tone.current = window.setTimeout(() => {
+      tegn(mal);
+      b.style.opacity = "";
+    }, 230);
+  };
+
   useEffect(() => {
-    if (plasser < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (plasser < 2) return;
     const klokke = window.setInterval(() => {
       if (brukt.current || dra.current || document.hidden) return;
-      // Skjult utgave (telefonutgaven på PC og omvendt) står stille
-      if (!bane.current || bane.current.offsetParent === null) return;
+      // Skjult utgave (telefonutgaven på PC og omvendt) står stille: den har ingen størrelse på skjermen
       const r = bane.current?.getBoundingClientRect();
-      if (!r || r.bottom < 0 || r.top > window.innerHeight) return;
-      gaTil(Math.round(pos.current) + 1, 640, true);
+      if (!r || r.width === 0 || r.height === 0 || r.bottom < 0 || r.top > window.innerHeight) return;
+      const neste = Math.round(pos.current) + 1;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) byttRolig(neste);
+      else gaTil(neste, 640, true);
     }, NESTE_MS);
     return () => {
       window.clearInterval(klokke);
       window.clearTimeout(igjen.current);
+      window.clearTimeout(tone.current);
       cancelAnimationFrame(ramme.current);
     };
     // gaTil og tegn bruker bare refs, så klokken settes opp én gang
