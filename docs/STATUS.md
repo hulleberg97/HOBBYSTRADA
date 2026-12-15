@@ -244,3 +244,9 @@ Kontroll: `docs/utkast-forside/zoom-piler-telefon.js` (375, 390, 393, 402, 430):
 - Lange navn krymper så de får plass på én linje: `min(ønsket, plass / antall tegn / tegnbredde)`, med nedre grense 6 m (navn) og 5,5 m (sett); under grensen kuttes teksten med «…». `--tegn` settes på `<p>` i `HeroFan.tsx` (Slab).
 - Kortet blir 6 px høyere; luften ned til infolinjen er 20 px (før 26).
 - Kontroll: `docs/utkast-forside/maal-navneplate-telefon.js` (bredder 320–430), berøringstesten og PC-testene bestått lokalt.
+
+## Utkast: holderen lik på PC og telefon (15.12.2026) – gren `utkast-holder-lik`, ikke live
+- Eieren: «Ønsker at utseende skal være likt» (holderen i karusellen på PC og telefon).
+- Navneplaten på PC har fått samme forhold til kortet som på telefon (`.mag .fs[data-pc] .fan-slab > div:first-child …` i `globals.css`): navn 5,2 % av kortbredden (20 px ved 1440 × 900, før 11 px), sett 4,3 %, logo 9,2 %. Lange navn krymper som på telefon.
+- «Eksempelannonse» er fjernet fra holderne i karusellen på PC: ny bryter `EKS_I_KARUSELL_PC = false` i `src/lib/eksempel.ts`. Merket står fortsatt på annonsekortene, annonsesiden, i markedet og i søk. Bør avklares med Låvli.
+- Kontroll: `docs/utkast-forside/sammenlign-holder-pc-telefon.js` (forholdene er like på telefon og sju PC-vinduer), PC-testene, 15 vindusstørrelser og telefontesten bestått lokalt.

@@ -1021,6 +1021,12 @@ html .kun-mobil .tl.tl-tilpasset .tl-h { font-size: calc(var(--m) * var(--h1)); 
 .tl.tl-tilpasset .fan-slab > div:first-child > :first-child { height: calc(var(--m) * 15); }
 .tl.tl-tilpasset .fan-slab > div:first-child p:first-child { font-size: max(calc(var(--m) * 6), min(calc(var(--m) * 8.5), calc(var(--tb) / var(--tegn, 16) / 0.68))); letter-spacing: 0.01em; }
 .tl.tl-tilpasset .fan-slab > div:first-child p:last-child { margin-top: calc(var(--m) * 0.5); font-size: max(calc(var(--m) * 5.5), min(calc(var(--m) * 7), calc(var(--tb) / var(--tegn, 20) / 0.56))); }
+/* Navneplaten på holderen på PC: samme forhold til kortet som på telefon (tallene er telefonmålene delt på kortbredden 163).
+   Fjern disse fire reglene for å få den gamle, mindre teksten tilbake på PC (11 og 10 px). */
+.mag .fs[data-pc] .fan-slab > div:first-child { --tb: calc(var(--kw) * 0.638); gap: calc(var(--kw) * 0.0307); padding: calc(var(--kw) * 0.0337) calc(var(--kw) * 0.0429); }
+.mag .fs[data-pc] .fan-slab > div:first-child > :first-child { height: calc(var(--kw) * 0.092); }
+.mag .fs[data-pc] .fan-slab > div:first-child p:first-child { font-size: max(calc(var(--kw) * 0.0368), min(calc(var(--kw) * 0.0521), calc(var(--tb) / var(--tegn, 16) / 0.68))); letter-spacing: 0.01em; }
+.mag .fs[data-pc] .fan-slab > div:first-child p:last-child { margin-top: calc(var(--kw) * 0.003); font-size: max(calc(var(--kw) * 0.0337), min(calc(var(--kw) * 0.0429), calc(var(--tb) / var(--tegn, 20) / 0.56))); }
 /* Vifta klipper ikke selv i PC-oppsettet (PC og telefon): boksen rundt (.mag-kortscene / .tl-scene) klipper sidene.
    Infolinjen ligger helt nederst i vifta, og Safari på iPhone klippet underkanten av den («overflow-x: clip» + «overflow-y: visible»). */
 .fs[data-apen][data-pc] { overflow: visible; }
