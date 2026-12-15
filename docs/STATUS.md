@@ -214,3 +214,17 @@ Eieren valgte skisse 2 («Samlet kapsel»). Bygget ordentlig for telefon og PC.
   (`target-size` på «Legg ut kort», se avsnittet om tilpasset telefon).
 - Måleskript: `docs/utkast-forside/maal-kapsel.js`.
 Settes live ved å flette grenen inn i main når eieren sier «sett live». Angre etterpå: `STYR = "delt"`.
+
+## LIVE: PILENE OG INFOLINJEN PÅ TELEFON RETTET 15. des
+Eieren avviste kapselen («Ønsker å beholde begge knappene som de er!») og meldte at knappene var uskarpe og skjeve på telefon.
+Grenen `utkast-kapsel` brukes derfor ikke (bryteren `STYR` finnes bare der). Forstørrede skjermbilder viste tre feil i
+raden under vifta på telefon (`.tl.tl-tilpasset`), som nå er rettet i `globals.css`:
+- Venstre pil lå i sonen der kortene tones ut (masken på `.tl-scene`) og var halvveis gjennomsiktig. Masken har nå to lag,
+  og raden nederst (`--stripe`, 56 px ved 390) tones ikke ut.
+- Infolinjen var klippet i bunnen (`.tl-scene` hadde ingen luft under raden). Nå 10 px luft, og toppen har 8 px mindre under.
+  Rammen på infolinjen var 0,5 px (skalert fra PC); nå 1 px som pilene.
+- Raden sto 3 px til venstre for midten av kortet (2 px luft til venstre, 8 til høyre). Nå 5 px på hver side.
+- Mål rundes til hele piksler (partall) med `round()`: piler 28 px, ikon 14 px (står midt i), infolinje 38 px, knappene 30 px.
+  En vanlig verdi står foran hver `round()` for eldre nettlesere.
+De to knappene «Se alle annonser» og «Legg ut kort» var skarpe og er bare rundet til hele piksler i høyden.
+Kontroll: `docs/utkast-forside/zoom-piler-telefon.js` (375, 390, 393, 402, 430): raden står midt under kortet, lik luft på sidene.
