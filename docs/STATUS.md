@@ -145,3 +145,8 @@ Bygget ordentlig bak bryteren `TOPP` i `src/components/MobilForside.tsx`: ny ver
 - «Eksempelannonse» står ikke på holderne på telefon (eierens tidligere valg), ellers likt PC.
 - NB: telefonseksjonen inneholder nå også en `.fs[data-pc]`; testskriptene for PC bruker derfor `.mag .fs[data-pc]`.
 Settes live ved å flette grenen inn i main når eieren sier «sett live». Tilbake til original: `TOPP = "scene"`.
+
+## LIVE: TELEFON HELT LIK PC, NEDSKALERT 15. des
+Eieren sa «sett live» etter å ha fått utkastet med advarsel om liten tekst og små knapper (se avsnittet over).
+Bryteren `TOPP` i `src/components/MobilForside.tsx` står nå på "pc". **Tilbake til original: sett `TOPP = "scene"`**, bygg og legg ut.
+Kjent svakhet som eieren har godtatt: axe `target-size` (knapper 12 px og piler 11 px høye på 390 px bredde).
