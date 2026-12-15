@@ -200,3 +200,17 @@ Fire skisser tegnet oppå forsiden (telefon og PC) med `docs/utkast-forside/knap
 1 Navneplate (mørk blå med gullkant, som platen på kortet), 2 Samlet kapsel (piler og info i én hvit kapsel),
 3 Prisknapp (prisen som mørk knapp med pil), 4 Mørk knapp (som «Se alle annonser», piler som «Legg ut kort»).
 Anbefalt: 1. Venter på eierens valg. Det valgte bygges ordentlig som utkast før noe går live.
+
+## UTKAST: KNAPPENE UNDER VIFTA SOM KAPSEL 15. des (gren `utkast-kapsel`, ikke live)
+Eieren valgte skisse 2 («Samlet kapsel»). Bygget ordentlig for telefon og PC.
+- Ny bryter `STYR` i `src/components/KortScene.tsx`: "kapsel" (utkastet) | "delt" (det som er live). Setter `data-styr="kapsel"` på `.fs` når `pc` er satt.
+- Reglene står i `globals.css` under «Knappene under vifta som én kapsel»: `.fs-styr` er en hvit kapsel med tynn kant og skygge,
+  pilene er grå (#eef1f6) og blir mørke når musa er over, infodelen har ingen egen ramme og får lys grå bakgrunn når musa er over.
+- PC: infodelen har fast bredde (`width`, ikke `flex-basis`: en flex-beholder med `fit-content` regner ikke med `flex-basis`).
+  Kapselen er 635×64 ved 1440×860 (før: rad på 688×54), midtstilt under vifta. Får plass i alle 15 vindusstørrelser.
+- Telefon (tilpasset): kapselen er 195×42 ved 390, pilene 26 px, infodelen 137×36. Raden med kapselen tones ikke lenger ut i
+  kantene (masken på `.tl-scene` har to lag, `--stripe` er høyden på raden), og det er 10 px luft under så skyggen ikke klippes.
+- Tester lokalt: berøringstesten og PC-testen bestått, 0 feil på siden, PC axe 0 brudd. Telefon axe: samme falske funn som før
+  (`target-size` på «Legg ut kort», se avsnittet om tilpasset telefon).
+- Måleskript: `docs/utkast-forside/maal-kapsel.js`.
+Settes live ved å flette grenen inn i main når eieren sier «sett live». Angre etterpå: `STYR = "delt"`.
