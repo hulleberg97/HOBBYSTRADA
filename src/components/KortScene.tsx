@@ -41,6 +41,10 @@ const mod = (i: number, n: number) => ((i % n) + n) % n;
  * begge i prosent av kortets bredde. «s1» og «s2» er hvor mye nabokortet og kortet etter det krymper.
  * På PC står kortene litt lenger fra hverandre, og to kort på hver side er fullt synlige.
  */
+/** BRYTER: knappene under vifta når karusellen har piler (PC-oppsettet, også på telefon).
+ * «delt»: pilene og infolinjen står hver for seg.  «kapsel»: de ligger samlet i én hvit kapsel. */
+const STYR = "kapsel" as "delt" | "kapsel";
+
 const OPPSETT = {
   mobil: { steg: 78, steg2: 68, s1: 0.24, s2: 0.08, d1: 0.28, d2: 0.16 },
   pc: { steg: 88, steg2: 74, s1: 0.18, s2: 0.13, d1: 0.16, d2: 0.2 },
@@ -465,6 +469,7 @@ export function KortScene({
       data-holder={holder ? "" : undefined}
       data-info={info === "full" ? undefined : info}
       data-pc={pc ? "" : undefined}
+      data-styr={pc && STYR === "kapsel" ? "kapsel" : undefined}
       aria-roledescription="karusell"
       aria-label="Utvalgte annonser"
       onKeyDown={

@@ -1021,6 +1021,22 @@ html .kun-mobil .tl.tl-tilpasset .tl-h { font-size: calc(var(--m) * var(--h1)); 
 .tl.tl-tilpasset .fs-k-loft { flex: none; gap: calc(var(--m) * 2); padding: calc(var(--m) * 1) calc(var(--m) * 5); font-size: calc(var(--m) * 7.5); }
 .tl.tl-tilpasset .fs[data-pc] .fs-k i { display: none; }
 .tl.tl-tilpasset .fs-pil { width: calc(var(--m) * 26); height: calc(var(--m) * 26); flex: none; box-shadow: 0 0 0 1px rgb(11 20 38 / 0.14); }
+/* ── Knappene under vifta som én kapsel (bryteren STYR = "kapsel" i KortScene.tsx) ──
+   Pilene og infolinjen ligger i samme hvite, avrundede kapsel. Pilene er grå og blir mørke når musa er over. */
+html .fs[data-styr="kapsel"][data-pc] .fs-styr { gap: 0; width: fit-content; max-width: calc(100% - 32px); margin-inline: auto; padding: 5px; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px rgb(11 20 38 / 0.08), 0 10px 20px -14px rgb(11 20 38 / 0.4); }
+.fs[data-styr="kapsel"][data-pc] .fs-styr .fs-info { flex: 0 1 auto; width: clamp(380px, calc(var(--kw) * 1.5), 540px); max-width: none; background: none; box-shadow: none; border-radius: 999px !important; transition: background 0.15s ease; }
+.fs[data-styr="kapsel"][data-pc] .fs-styr .fs-info:hover { background: #f3f5f9; box-shadow: none; }
+.fs[data-styr="kapsel"][data-pc] .fs-styr .fs-pil { background: #eef1f6; box-shadow: none; }
+.fs[data-styr="kapsel"][data-pc] .fs-styr .fs-pil:hover { background: #0b1426; color: #fff; }
+/* Telefon, alt forstørret likt fra PC */
+html .tl .fs[data-styr="kapsel"][data-pc] .fs-styr { max-width: calc(100% - var(--p) * 32); padding: calc(var(--p) * 5); }
+.tl .fs[data-styr="kapsel"][data-pc] .fs-styr .fs-info { width: calc(var(--p) * 540); }
+/* Telefon, tilpasset: kapselen fyller bredden under kortene. Raden med kapselen tones ikke ut i kantene slik kortene gjør
+   (--stripe er høyden på den raden), og den har litt luft under seg så skyggen ikke klippes. */
+html .tl.tl-tilpasset .fs[data-styr="kapsel"][data-pc] .fs-styr { width: auto; max-width: none; margin-inline: calc(var(--m) * 3) calc(var(--m) * 8); padding: calc(var(--m) * 3); }
+.tl.tl-tilpasset .fs[data-styr="kapsel"][data-pc] .fs-styr .fs-info { flex: 1 1 0; width: auto; height: calc(var(--m) * 36); padding-inline: calc(var(--m) * 8) calc(var(--m) * 6); }
+.tl.tl-tilpasset:has(.fs[data-styr="kapsel"]) { padding-bottom: calc(var(--m) * 6); }
+.tl.tl-tilpasset .tl-scene:has(.fs[data-styr="kapsel"]) { --stripe: calc(var(--m) * 58); padding-bottom: calc(var(--m) * 10); -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 95%, transparent 100%), linear-gradient(#000, #000); mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 95%, transparent 100%), linear-gradient(#000, #000); -webkit-mask-size: 100% calc(100% - var(--stripe)), 100% var(--stripe); mask-size: 100% calc(100% - var(--stripe)), 100% var(--stripe); -webkit-mask-position: top, bottom; mask-position: top, bottom; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
 @media (prefers-reduced-motion: reduce) { .fs, .fs-inn { animation: none; } .fs-farge img { transition: none; } }
 /* De aller smaleste telefonene: mindre kortbilde og tekst, så navnet får plass */
 @media (max-width: 359px) { .fk-bilde { width: 104px; } .fk-bilde img { height: 124px; } .fk-tekst { padding: 19px 12px 14px 12px; } .fk-tekst b { font-size: 15.5px; } .fk-tekst strong { font-size: 21px; } }
