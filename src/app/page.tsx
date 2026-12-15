@@ -36,6 +36,12 @@ export const metadata = { alternates: { canonical: "/" } };
  * «scene»: samme karusell som på telefon, tilpasset PC.
  */
 const PC_TOPP = "scene" as "rull" | "scene";
+/**
+ * BRYTER: oppsettet i toppen av forsiden på PC (gjelder bare når PC_TOPP er «scene», og bare i vinduer fra 1024 px).
+ * «midt»: overskrift, knapper og karusell midtstilt under hverandre.
+ * «delt»: overskrift og knapper til venstre, karusellen til høyre.
+ */
+const PC_OPPSETT = "delt" as "midt" | "delt";
 
 export default async function Home() {
   const all = await getListings();
@@ -62,12 +68,15 @@ export default async function Home() {
       {/* Telefon og nettbrett: søk, faner og annonser med en gang. PC: overskrift og annonserad som før. */}
       <MobilForside all={all} />
       {fanList[0] && (
-        <section className="vis-magasin mag kun-pc flex flex-col justify-between bg-background">
+        <section className={`vis-magasin mag kun-pc flex flex-col justify-between bg-background${PC_TOPP === "scene" && PC_OPPSETT === "delt" ? " mag-delt" : ""}`}>
           <div className="mag-topp mx-auto grid w-full max-w-[1320px] grid-cols-1 items-center gap-6 px-6 pt-6 sm:px-8 lg:grid-cols-[1fr_1.05fr] lg:gap-4 lg:pt-6">
             <div className="relative z-10">
               <div className="mt-d hidden">
                 <h1 className="mt-h font-[family-name:var(--t-sora)] text-[2.4rem] font-extrabold leading-[1.05] tracking-[-0.035em] text-[#0b1426] sm:text-[3.2rem] lg:text-[3.8rem]">
-                  Finn ditt <span className="mt-strek">neste</span> kort
+                  <span className="mag-l">Finn ditt</span>{" "}
+                  <span className="mag-l">
+                    <span className="mt-strek">neste</span> kort
+                  </span>
                 </h1>
                 <p className="mt-3 text-[13px] font-medium text-[#6b655e] sm:text-[15px] lg:text-base">Markedsplass for kjøp og salg av fotballkort.</p>
               </div>
