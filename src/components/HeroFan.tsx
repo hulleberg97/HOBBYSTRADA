@@ -123,8 +123,8 @@ export function Slab({
       <div className="flex items-center gap-[6%] rounded-[6px] bg-[linear-gradient(180deg,#1a2d52,#0c1730)] px-[6%] py-[5%] ring-1 ring-inset ring-[#cfa653]/70">
         <Mark className="h-[20px] w-auto shrink-0 sm:h-[26px]" cards="#f7f3ea" bar="#cfa653" />
         <div className="min-w-0">
-          <p className="truncate text-[9px] font-extrabold uppercase leading-tight text-[#f7f3ea] sm:text-[11px]">{l.player}</p>
-          <p className="truncate text-[8px] font-semibold leading-tight text-[#e2c27a] sm:text-[10px]">{l.set}</p>
+          <p style={{ "--tegn": (l.player ?? "").length || 16 } as React.CSSProperties} className="truncate text-[9px] font-extrabold uppercase leading-tight text-[#f7f3ea] sm:text-[11px]">{l.player}</p>
+          <p style={{ "--tegn": (l.set ?? "").length || 20 } as React.CSSProperties} className="truncate text-[8px] font-semibold leading-tight text-[#e2c27a] sm:text-[10px]">{l.set}</p>
         </div>
       </div>
       <div className="fan-window mt-[5%] aspect-[5/7] overflow-hidden rounded-[4px] bg-[#0d2238] ring-1 ring-black/10">
