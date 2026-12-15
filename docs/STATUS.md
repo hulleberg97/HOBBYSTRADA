@@ -116,3 +116,9 @@ under «PC, delt oppsett» (bare vinduer fra 1024 px; smalere PC-vinduer og tele
 - PC-testen (alle sanne), telefontesten (0 feil) og axe (0 brudd) er kjørt lokalt. Ikke testet i Safari.
 - NB: `justify-items: center` på `.mag-topp` midtstiller også blokk-barn i nyere Chrome; derfor `justify-items: normal` i delt oppsett.
 Settes live ved å flette grenen inn i main når eieren sier «sett live».
+
+## DELT OPPSETT PÅ PC ER LIVE 15. des
+Grenen `utkast-pc-delt` er flettet inn i main. Bryteren `PC_OPPSETT` i `src/app/page.tsx` står på "delt".
+Eieren ba om mulighet til å gå tilbake: sett bryteren til "midt" (originalen, midtstilt overskrift over karusellen),
+bygg og push. Begge stillingene er bygget og målt før publisering (original: 15 av 15 vinduer, h1 59 px og kort 336 px
+på 1440×900, som før). Sier eieren «bytt tilbake på PC» eller «tilbake til original», er det denne bryteren.
