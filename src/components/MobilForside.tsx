@@ -49,6 +49,10 @@ const IKON: Record<string, React.ReactNode> = {
 const TOPP = "pc" as "flis" | "bue" | "scene" | "pc";
 /** PC-toppen på telefon viser like mange kort som på PC */
 const I_KARUSELLEN_PC = 8;
+/** BRYTER: størrelsene i toppen når TOPP er «pc».
+ * «lik»: alt forstørret likt fra PC (variabelen --k i globals.css).
+ * «tilpasset»: samme oppsett, men teksten, knappene, pilene og infolinjen har størrelser som passer en telefon. */
+const TL_STORRELSE = "tilpasset" as "lik" | "tilpasset";
 /** Infofeltet under scenen: «full» (sett, sted, navn, pris, type og opplag), «kompakt» (smal linje med ramme) eller «ren» (uten ramme, midtstilt). */
 const INFO = "kompakt" as "full" | "kompakt" | "ren";
 
@@ -107,7 +111,7 @@ export function MobilForside({ all }: { all: Listing[] }) {
     <section className="kun-mobil pb-2">
       {TOPP === "pc" ? (
         // Helt lik toppen på PC, skalert ned til skjermbredden: overskrift og knapper til venstre, karusellen med piler til høyre
-        <div className="tl">
+        <div className={TL_STORRELSE === "tilpasset" ? "tl tl-tilpasset" : "tl"}>
           <div className="tl-tekst">
             <h1 className="tl-h mt-h">
               <span>Finn ditt</span>{" "}
@@ -126,7 +130,7 @@ export function MobilForside({ all }: { all: Listing[] }) {
               </Link>
             </div>
           </div>
-          <div className="tl-scene">{karusell.length > 0 && <KortScene kort={karusell} apen holder pc info="kompakt" />}</div>
+          <div className="tl-scene">{karusell.length > 0 && <KortScene kort={karusell} apen holder pc ettSidekort info="kompakt" />}</div>
         </div>
       ) : (
         <>

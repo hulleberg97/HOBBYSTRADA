@@ -102,12 +102,16 @@ export function KortScene({
   holder = false,
   info = "full",
   pc = false,
+  ettSidekort = false,
 }: {
   kort: KarusellKort[];
   apen?: boolean;
   holder?: boolean;
   info?: "full" | "kompakt" | "ren";
   pc?: boolean;
+  /** Sett når det bare er plass til ett kort på hver side (PC-oppsettet på telefon). Kortene lenger ut ligger da utenfor
+   *  det synlige, og tas ut av tastaturrekkefølgen og skjermleseren (inert) til de kommer inn. De er fortsatt tegnet. */
+  ettSidekort?: boolean;
 }) {
   const n = kort.length;
   // Raden går rundt uten ende. Med færre enn fire kort gjentas de, så det alltid står et kort på hver side.
@@ -124,7 +128,7 @@ export function KortScene({
   const igjen = useRef(0);
   const tone = useRef(0);
   const dim = useRef<(HTMLSpanElement | null)[]>([]);
-  const forrige = useRef<{ skjult: boolean | null; z: string; av: boolean | null; syn: string; dim: string }[]>([]);
+  const forrige = useRef<{ skjult: boolean | null; z: string; av: boolean | null; fjern: boolean | null; syn: string; dim: string }[]>([]);
   const aktivNaa = useRef(0);
   const bredSkjerm = useRef(false);
   // Fjæra: farten (kort per sekund), kortet raden er på vei til, hvor stram den er, og om den går nå
@@ -162,7 +166,7 @@ export function KortScene({
       const k = el.current[i];
       if (!k) continue;
       const d = wrap(i - p, plasser);
-      const f = forrige.current[i] ?? (forrige.current[i] = { skjult: null, z: "", av: null, syn: "", dim: "" });
+      const f = forrige.current[i] ?? (forrige.current[i] = { skjult: null, z: "", av: null, fjern: null, syn: "", dim: "" });
       // Kortene utenfor det synlige holdes klare (usynlige), så de er ferdig tegnet når de glir inn.
       // Bare i en lang rad skjules de som står lengst unna helt, for å spare minne.
       if (Math.abs(d) > 4.5) {
@@ -197,8 +201,15 @@ export function KortScene({
       const av = synlighet === "0.000";
       if (f.av !== av) {
         k.style.pointerEvents = av ? "none" : "";
-        k.toggleAttribute("data-fjern", s.smal === "0.000");
         f.av = av;
+      }
+      // data-fjern merker kortene som står to plasser eller mer fra midten. Det følges for seg, for på brede oppsett
+      // er disse kortene fortsatt synlige («av» endres først lenger ut), og merket ble da stående igjen på kort som kom inn.
+      const fjern = s.smal === "0.000";
+      if (f.fjern !== fjern) {
+        k.toggleAttribute("data-fjern", fjern);
+        if (ettSidekort) k.inert = fjern;
+        f.fjern = fjern;
       }
       // Bare den eldre utgaven uten holder bruker denne (merket på kortet tones bort på sidekortene)
       if (!holder) k.style.setProperty("--dim", s.dim);
@@ -333,6 +344,7 @@ export function KortScene({
               aria-hidden={kopi ? "true" : undefined}
               tabIndex={kopi ? -1 : undefined}
               data-fjern={s.smal === "0.000" ? "" : undefined}
+              inert={ettSidekort && s.smal === "0.000" ? true : undefined}
               style={{ transform: s.transform, zIndex: Number(s.zIndex), visibility: s.bred === "0.000" ? "hidden" : undefined, ["--dim" as string]: s.dim, ["--o" as string]: s.smal, ["--o2" as string]: s.bred }}
               onClick={(e) => {
                 // Et trykk på et sidekort henter det frem. Bare kortet i midten åpner annonsen.
@@ -429,7 +441,7 @@ export function KortScene({
         <span key={aktiv} className="fs-inn fs-k">
           <b>{k.navn}</b>
           <small>
-            {k.sett}
+            <span className="fs-k-sett">{k.sett}</span>
             {/* Betalt plassering merkes alltid (markedsføringsloven § 8) */}
             {k.loft && (
               <span title={k.loft} className="fs-k-loft">
