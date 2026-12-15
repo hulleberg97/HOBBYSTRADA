@@ -237,3 +237,10 @@ Kontroll: `docs/utkast-forside/zoom-piler-telefon.js` (375, 390, 393, 402, 430):
 - Oppfølging samme dag («Ser ut som en kant under boblen med kant»): på eierens iPhone-bilde var underkanten av infolinjen klippet rett av, og bakgrunnen i toppen sluttet med en hard kant 16 px under.
   - `.fs[data-apen][data-pc] { overflow: visible; }` (PC og telefon). Vifta hadde `overflow-x: clip; overflow-y: visible`, og infolinjen ligger helt nederst i den; Safari klippet underkanten. Boksen rundt (`.mag-kortscene` / `.tl-scene`) klipper fortsatt sidene.
   - `.tl.tl-tilpasset::after`: bakgrunnen tones ut i hvitt de nederste 34 m (bare telefon). Fjern regelen for å få den harde kanten tilbake.
+
+## Utkast: større tekst på navneplaten på holderen, telefon (15.12.2026) – gren `utkast-plate-tekst`, ikke live
+- Eieren: «Kunne du laget teksten større og passende» (etter et innzoomet skjermbilde av navneplaten på kortet).
+- `.tl.tl-tilpasset .fan-slab > div:first-child …` i `globals.css`: navn 8,5 m (før 4,6 px), sett 7 m (før 4,2 px), logo 15 m (før 11 px), platen 31 px høy (før 25). Bare telefon; PC er uendret.
+- Lange navn krymper så de får plass på én linje: `min(ønsket, plass / antall tegn / tegnbredde)`, med nedre grense 6 m (navn) og 5,5 m (sett); under grensen kuttes teksten med «…». `--tegn` settes på `<p>` i `HeroFan.tsx` (Slab).
+- Kortet blir 6 px høyere; luften ned til infolinjen er 20 px (før 26).
+- Kontroll: `docs/utkast-forside/maal-navneplate-telefon.js` (bredder 320–430), berøringstesten og PC-testene bestått lokalt.

@@ -1,0 +1,16 @@
+// Måler navneplaten på holderen på telefon: skriftstørrelser, om navn eller sett kuttes, og om kortet fortsatt får plass over infolinjen.
+const { chromium, devices } = require("playwright");
+const L = process.env.L || "http://localhost:3718"; const live = L.startsWith("https");
+(async () => { const b = await chromium.launch(live ? { proxy: { server: process.env.HTTPS_PROXY } } : {});
+  for (const w of (process.env.W || "320,360,375,390,393,430").split(",").map(Number)) { const c = await b.newContext({ ...devices["iPhone 13"], viewport: { width: w, height: 800 }, deviceScaleFactor: 3, ignoreHTTPSErrors: true }); const p = await c.newPage(); await p.goto(L + "/", { waitUntil: "networkidle" }); await p.waitForTimeout(600);
+    const d = await p.evaluate(() => { const f = n => +n.toFixed(1); const sett = new Map();
+      for (const k of document.querySelectorAll(".tl .fs-kort")) { const pl = k.querySelector(".fan-slab > div:first-child"); const [n, s] = pl.querySelectorAll("p"); const logo = pl.querySelector("svg").getBoundingClientRect();
+        const bredde = e => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect().width; };
+        sett.set(n.textContent, { navn: n.textContent, tegn: n.textContent.length, nPx: f(parseFloat(getComputedStyle(n).fontSize)), nKuttet: n.scrollWidth > n.clientWidth, nFaktor: +(bredde(n) / parseFloat(getComputedStyle(n).fontSize) / n.textContent.length).toFixed(3), plass: f(n.clientWidth), sett: s.textContent, sPx: f(parseFloat(getComputedStyle(s).fontSize)), sKuttet: s.scrollWidth > s.clientWidth, sFaktor: +(bredde(s) / parseFloat(getComputedStyle(s).fontSize) / s.textContent.length).toFixed(3), plateH: f(pl.getBoundingClientRect().height), logoH: f(logo.height) }); }
+      const midt = [...document.querySelectorAll(".tl .fs-kort")].map(k => k.getBoundingClientRect()).sort((a, b) => b.width - a.width)[0]; const info = document.querySelector(".tl .fs-info").getBoundingClientRect();
+      return { kort: [...sett.values()], kortH: f(midt.height), luftTilInfo: f(info.top - midt.bottom), rull: document.documentElement.scrollWidth > innerWidth }; });
+    console.log("w" + w, "kort h", d.kortH, "| luft til infolinjen", d.luftTilInfo, "| rull", d.rull, "| plate h", d.kort[0].plateH, "logo", d.kort[0].logoH, "plass", d.kort[0].plass);
+    for (const k of d.kort) console.log("   ", (k.nKuttet ? "✗ KUTTET" : "✓").padEnd(9), String(k.nPx).padEnd(4), k.navn.padEnd(24), "f=" + k.nFaktor, "|", (k.sKuttet ? "✗ KUTTET" : "✓").padEnd(9), String(k.sPx).padEnd(4), k.sett.padEnd(26), "f=" + k.sFaktor);
+    if (w === 393) { const r = await p.evaluate(() => { const k = [...document.querySelectorAll(".tl .fs-kort")].map(k => k.getBoundingClientRect()).sort((a, b) => b.width - a.width)[0]; return [k.left, k.top, k.width, k.height]; }); await p.screenshot({ path: (process.env.UT || "ny") + "-kort.png", clip: { x: r[0] - 8, y: r[1] - 8, width: r[2] + 16, height: 120 } }); await p.screenshot({ path: (process.env.UT || "ny") + "-hel.png", clip: { x: 0, y: 60, width: 393, height: 380 } }); }
+    await c.close(); }
+  await b.close(); })().catch(e => { console.log("FEIL", e.message.split("\n").slice(0, 3).join(" | ")); process.exit(1); });

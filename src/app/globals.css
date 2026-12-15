@@ -1014,6 +1014,13 @@ html .kun-mobil .tl.tl-tilpasset .tl-h { font-size: calc(var(--m) * var(--h1)); 
 /* Like mye luft på begge sider, så raden står midt under kortet. Høyder og bredder rundes til hele piksler (partall),
    så sirklene blir runde og pilen står midt i. round() har en vanlig verdi foran seg for eldre nettlesere. */
 .tl.tl-tilpasset .fs-styr { margin-top: calc(var(--m) * 6); gap: calc(var(--m) * 3); padding-inline: calc(var(--m) * 5); margin-top: round(calc(var(--m) * 6), 1px); gap: round(calc(var(--m) * 3), 1px); padding-inline: round(calc(var(--m) * 5), 1px); }
+/* Navneplaten på holderen (telefon): større tekst og logo enn den nedskalerte PC-platen.
+   --tb er plassen teksten har (platens bredde minus luft og logo). Lange navn krymper litt, så hele navnet står på én linje:
+   skriftstørrelsen er den minste av ønsket størrelse og «plass / antall tegn / tegnbredde» (--tegn settes i HeroFan.tsx). */
+.tl.tl-tilpasset .fan-slab > div:first-child { --tb: calc(var(--m) * 104); gap: calc(var(--m) * 5); padding: calc(var(--m) * 5.5) calc(var(--m) * 7); }
+.tl.tl-tilpasset .fan-slab > div:first-child > :first-child { height: calc(var(--m) * 15); }
+.tl.tl-tilpasset .fan-slab > div:first-child p:first-child { font-size: max(calc(var(--m) * 6), min(calc(var(--m) * 8.5), calc(var(--tb) / var(--tegn, 16) / 0.68))); letter-spacing: 0.01em; }
+.tl.tl-tilpasset .fan-slab > div:first-child p:last-child { margin-top: calc(var(--m) * 0.5); font-size: max(calc(var(--m) * 5.5), min(calc(var(--m) * 7), calc(var(--tb) / var(--tegn, 20) / 0.56))); }
 /* Vifta klipper ikke selv i PC-oppsettet (PC og telefon): boksen rundt (.mag-kortscene / .tl-scene) klipper sidene.
    Infolinjen ligger helt nederst i vifta, og Safari på iPhone klippet underkanten av den («overflow-x: clip» + «overflow-y: visible»). */
 .fs[data-apen][data-pc] { overflow: visible; }
