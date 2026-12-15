@@ -169,3 +169,22 @@ Eieren sa «Sett live, med forbehold om å angre». Flettet inn som 4716ad6 (mai
 `padding-left: calc(var(--p) * 92)`, og bytt `text-wrap: balance` med `white-space: nowrap` på `.tl-tekst p`
 (eller `git revert -m 1 4716ad6`). Bygg og legg ut.
 **Helt tilbake til den opprinnelige telefonforsiden:** `TOPP = "scene"` i `src/components/MobilForside.tsx`.
+
+## UTKAST: TELEFONTOPPEN TILPASSET TELEFON 15. des (gren `utkast-telefon-tilpasset`, ikke live)
+Eieren spurte «Har du mulighet å lage den større og mer tilpasset telefon uten å forandre layout?» (live er «lik PC» med --k 1.45).
+- Ny bryter `TL_STORRELSE` i `src/components/MobilForside.tsx`: "tilpasset" (utkastet) | "lik" (det som er live). Klassen `tl-tilpasset` på `.tl`.
+- Samme oppsett (tekst til venstre, karusell til høyre, piler og infolinje under kortene, knappene side om side), men størrelsene
+  er valgt for telefon i stedet for å være forstørret likt. Reglene står i `globals.css` under «tilpasset telefon», med
+  variablene `--m` (1 px ved 390 bred, maks 1,7 px), `--tk` (tekstdelens andel, 45 %), `--kwm` (kortbredde 163), `--h1` (34).
+- På 390 px (live i parentes): overskrift 34 px (30), undertekst 11 px (7), knapper 30 px høye med 8,5 px tekst (17 / 5,5),
+  piler 26 px (17), infolinje 136×38 med navn 10,5 px og pris 11 px (163×21, 6,4 / 7,7), midtkort 163 px (153), toppen 346 px (309).
+- Infolinjen: navnet har hele bredden, sett og pris deler linjen under. Navn kuttes ikke (testet med 21 tegn). Lange settnavn
+  kuttes med «…» (4 av 8 i testdataene); settet står i sin helhet på platen på kortet. «Annonseløft» krymper aldri.
+- `KortScene`: ny prop `ettSidekort` (kort to plasser unna er `inert` på telefon), og `data-fjern` følges nå for seg.
+  Før ble merket stående igjen på kort som kom inn i PC-oppsettet (ingen synlig virkning før, fordi ingen regel brukte det der).
+- Grensen i bredden: overskriften og knappene slutter 8–10 px før sidekortet. Større tekst krever smalere kortdel eller knapper under hverandre.
+- Tester lokalt: berøringstesten bestått, 0 feil på siden, får plass på 320/360/390/430/768, PC uendret (15/15).
+  axe: 1 funn `target-size` på «Legg ut kort». Det er et falskt funn: sidekortets ramme strekker seg inn bak teksten, men er klippet bort.
+  Trykktest punkt for punkt viser at hele knappen kan trykkes (30 px høy).
+- Skript: `docs/utkast-forside/maal-telefon-tilpasset.js` og `test-telefon-infolinje.js`.
+Settes live ved å flette grenen inn i main når eieren sier «sett live». Angre etterpå: `TL_STORRELSE = "lik"`.
