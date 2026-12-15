@@ -130,3 +130,18 @@ Eieren spurte hvordan PC-oppsettet (tekst til venstre, vifte til høyre) ville s
 - 2 «samme oppsett, tilpasset»: overskrift 30 px over to linjer, knappene under hverandre (40 px), vifte til høyre
   med 138 px kort (168 i dag), infolinjen i full bredde under. Fanene kommer på 433 px mot 615 i dag.
 Venter på eierens valg. Bygges som ordentlig utkast med film før noe går live.
+
+## UTKAST: TELEFON HELT LIK PC, NEDSKALERT 15. des (gren `utkast-telefon-lik-pc`, ikke live)
+Eieren valgte skisse 1 («helt lik PC, nedskalert») for telefon, med mulighet for å gå tilbake til originalen.
+Bygget ordentlig bak bryteren `TOPP` i `src/components/MobilForside.tsx`: ny verdi "pc" (originalen er "scene").
+- Egen blokk `.tl` med samme innhold som PC-toppen (h1 over to linjer, undertekst, to knapper, `KortScene` med `pc`).
+- Reglene ligger i `globals.css` under «Telefon, lik PC»: `--p` = skjermbredden / 1440 (én PC-piksel), `--u` = PC-ens
+  målestokk ved 1440×860. Alle mål er PC-målene uttrykt i `--p`/`--u`, også holderen rundt kortene. Ren CSS, ingen JS.
+- Målt mot PC-toppen skalert ned (`docs/utkast-forside/sammenlign-telefon-pc.js`): største avvik 0,9 px på 390 og 320, 1,7 px på 768.
+- På 390 px: toppen 213 px høy, overskrift 20,9 px, undertekst 5,0 px, knappetekst 3,8 px, knapper 48×11,8 px,
+  piler 11,4 px, infolinje 157×14,8 px, midtkort 105 px. Fanene kommer på 314 px (615 i dag).
+- Berøringstest (`test-telefon-lik-pc.js`): alt virker (av seg selv, sveip, piler, sidekort, annonse, knapper). 0 feil på siden.
+- axe: 1 brudd, `target-size` (to trykkflater under 24 px, WCAG 2.2 AA). Eieren er advart om liten tekst og små knapper.
+- «Eksempelannonse» står ikke på holderne på telefon (eierens tidligere valg), ellers likt PC.
+- NB: telefonseksjonen inneholder nå også en `.fs[data-pc]`; testskriptene for PC bruker derfor `.mag .fs[data-pc]`.
+Settes live ved å flette grenen inn i main når eieren sier «sett live». Tilbake til original: `TOPP = "scene"`.
