@@ -105,3 +105,14 @@ Eieren ba også om A2 (A med kategoriene) med dagens overskrift «Finn ditt *nes
 `docs/utkast-forside/oppsett-A2-dagens-tekst.js`: PC med kategoriene under knappene («Finn etter type»),
 telefon med kategoriene rett under overskriften og uten de to knappene, i to utgaver (to linjer / én linje).
 Venter på eierens valg mellom A og A2 og telefonutgave. Bygges som ordentlig utkast med film før noe går live.
+
+## UTKAST: DELT OPPSETT PÅ PC 15. des (gren `utkast-pc-delt`, ikke live)
+Eieren valgte forslag A med dagens tekst og telefon uendret. Bygget ordentlig bak bryteren `PC_OPPSETT`
+("midt" | "delt") i `src/app/page.tsx`; seksjonen får klassen `mag-delt`, og reglene ligger i `globals.css`
+under «PC, delt oppsett» (bare vinduer fra 1024 px; smalere PC-vinduer og telefon er som før).
+- Overskriften «Finn ditt / neste kort» over to linjer til venstre, på linje med logoen. Undertekst og knapper under.
+- Karusellen til høyre: midtkort 276–440 px (389 på 1440×900), ett synlig kort på hver side, tonet ut mot teksten og kanten.
+- Målt i 15 vindusstørrelser (`docs/utkast-forside/maal-pc-delt.js`): alt på første skjermbilde, to linjer, ingen vannrett rulling.
+- PC-testen (alle sanne), telefontesten (0 feil) og axe (0 brudd) er kjørt lokalt. Ikke testet i Safari.
+- NB: `justify-items: center` på `.mag-topp` midtstiller også blokk-barn i nyere Chrome; derfor `justify-items: normal` i delt oppsett.
+Settes live ved å flette grenen inn i main når eieren sier «sett live».
