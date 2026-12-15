@@ -23,7 +23,7 @@ const L = process.env.L || "http://localhost:3718";
  // 6 dra med musa
  const cx=bane.x+bane.width/2, cy=bane.y+bane.height/2; await p.mouse.move(cx,cy); await p.mouse.down(); for(let i=1;i<=12;i++){ await p.mouse.move(cx-i*22,cy); await p.waitForTimeout(16);} await p.mouse.up(); await p.waitForTimeout(800); const n4=await navn(); ut.draMedMus = n4!==n1 && p.url().replace(/\/$/,"")===L; 
  // 7 klikk på sidekort henter det frem, åpner ikke annonsen
- const side=await p.evaluate((S)=>{const k=[...document.querySelectorAll(S+" .fs-kort")].map(e=>({r:e.getBoundingClientRect(),z:+getComputedStyle(e).zIndex,l:e.getAttribute("aria-label")})).filter(k=>k.z===16).sort((a,b)=>b.r.x-a.r.x)[0];return {x:k.r.right-30,y:k.r.y+k.r.height/2,l:k.l}},S);
+ const side=await p.evaluate((S)=>{const k=[...document.querySelectorAll(S+" .fs-kort")].map(e=>({r:e.getBoundingClientRect(),z:+getComputedStyle(e).zIndex,l:e.getAttribute("aria-label")})).filter(k=>k.z===16).sort((a,b)=>b.r.x-a.r.x)[0];const sc=document.querySelector(S).parentElement.getBoundingClientRect();return {x:Math.min(k.r.right,sc.right,innerWidth)-40,y:k.r.y+k.r.height/2,l:k.l}},S);
  await p.mouse.click(side.x,side.y); await p.waitForTimeout(800); ut.klikkSidekort = side.l.startsWith(await navn()) && p.url().replace(/\/$/,"")===L;
  // 8 reduced motion + skjult telefonutgave
  ut.telefonutgaveSkjult = await p.evaluate(()=>document.querySelector(".kun-mobil")?getComputedStyle(document.querySelector(".kun-mobil")).display==="none":true);
