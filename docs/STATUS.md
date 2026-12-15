@@ -122,3 +122,11 @@ Grenen `utkast-pc-delt` er flettet inn i main. Bryteren `PC_OPPSETT` i `src/app/
 Eieren ba om mulighet til å gå tilbake: sett bryteren til "midt" (originalen, midtstilt overskrift over karusellen),
 bygg og push. Begge stillingene er bygget og målt før publisering (original: 15 av 15 vinduer, h1 59 px og kort 336 px
 på 1440×900, som før). Sier eieren «bytt tilbake på PC» eller «tilbake til original», er det denne bryteren.
+
+## SKISSE: PC-OPPSETTET PÅ TELEFON 15. des (bare skisser, ingenting bygget)
+Eieren spurte hvordan PC-oppsettet (tekst til venstre, vifte til høyre) ville sett ut på telefon. To skisser med
+`docs/utkast-forside/telefon-delt-skisser.js`, ved siden av dagens telefonforside (390×780):
+- 1 «helt lik, nedskalert»: PC-toppen krympet til 390 px. Overskrift ca. 22 px, undertekst ca. 5 px, knapper ca. 11 px høye – ubrukelig.
+- 2 «samme oppsett, tilpasset»: overskrift 30 px over to linjer, knappene under hverandre (40 px), vifte til høyre
+  med 138 px kort (168 i dag), infolinjen i full bredde under. Fanene kommer på 433 px mot 615 i dag.
+Venter på eierens valg. Bygges som ordentlig utkast med film før noe går live.
