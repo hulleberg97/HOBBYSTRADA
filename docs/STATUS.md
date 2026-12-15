@@ -228,3 +228,9 @@ raden under vifta på telefon (`.tl.tl-tilpasset`), som nå er rettet i `globals
   En vanlig verdi står foran hver `round()` for eldre nettlesere.
 De to knappene «Se alle annonser» og «Legg ut kort» var skarpe og er bare rundet til hele piksler i høyden.
 Kontroll: `docs/utkast-forside/zoom-piler-telefon.js` (375, 390, 393, 402, 430): raden står midt under kortet, lik luft på sidene.
+
+## Pilene og infolinjen under vifta på telefon: skarp kant og hele piksler (15.12.2026)
+- Bakgrunn: eieren sendte et innzoomet iPhone-bilde der kanten på pilene og infolinjen var myk og tykkere nederst, mens fanene under var skarpe.
+- Endret i `.tl.tl-tilpasset` i `globals.css` (bare telefon): kanten er nå `inset 0 0 0 1px #d3d8e0` (samme måte som fanene), uten skygge. Før var den en halvgjennomsiktig ytre ring + skygge under infolinjen.
+- Plassering og størrelse er rundet til hele piksler med `round()` (kolonnebredde, padding, høyden på `.fs-bane`, marg/luft i `.fs-styr`), med vanlig verdi som reserve foran.
+- Kontroll: `docs/utkast-forside/hele-piksler-telefon.js` (bredder 360–430). Utseendet ellers er uendret. Ikke testet i Safari på ekte iPhone.
