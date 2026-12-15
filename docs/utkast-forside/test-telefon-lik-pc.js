@@ -1,0 +1,27 @@
+// Tester «lik PC»-toppen på telefon med simulert berøring
+const { chromium, devices } = require("playwright"); const fs=require("fs");
+const L = process.env.L || "http://localhost:3718";
+(async()=>{ const b=await chromium.launch(L.startsWith("https")?{proxy:{server:process.env.HTTPS_PROXY}}:{});
+ const c=await b.newContext({viewport:{width:390,height:780},deviceScaleFactor:2,isMobile:true,hasTouch:true,userAgent:devices["iPhone 13"].userAgent,locale:"nb-NO",ignoreHTTPSErrors:true}); const p=await c.newPage(); const feil=[]; p.on("pageerror",e=>feil.push(e.message.slice(0,90)));
+ await p.goto(L+"/",{waitUntil:"networkidle"}); await p.waitForTimeout(500); const ut={};
+ const navn=()=>p.locator(".tl .fs-info b").innerText();
+ const ro=async()=>{let f="";for(let i=0;i<40;i++){const t=await p.evaluate(()=>[...document.querySelectorAll(".tl .fs-kort")].map(e=>e.style.transform).join("|"));if(t===f)return;f=t;await p.waitForTimeout(120);}};
+ const cdp=await c.newCDPSession(p);
+ const trykk=async(x,y)=>{await cdp.send("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[{x,y}]});await cdp.send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});};
+ const sveip=async(x1,y1,x2,y2)=>{await cdp.send("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[{x:x1,y:y1}]});for(let i=1;i<=10;i++){await cdp.send("Input.dispatchTouchEvent",{type:"touchMove",touchPoints:[{x:x1+(x2-x1)*i/10,y:y1+(y2-y1)*i/10}]});await p.waitForTimeout(16);}await cdp.send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});};
+ let n1=await navn(); await p.waitForTimeout(4600); await ro(); let n=await navn(); ut.gaarAvSegSelv=n!==n1; n1=n;
+ const kort=async()=>p.evaluate(()=>{const sc=document.querySelector(".tl-scene").getBoundingClientRect();const k=[...document.querySelectorAll(".tl .fs-kort")].map(e=>{const r=e.getBoundingClientRect();return {l:r.left,r:r.right,t:r.top,b:r.bottom,w:r.width,o:parseFloat(getComputedStyle(e).opacity),a:e.getAttribute("aria-label")||""}}).filter(k=>k.o>0.01&&k.r>sc.left&&k.l<innerWidth).sort((a,b)=>b.w-a.w);return k});
+ let k=await kort(); const midt=k[0]; const cx=(midt.l+midt.r)/2, cy=(midt.t+midt.b)/2;
+ await sveip(cx+30,cy,cx-50,cy+2); await p.waitForTimeout(900); await ro(); n=await navn(); ut.sveipVenstreBytterKort=n!==n1; n1=n;
+ await sveip(cx-30,cy,cx+50,cy+2); await p.waitForTimeout(900); await ro(); n=await navn(); ut.sveipHoyreBytterKort=n!==n1; n1=n;
+ const y0=await p.evaluate(()=>scrollY); await sveip(cx,cy+40,cx+3,cy-120); await p.waitForTimeout(500); ut.loddrettSveipRullerSiden=(await p.evaluate(()=>scrollY))>y0; await p.evaluate(()=>scrollTo(0,0)); await p.waitForTimeout(300); await ro(); n1=await navn();
+ const pil=await p.locator('.tl .fs-pil[aria-label="Neste kort"]').boundingBox(); ut.pilStorrelse=Math.round(pil.width*10)/10; await trykk(pil.x+pil.width/2,pil.y+pil.height/2); await p.waitForTimeout(900); await ro(); n=await navn(); ut.pilNeste=n!==n1; n1=n;
+ k=await kort(); const hoyre=k.filter(x=>x.l>k[0].l+5).sort((a,b)=>a.l-b.l)[0]; await trykk(Math.min(hoyre.r,390)-8,(hoyre.t+hoyre.b)/2); await p.waitForTimeout(1000); await ro(); n=await navn(); ut.trykkSidekortHenterFrem = n!==n1 && new URL(p.url()).pathname==="/"; n1=n;
+ k=await kort(); await trykk((k[0].l+k[0].r)/2,(k[0].t+k[0].b)/2); await p.waitForURL(/\/annonse\//,{timeout:8000}).catch(()=>{}); ut.midtkortAapnerAnnonse=/\/annonse\//.test(p.url()); await p.goBack(); await p.waitForLoadState("networkidle"); await p.waitForTimeout(400);
+ const inf=await p.locator(".tl .fs-info").boundingBox(); ut.infoHoyde=Math.round(inf.height*10)/10; await trykk(inf.x+inf.width/2,inf.y+inf.height/2); await p.waitForURL(/\/annonse\//,{timeout:8000}).catch(()=>{}); ut.infolinjeAapnerAnnonse=/\/annonse\//.test(p.url()); await p.goBack(); await p.waitForLoadState("networkidle"); await p.waitForTimeout(400);
+ const kn=await p.locator(".tl-knapper a").first().boundingBox(); ut.knapp=Math.round(kn.width)+"×"+Math.round(kn.height*10)/10; await trykk(kn.x+kn.width/2,kn.y+kn.height/2); await p.waitForURL(/\/marked/,{timeout:8000}).catch(()=>{}); ut.seAlleAapnerMarkedet=/\/marked/.test(p.url()); await p.goBack(); await p.waitForLoadState("networkidle");
+ const kn2=await p.locator(".tl-knapper a").last().boundingBox(); await trykk(kn2.x+kn2.width/2,kn2.y+kn2.height/2); await p.waitForURL(/\/selg|\/logg-inn|\/login|vipps/,{timeout:8000}).catch(()=>{}); ut.leggUtAapnerSelg=!/\/$/.test(new URL(p.url()).pathname)||new URL(p.url()).pathname!=="/"; ut.leggUtAdresse=new URL(p.url()).pathname; await p.goto(L+"/",{waitUntil:"networkidle"});
+ ut.faner=await p.locator(".kun-mobil button.h-10").count(); ut.gammelToppBorte=(await p.locator(".kun-mobil .fb-topp").count())===0; ut.rull=await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth);
+ console.log(JSON.stringify(ut)); console.log("feil på siden:",feil.length,feil);
+ if (!L.startsWith("https")) { await p.addScriptTag({content:fs.readFileSync("../lh/node_modules/axe-core/axe.min.js","utf8")}); const r=await p.evaluate(async()=>await axe.run(document.querySelector(".kun-mobil"),{runOnly:{type:"tag",values:["wcag2a","wcag2aa","wcag21aa","wcag22aa","best-practice"]}})); console.log("axe brudd:",r.violations.length,r.violations.map(v=>v.id+" ("+v.nodes.length+")").join(", "),"| bestått:",r.passes.length); }
+ await b.close();})().catch(e=>{console.log("FEIL",e.message.split("\n").slice(0,4).join(" | "));process.exit(1)});

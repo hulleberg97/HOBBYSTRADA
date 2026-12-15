@@ -43,8 +43,12 @@ const IKON: Record<string, React.ReactNode> = {
  * «bue»:  stor midtstilt overskrift, og en bue med kort som glir forbi (slik forsiden var før 22. november kl. 20).
  * «scene»: samme overskrift som «flis», og en scene der kortene står på rekke i et panel som tar farge etter kortet,
  *          og et felt med sett, navn, pris, type og sted under.
+ * «pc»:   helt lik toppen på PC (overskrift og knapper til venstre, karusellen med piler til høyre), skalert ned til
+ *          skjermbredden. Alt er mindre enn ellers på telefon: teksten og knappene er små. Originalen er «scene».
  */
-const TOPP = "scene" as "flis" | "bue" | "scene";
+const TOPP = "pc" as "flis" | "bue" | "scene" | "pc";
+/** PC-toppen på telefon viser like mange kort som på PC */
+const I_KARUSELLEN_PC = 8;
 /** Infofeltet under scenen: «full» (sett, sted, navn, pris, type og opplag), «kompakt» (smal linje med ramme) eller «ren» (uten ramme, midtstilt). */
 const INFO = "kompakt" as "full" | "kompakt" | "ren";
 
@@ -90,7 +94,7 @@ export function MobilForside({ all }: { all: Listing[] }) {
   // Har vi færre enn sju egne kort, går de samme kortene rundt flere ganger i buen
   const buen = TOPP === "bue" && egne.length >= 3 ? Array.from({ length: I_BUEN }, (_, i) => egne[i % Math.min(egne.length, I_BUEN)]) : [];
   // Karusellen øverst viser samme kort som kortraden på PC, i samme rekkefølge: betalt plassering først, så kortene admin har valgt
-  const karusell = TOPP !== "bue" ? karusellKort(all, I_KARUSELLEN, EKS_I_KARUSELL) : [];
+  const karusell = TOPP !== "bue" ? karusellKort(all, TOPP === "pc" ? I_KARUSELLEN_PC : I_KARUSELLEN, EKS_I_KARUSELL) : [];
   const ord = (tekst: string, start: number) =>
     tekst.split(" ").flatMap((w, i) => [
       i ? " " : null,
@@ -101,48 +105,75 @@ export function MobilForside({ all }: { all: Listing[] }) {
 
   return (
     <section className="kun-mobil pb-2">
-      {/* Den opprinnelige overskriften, som på PC: serif, «neste» i kursiv med gull strek under, og underteksten */}
-      <div className="fb-topp" data-topp="original">
-        <h1 className="fb-h1 fb-h1-serif">
-          {ord("Finn ditt", 0)} <em className="mt-strek">{ord("neste", 2)}</em> {ord("kort", 3)}
-        </h1>
-        <p className="fb-ut fb-opp" style={{ animationDelay: "0.3s" }}>
-          Markedsplass for kjøp og salg av fotballkort.
-        </p>
-      </div>
-      {TOPP === "bue" ? (
-        // Kortene glir jevnt langs en slak bue. Et trykk åpner annonsen, og buen kan dras sidelengs.
-        buen.length > 0 && <KortBue kort={buen} />
-      ) : TOPP === "scene" ? (
-        // Scenen uten boks, med kortene i holderen: kortet i midten er fremme, raden sveipes, og feltet under viser navn og pris
-        karusell.length > 0 && <KortScene kort={karusell} apen holder info={INFO} />
-      ) : (
-        karusell.length > 0 && <KortKarusell kort={karusell} />
-      )}
-      <div className="fb-under fb-opp" data-sok={SOKEFELT ? undefined : "nei"} style={{ animationDelay: "0.35s" }}>
-        {SOKEFELT && (
-          <form action="/sok" role="search" className="fb-sok">
-            <SearchIcon className="h-[19px] w-[19px] shrink-0 text-slate-950" aria-hidden="true" />
-            <label className="contents">
-              <span className="sr-only">Søk etter spiller, sett eller kortnummer</span>
-              <input type="search" name="q" enterKeyHint="search" autoComplete="off" placeholder="Søk spiller, sett eller nummer" className="outline-none" />
-            </label>
-            <button type="submit" aria-label="Søk">
-              <ArrowRightIcon className="h-[17px] w-[17px]" aria-hidden="true" />
-            </button>
-          </form>
-        )}
-        <div className="fb-to">
-          <Link href="/marked">
-            Se alle annonser
-            <ArrowRightIcon className="h-[17px] w-[17px]" aria-hidden="true" />
-          </Link>
-          <Link href="/selg" prefetch={false}>
-            <PlusIcon className="h-[17px] w-[17px]" aria-hidden="true" />
-            Legg ut kort
-          </Link>
+      {TOPP === "pc" ? (
+        // Helt lik toppen på PC, skalert ned til skjermbredden: overskrift og knapper til venstre, karusellen med piler til høyre
+        <div className="tl">
+          <div className="tl-tekst">
+            <h1 className="tl-h mt-h">
+              <span>Finn ditt</span>{" "}
+              <span>
+                <em className="mt-strek">neste</em> kort
+              </span>
+            </h1>
+            <p>Markedsplass for kjøp og salg av fotballkort.</p>
+            <div className="tl-knapper">
+              <Link href="/marked">
+                Se alle annonser
+                <ArrowRightIcon aria-hidden="true" />
+              </Link>
+              <Link href="/selg" prefetch={false}>
+                Legg ut kort
+              </Link>
+            </div>
+          </div>
+          <div className="tl-scene">{karusell.length > 0 && <KortScene kort={karusell} apen holder pc info="kompakt" />}</div>
         </div>
-      </div>
+      ) : (
+        <>
+          {/* Den opprinnelige overskriften, som på PC: serif, «neste» i kursiv med gull strek under, og underteksten */}
+          <div className="fb-topp" data-topp="original">
+            <h1 className="fb-h1 fb-h1-serif">
+              {ord("Finn ditt", 0)} <em className="mt-strek">{ord("neste", 2)}</em> {ord("kort", 3)}
+            </h1>
+            <p className="fb-ut fb-opp" style={{ animationDelay: "0.3s" }}>
+              Markedsplass for kjøp og salg av fotballkort.
+            </p>
+          </div>
+          {TOPP === "bue" ? (
+            // Kortene glir jevnt langs en slak bue. Et trykk åpner annonsen, og buen kan dras sidelengs.
+            buen.length > 0 && <KortBue kort={buen} />
+          ) : TOPP === "scene" ? (
+            // Scenen uten boks, med kortene i holderen: kortet i midten er fremme, raden sveipes, og feltet under viser navn og pris
+            karusell.length > 0 && <KortScene kort={karusell} apen holder info={INFO} />
+          ) : (
+            karusell.length > 0 && <KortKarusell kort={karusell} />
+          )}
+          <div className="fb-under fb-opp" data-sok={SOKEFELT ? undefined : "nei"} style={{ animationDelay: "0.35s" }}>
+            {SOKEFELT && (
+              <form action="/sok" role="search" className="fb-sok">
+                <SearchIcon className="h-[19px] w-[19px] shrink-0 text-slate-950" aria-hidden="true" />
+                <label className="contents">
+                  <span className="sr-only">Søk etter spiller, sett eller kortnummer</span>
+                  <input type="search" name="q" enterKeyHint="search" autoComplete="off" placeholder="Søk spiller, sett eller nummer" className="outline-none" />
+                </label>
+                <button type="submit" aria-label="Søk">
+                  <ArrowRightIcon className="h-[17px] w-[17px]" aria-hidden="true" />
+                </button>
+              </form>
+            )}
+            <div className="fb-to">
+              <Link href="/marked">
+                Se alle annonser
+                <ArrowRightIcon className="h-[17px] w-[17px]" aria-hidden="true" />
+              </Link>
+              <Link href="/selg" prefetch={false}>
+                <PlusIcon className="h-[17px] w-[17px]" aria-hidden="true" />
+                Legg ut kort
+              </Link>
+            </div>
+          </div>
+        </>
+      )}
       {kort.length > 0 && (
         <div className="pt-3">
           <ForsideFaner faner={faner} kort={kort} />
