@@ -150,3 +150,15 @@ Settes live ved å flette grenen inn i main når eieren sier «sett live». Tilb
 Eieren sa «sett live» etter å ha fått utkastet med advarsel om liten tekst og små knapper (se avsnittet over).
 Bryteren `TOPP` i `src/components/MobilForside.tsx` står nå på "pc". **Tilbake til original: sett `TOPP = "scene"`**, bygg og legg ut.
 Kjent svakhet som eieren har godtatt: axe `target-size` (knapper 12 px og piler 11 px høye på 390 px bredde).
+
+## UTKAST: TELEFONTOPPEN STØRRE 15. des (gren `utkast-telefon-storre`, ikke live)
+Eieren spurte «Klarer vi å lage hele litt større?» etter at «lik PC» gikk live på telefon.
+- Ny variabel `--k` på `.tl` i `globals.css` forstørrer alt likt (1 = nøyaktig PC skalert ned). Utkastet bruker 1.45.
+- Venstremargen er `100vw * 16 / 390` (på linje med logoen i topplinjen), og underteksten går over to linjer (`text-wrap: balance`).
+- 1.45 er grensen: ved 1.5 er overskriften 4 px fra kortene, og over det går den inn i dem. Vil eieren ha enda større,
+  må oppsettet endres (f.eks. knappene under hverandre eller smalere kortdel), ikke bare `--k`.
+- På 390 px: overskrift 30,3 px (før 20,9), undertekst 7,2 px (5,0), knapper 17,1 px høye (11,8), knappetekst 5,5 px (3,8),
+  piler 16,6 px (11,4), midtkort 153 px (105), toppen 309 px høy (213). Får plass på 320, 360, 390, 430 og 768 uten vannrett rulling.
+- Berøringstesten er bestått, 0 feil på siden, axe 0 brudd (23 bestått). PC-testene uendret (15/15 vindusstørrelser).
+- Måleskript: `docs/utkast-forside/maal-telefon-storrelse.js` (K= og W= velger målestokker og bredder).
+Settes live ved å flette grenen inn i main når eieren sier «sett live».
