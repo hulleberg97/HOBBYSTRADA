@@ -1014,6 +1014,12 @@ html .kun-mobil .tl.tl-tilpasset .tl-h { font-size: calc(var(--m) * var(--h1)); 
 /* Like mye luft på begge sider, så raden står midt under kortet. Høyder og bredder rundes til hele piksler (partall),
    så sirklene blir runde og pilen står midt i. round() har en vanlig verdi foran seg for eldre nettlesere. */
 .tl.tl-tilpasset .fs-styr { margin-top: calc(var(--m) * 6); gap: calc(var(--m) * 3); padding-inline: calc(var(--m) * 5); margin-top: round(calc(var(--m) * 6), 1px); gap: round(calc(var(--m) * 3), 1px); padding-inline: round(calc(var(--m) * 5), 1px); }
+/* Vifta klipper ikke selv i PC-oppsettet (PC og telefon): boksen rundt (.mag-kortscene / .tl-scene) klipper sidene.
+   Infolinjen ligger helt nederst i vifta, og Safari på iPhone klippet underkanten av den («overflow-x: clip» + «overflow-y: visible»). */
+.fs[data-apen][data-pc] { overflow: visible; }
+/* Telefon: bakgrunnen i toppen tones ut i hvitt nederst, så det ikke står en hard kant rett under infolinjen */
+.tl.tl-tilpasset { position: relative; isolation: isolate; }
+.tl.tl-tilpasset::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--m) * 34); z-index: -1; pointer-events: none; background: linear-gradient(to top, #fff 0, rgb(255 255 255 / 0) 100%); }
 /* Banen med kortene får hel høyde, så raden under starter på en hel piksel */
 .tl.tl-tilpasset .fs[data-pc] .fs-bane { height: round(calc(var(--kw) * 1.61 + var(--u) * 3.5), 1px); }
 .tl.tl-tilpasset .fs[data-pc] .fs-styr .fs-info { flex: 1 1 0; min-width: 0; max-width: none; height: calc(var(--m) * 38); height: round(calc(var(--m) * 38), 2px); padding-inline: calc(var(--m) * 8) calc(var(--m) * 7); border-radius: calc(var(--m) * 12); box-shadow: inset 0 0 0 1px #d3d8e0; }

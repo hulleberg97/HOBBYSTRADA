@@ -234,3 +234,6 @@ Kontroll: `docs/utkast-forside/zoom-piler-telefon.js` (375, 390, 393, 402, 430):
 - Endret i `.tl.tl-tilpasset` i `globals.css` (bare telefon): kanten er nå `inset 0 0 0 1px #d3d8e0` (samme måte som fanene), uten skygge. Før var den en halvgjennomsiktig ytre ring + skygge under infolinjen.
 - Plassering og størrelse er rundet til hele piksler med `round()` (kolonnebredde, padding, høyden på `.fs-bane`, marg/luft i `.fs-styr`), med vanlig verdi som reserve foran.
 - Kontroll: `docs/utkast-forside/hele-piksler-telefon.js` (bredder 360–430). Utseendet ellers er uendret. Ikke testet i Safari på ekte iPhone.
+- Oppfølging samme dag («Ser ut som en kant under boblen med kant»): på eierens iPhone-bilde var underkanten av infolinjen klippet rett av, og bakgrunnen i toppen sluttet med en hard kant 16 px under.
+  - `.fs[data-apen][data-pc] { overflow: visible; }` (PC og telefon). Vifta hadde `overflow-x: clip; overflow-y: visible`, og infolinjen ligger helt nederst i den; Safari klippet underkanten. Boksen rundt (`.mag-kortscene` / `.tl-scene`) klipper fortsatt sidene.
+  - `.tl.tl-tilpasset::after`: bakgrunnen tones ut i hvitt de nederste 34 m (bare telefon). Fjern regelen for å få den harde kanten tilbake.
