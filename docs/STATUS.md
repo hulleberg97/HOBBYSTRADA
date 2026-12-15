@@ -93,3 +93,9 @@ Eieren ba om flere forslag av A (tekst til venstre, vifte til høyre). Fire skis
 - A3 kortinfo og piler i venstre kolonne, større kort (429 px mot 383 på 1440×860)
 - A4 tre punkter under knappene: «Innlogging med Vipps», «Chat rett fra annonsen», «Kjøper og selger avtaler direkte»
 Punktene i A4 er nye formuleringer på forsiden og bør innom Låvli før de går live. Venter på eierens valg.
+
+## FORSLAG A MED DAGENS TEKST 15. des (bare skisse, ingenting bygget)
+Eieren ba om A (tekst til venstre, vifte til høyre) med dagens overskrift «Finn ditt *neste* kort» og dagens
+undertekst. Skisse med `docs/utkast-forside/oppsett-A-dagens-tekst.js`: PC med overskriften over to linjer
+(«Finn ditt / neste kort»), telefon i to utgaver (to linjer venstrestilt, eller én linje venstrestilt).
+Venter på eierens valg. Bygges som ordentlig utkast på egen gren med film før noe går live.
