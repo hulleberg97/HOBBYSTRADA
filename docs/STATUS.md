@@ -193,3 +193,10 @@ Settes live ved å flette grenen inn i main når eieren sier «sett live». Angr
 Eieren sa «Sett live». Flettet inn som 5f5c918 (main sto på 30d9db3 før).
 **Angre (tilbake til «alt forstørret likt fra PC», 45 %):** sett `TL_STORRELSE = "lik"` i `src/components/MobilForside.tsx`, bygg og legg ut.
 **Helt tilbake til den opprinnelige telefonforsiden:** `TOPP = "scene"` samme sted.
+
+## SKISSER: KNAPPENE UNDER KORTVIFTA 15. des (ikke bygget, ikke live)
+Eieren spurte «Kan vi oppgradere passende knapper under kortvifta?». Tolket som pilene og infolinjen rett under karusellen.
+Fire skisser tegnet oppå forsiden (telefon og PC) med `docs/utkast-forside/knapper-under-vifta.js`:
+1 Navneplate (mørk blå med gullkant, som platen på kortet), 2 Samlet kapsel (piler og info i én hvit kapsel),
+3 Prisknapp (prisen som mørk knapp med pil), 4 Mørk knapp (som «Se alle annonser», piler som «Legg ut kort»).
+Anbefalt: 1. Venter på eierens valg. Det valgte bygges ordentlig som utkast før noe går live.
