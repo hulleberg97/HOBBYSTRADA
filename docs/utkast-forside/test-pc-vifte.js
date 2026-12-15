@@ -6,7 +6,7 @@ const L = process.env.L || "http://localhost:3718";
   console.log(w,h,JSON.stringify(await p.evaluate(()=>{const m=document.querySelector(".mag").getBoundingClientRect();const i=document.querySelector(".fs[data-pc] .fs-info").getBoundingClientRect();return {luftOver:Math.round(document.querySelector(".mag h1").getBoundingClientRect().y-m.y),luftUnder:Math.round(m.bottom-i.bottom),kortbredde:Math.round(document.querySelector(".fs[data-pc] .fs-kort").getBoundingClientRect().width),infoBunnInnenfor:i.bottom<=innerHeight,over:document.documentElement.scrollWidth>innerWidth}}))); await c.close(); }
  const c=await b.newContext({viewport:{width:1440,height:900},locale:"nb-NO",ignoreHTTPSErrors:true}); const p=await c.newPage(); const feil=[]; p.on("pageerror",e=>feil.push(e.message)); p.on("console",x=>{if(x.type()==="error")feil.push(x.text())});
  await p.goto(L+"/",{waitUntil:"networkidle"});
- const S=".fs[data-pc]"; const navn=()=>p.locator(S+" .fs-info b").innerText(); const ut={};
+ const S=".mag .fs[data-pc]"; const navn=()=>p.locator(S+" .fs-info b").innerText(); const ut={};
  // Venter til raden står stille. Navnet leses bare da, ellers kan det leses midt i en bevegelse.
  const ro=async()=>{ let f=null; for(let i=0;i<50;i++){ const x=await p.evaluate((S)=>[...document.querySelectorAll(S+" .fs-kort")].map(k=>k.style.transform).join("|"),S); if(x===f) return; f=x; await p.waitForTimeout(120);} };
  const n0=await navn();

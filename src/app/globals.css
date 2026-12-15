@@ -521,7 +521,7 @@ html[data-linje="s6"][data-ot="u1"] .tittel-under { -webkit-text-fill-color: #a8
 .vis-magasin { display: none; }
 html[data-vis="magasin"] .vis-magasin { display: flex; }
 html[data-vis="magasin"] .vis-vifte { display: none; }
-html[data-vis="magasin"] .mag { overflow: hidden; background:
+html[data-vis="magasin"] .mag, html[data-vis="magasin"] .tl { overflow: hidden; background:
   radial-gradient(28% 38% at 14% 28%, rgb(236 214 232 / 0.9), transparent 72%),
   radial-gradient(26% 36% at 86% 22%, rgb(208 224 244 / 0.9), transparent 72%),
   radial-gradient(30% 30% at 76% 82%, rgb(246 230 200 / 0.75), transparent 72%),
@@ -956,6 +956,42 @@ html[data-vis="magasin"] .mag:has(.mag-kortscene) .mag-knapper { margin-top: 20p
   html[data-vis="magasin"] .mag.mag-delt:has(.mag-kortscene) .mag-kortscene { overflow: hidden; padding-bottom: calc(var(--u) * 1.5); -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 95%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 95%, transparent 100%); }
   html[data-vis="magasin"] .mag.mag-delt:has(.mag-kortscene) .fs[data-pc] { --kw: clamp(190px, min(calc((100svh - 96px - var(--u) * 17) / 1.61), 27vw), 440px); }
 }
+/* ── Telefon, «lik PC» (bryteren TOPP = "pc" i MobilForside.tsx): PC-toppen slik den er i et vindu på 1440 × 860, skalert ned ──
+   --p er én PC-piksel (skjermbredden delt på 1440) og --u er PC-ens målestokk ved den høyden. Alle mål under er PC-målene
+   uttrykt i --p og --u, så toppen er helt lik PC på enhver skjermbredde. Teksten og knappene blir derfor små på telefon. */
+.tl { --p: calc(100vw / 1440); --u: calc(var(--p) * 7.568); display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: center; min-height: calc(var(--p) * 787); padding-left: calc(var(--p) * 92); -webkit-text-size-adjust: none; text-size-adjust: none; }
+.tl-tekst { padding: 0 calc(var(--p) * 16) calc(var(--u) * 3) 0; }
+html .kun-mobil .tl .tl-h { isolation: isolate; font-size: calc(var(--u) * 10.2); line-height: 1; color: #0b1426; }
+.tl-h > span { display: block; white-space: nowrap; }
+.tl-tekst p { margin-top: calc(var(--u) * 2.4); font-size: calc(var(--p) * 7 + var(--u) * 1.5); font-weight: 500; line-height: 1.5; color: #6b655e; white-space: nowrap; }
+.tl-knapper { display: flex; gap: calc(var(--p) * 10); margin-top: calc(var(--u) * 3.4); }
+.tl-knapper a { display: inline-flex; align-items: center; gap: calc(var(--p) * 8); height: calc(var(--p) * 20 + var(--u) * 3.1); padding-inline: calc(var(--p) * 10 + var(--u) * 1.55); border-radius: 999px; font-size: calc(var(--p) * 6 + var(--u) * 1.05); font-weight: 600; white-space: nowrap; color: #0b1426; box-shadow: inset 0 0 0 max(0.5px, var(--p)) rgb(11 20 38 / 0.3); }
+.tl-knapper a:first-child { background: #0b1426; color: #fff; box-shadow: none; }
+.tl-knapper svg { width: 1.15em; height: 1.15em; }
+.tl-scene { min-width: 0; overflow: hidden; padding-bottom: calc(var(--u) * 1.5); -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 95%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 95%, transparent 100%); }
+.tl .fs[data-pc] { --kw: calc(var(--p) * 388.8); max-width: none; margin: 0; padding-bottom: 0; }
+.tl .fs[data-pc] .fs-bane { height: calc(var(--kw) * 1.61 + var(--u) * 3.5); }
+.tl .fs[data-pc] .fs-kort { top: calc(var(--u) * 1.25); }
+.tl .fs-styr { margin-top: calc(var(--u) * 0.75); gap: calc(var(--u) * 1.5); padding-inline: calc(var(--p) * 24); }
+.tl .fs[data-pc] .fs-styr .fs-info { display: flex; flex-direction: column; justify-content: center; box-sizing: border-box; flex: 0 1 calc(var(--p) * 580); max-width: calc(var(--p) * 580); height: calc(var(--u) * 7.2); padding-block: 0; padding-inline: calc(var(--u) * 2.5) calc(var(--u) * 1.5); border-radius: calc(var(--u) * 2); box-shadow: 0 0 0 max(0.5px, var(--p)) rgb(11 20 38 / 0.1), 0 calc(var(--p) * 16) calc(var(--p) * 24) calc(var(--p) * -20) rgb(11 20 38 / 0.5); }
+.tl .fs[data-pc] .fs-k { column-gap: calc(var(--p) * 10); }
+.tl .fs[data-pc] .fs-k b { font-size: calc(var(--p) * 5 + var(--u) * 1.5); }
+.tl .fs[data-pc] .fs-k small { font-size: calc(var(--p) * 4 + var(--u) * 1.15); gap: calc(var(--p) * 6); }
+.tl .fs[data-pc] .fs-k strong { font-size: calc(var(--p) * 6 + var(--u) * 1.8); }
+.tl .fs[data-pc] .fs-k i { width: calc(var(--u) * 3.8); height: calc(var(--u) * 3.8); }
+.tl .fs[data-pc] .fs-k i svg { width: 55%; height: 55%; }
+.tl .fs-pil { width: calc(var(--p) * 12 + var(--u) * 4); height: calc(var(--p) * 12 + var(--u) * 4); box-shadow: 0 0 0 max(0.5px, var(--p)) rgb(11 20 38 / 0.14); }
+.tl .fs-pil svg { width: 47%; height: 47%; }
+/* Holderen rundt kortet har faste mål (navneplate, logo, rammer og skygger). Her er PC-målene skalert, så kortet er likt PC */
+html .tl .fs .fan-slab { border-width: max(0.5px, var(--p)); border-radius: calc(var(--p) * 12); box-shadow: inset 0 0 0 calc(var(--p) * 1.5) rgb(255 255 255 / 0.95), inset 0 calc(var(--p) * -4) calc(var(--p) * 6) calc(var(--p) * -2) rgb(100 116 139 / 0.3), 0 0 0 max(0.5px, var(--p)) rgb(11 20 38 / 0.1), 0 calc(var(--p) * 26) calc(var(--p) * 32) calc(var(--p) * -20) rgb(11 20 38 / 0.6) !important; }
+.tl .fs[data-holder] .fs-kort { border-radius: calc(var(--p) * 12); }
+.tl .fan-slab > div:first-child { border-radius: calc(var(--p) * 6); box-shadow: inset 0 0 0 max(0.5px, var(--p)) rgb(207 166 83 / 0.7); }
+.tl .fan-slab > div:first-child > :first-child { height: calc(var(--p) * 26); }
+.tl .fan-slab > div:first-child p:first-child { font-size: calc(var(--p) * 11); }
+.tl .fan-slab > div:first-child p:last-child { font-size: calc(var(--p) * 10); }
+html[data-glans] .tl .fan-window { border-radius: calc(var(--p) * 4); box-shadow: 0 0 0 var(--p) rgb(15 23 42 / 0.25), 0 0 0 calc(var(--p) * 3) rgb(255 255 255 / 0.9), 0 0 0 calc(var(--p) * 4) rgb(100 116 139 / 0.25), 0 calc(var(--p) * 2) calc(var(--p) * 6) rgb(15 23 42 / 0.2); }
+.tl .fs-k-loft { gap: calc(var(--p) * 3); padding: var(--p) calc(var(--p) * 7); font-size: calc(var(--p) * 11); }
+.tl .fs-k-loft svg { width: 1em; height: 1em; }
 @media (prefers-reduced-motion: reduce) { .fs, .fs-inn { animation: none; } .fs-farge img { transition: none; } }
 /* De aller smaleste telefonene: mindre kortbilde og tekst, så navnet får plass */
 @media (max-width: 359px) { .fk-bilde { width: 104px; } .fk-bilde img { height: 124px; } .fk-tekst { padding: 19px 12px 14px 12px; } .fk-tekst b { font-size: 15.5px; } .fk-tekst strong { font-size: 21px; } }
