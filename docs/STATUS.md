@@ -188,3 +188,8 @@ Eieren spurte «Har du mulighet å lage den større og mer tilpasset telefon ute
   Trykktest punkt for punkt viser at hele knappen kan trykkes (30 px høy).
 - Skript: `docs/utkast-forside/maal-telefon-tilpasset.js` og `test-telefon-infolinje.js`.
 Settes live ved å flette grenen inn i main når eieren sier «sett live». Angre etterpå: `TL_STORRELSE = "lik"`.
+
+## LIVE: TELEFONTOPPEN TILPASSET TELEFON 15. des
+Eieren sa «Sett live». Flettet inn som 5f5c918 (main sto på 30d9db3 før).
+**Angre (tilbake til «alt forstørret likt fra PC», 45 %):** sett `TL_STORRELSE = "lik"` i `src/components/MobilForside.tsx`, bygg og legg ut.
+**Helt tilbake til den opprinnelige telefonforsiden:** `TOPP = "scene"` samme sted.
