@@ -99,3 +99,9 @@ Eieren ba om A (tekst til venstre, vifte til høyre) med dagens overskrift «Fin
 undertekst. Skisse med `docs/utkast-forside/oppsett-A-dagens-tekst.js`: PC med overskriften over to linjer
 («Finn ditt / neste kort»), telefon i to utgaver (to linjer venstrestilt, eller én linje venstrestilt).
 Venter på eierens valg. Bygges som ordentlig utkast på egen gren med film før noe går live.
+
+## FORSLAG A2 MED DAGENS TEKST 15. des (bare skisse, ingenting bygget)
+Eieren ba også om A2 (A med kategoriene) med dagens overskrift «Finn ditt *neste* kort». Skisse med
+`docs/utkast-forside/oppsett-A2-dagens-tekst.js`: PC med kategoriene under knappene («Finn etter type»),
+telefon med kategoriene rett under overskriften og uten de to knappene, i to utgaver (to linjer / én linje).
+Venter på eierens valg mellom A og A2 og telefonutgave. Bygges som ordentlig utkast med film før noe går live.
