@@ -162,3 +162,10 @@ Eieren spurte «Klarer vi å lage hele litt større?» etter at «lik PC» gikk 
 - Berøringstesten er bestått, 0 feil på siden, axe 0 brudd (23 bestått). PC-testene uendret (15/15 vindusstørrelser).
 - Måleskript: `docs/utkast-forside/maal-telefon-storrelse.js` (K= og W= velger målestokker og bredder).
 Settes live ved å flette grenen inn i main når eieren sier «sett live».
+
+## LIVE: TELEFONTOPPEN 45 % STØRRE 15. des
+Eieren sa «Sett live, med forbehold om å angre». Flettet inn som 4716ad6 (main sto på 62c6973 før).
+**Angre (tilbake til «helt lik PC, nedskalert»):** i `.tl`-blokken i `src/app/globals.css`: sett `--k: 1`,
+`padding-left: calc(var(--p) * 92)`, og bytt `text-wrap: balance` med `white-space: nowrap` på `.tl-tekst p`
+(eller `git revert -m 1 4716ad6`). Bygg og legg ut.
+**Helt tilbake til den opprinnelige telefonforsiden:** `TOPP = "scene"` i `src/components/MobilForside.tsx`.
