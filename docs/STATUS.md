@@ -84,3 +84,12 @@ forsiden (PC 1440×860 og telefon 390×780) med `docs/utkast-forside/overskrift-
 - D «*Samlingen* din starter her» – større overskrift, knappene på hver side av infolinjen på PC.
 Anbefalt: C (har «fotballkort» i overskriften, og kategoriene gir en vei inn). Venter på eierens valg.
 Det valgte forslaget bygges som ordentlig utkast på egen gren før noe går live.
+
+## FLERE VARIANTER AV FORSLAG A 15. des (bare skisser, ingenting bygget)
+Eieren ba om flere forslag av A (tekst til venstre, vifte til høyre). Fire skisser med
+`docs/utkast-forside/oppsett-A-varianter.js`, alle med overskriften «Der samlere finner *hverandre*»:
+- A1 speilvendt (vifta til venstre på PC; knappene før vifta på telefon)
+- A2 med kategoriene under knappene (telefon: kategoriene rett under overskriften, knappene borte)
+- A3 kortinfo og piler i venstre kolonne, større kort (429 px mot 383 på 1440×860)
+- A4 tre punkter under knappene: «Innlogging med Vipps», «Chat rett fra annonsen», «Kjøper og selger avtaler direkte»
+Punktene i A4 er nye formuleringer på forsiden og bør innom Låvli før de går live. Venter på eierens valg.
