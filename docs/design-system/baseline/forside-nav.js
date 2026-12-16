@@ -286,8 +286,10 @@ function avstandTekstKort(side) {
     const k = midt.getBoundingClientRect();
     const tekstHoyre = Math.max(h1Hoyre, sisteKnapp.right);
     const ved = k.left >= tekstHoyre - 1; // teksten står til venstre for kortet (delt oppsett), ellers over det
+    // Feltet vifta ligger i (.tl-scene / .mag-kortscene) begynner til venstre for kortet i midten: der vises sidekortene, tonet ut mot kanten
+    const scene = [...document.querySelectorAll(".tl-scene, .mag-kortscene")].find(synlig).getBoundingClientRect();
     return { oppsett: ved ? "tekst til venstre, vifte til høyre" : "tekst over vifta", h1Tekstbredde: r1(h1Hoyre - h1Venstre), h1Linjer, tekstHoyre: r1(tekstHoyre), kortVenstre: r1(k.left),
-      vannrett: r1(k.left - tekstHoyre), knapperBunn: r1(sisteKnapp.bottom + scrollY), kortTopp: r1(k.top + scrollY), loddrett: r1(k.top - sisteKnapp.bottom) };
+      vannrett: r1(k.left - tekstHoyre), sceneVenstre: r1(scene.left), tilScene: r1(scene.left - tekstHoyre), knapperBunn: r1(sisteKnapp.bottom + scrollY), kortTopp: r1(k.top + scrollY), loddrett: r1(k.top - sisteKnapp.bottom) };
   });
 }
 
@@ -361,12 +363,20 @@ async function kreverBeroring(okt) {
 /**
  * Venter til det som synes i vinduet er ferdig: bildene er hentet og pakket ut, og overganger og animasjoner er ferdige.
  * Uten dette kunne et bilde bli tatt mens et annonsebilde ennå var uskarpt, eller midt i en overgang.
+ *
+ * Samme kortbilde står flere steder på forsiden (i vifta og på annonsekortet), i flere størrelser. Chromium bruker en større
+ * utgave som alt er hentet i stedet for å hente en mindre, så hvilken utgave et annonsekort fikk, kom an på hva som rakk å
+ * starte først da siden ble lastet. Det ga små forskjeller i kortbildene fra kjøring til kjøring. Her får hvert bilde som er
+ * lastet, velge utgave på nytt (srcset settes til samme verdi). Da er alt hentet, og valget blir det samme hver gang.
  */
 async function roligSide(side) {
   await side.evaluate(async () => {
     const pause = (ms) => new Promise((r) => setTimeout(r, ms));
     const iVindu = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth; };
     const lastet = (b) => (b.complete ? b.decode().catch(() => {}) : new Promise((r) => { b.addEventListener("load", r, { once: true }); b.addEventListener("error", r, { once: true }); }));
+    const medUtgaver = [...document.images].filter((b) => b.getAttribute("srcset") && b.complete && b.currentSrc);
+    for (const b of medUtgaver) b.setAttribute("srcset", b.getAttribute("srcset"));
+    await Promise.race([Promise.all(medUtgaver.map(lastet)), pause(4000)]);
     await Promise.race([Promise.all([...document.images].filter(iVindu).map(lastet)), pause(4000)]);
     const ferdige = document.getAnimations().filter((a) => a.effect?.getComputedTiming().iterations !== Infinity).map((a) => a.finished.catch(() => {}));
     await Promise.race([Promise.all(ferdige), pause(2500)]);
@@ -441,34 +451,37 @@ async function forside(okt) {
       hel ? "vifta er satt tilbake på første kort etter at hele siden var lastet" : "tatt før vifta byttet kort første gang",
       `oppsett: ${a.oppsett}`,
       `overskriften står på ${a.h1Linjer} ${a.h1Linjer === 1 ? "linje" : "linjer"}, teksten er ${a.h1Tekstbredde} px bred`,
-      a.vannrett >= 0 ? `avstand fra tekst (x ${a.tekstHoyre}) til kortet i midten (x ${a.kortVenstre}): ${a.vannrett} px` : `avstand fra knappene (y ${a.knapperBunn}) ned til kortet i midten (y ${a.kortTopp}): ${a.loddrett} px`,
+      a.vannrett >= 0 ? `avstand fra tekst (x ${a.tekstHoyre}) til kortet i midten (x ${a.kortVenstre}): ${a.vannrett} px, og til feltet vifta ligger i (x ${a.sceneVenstre}): ${a.tilScene} px` : `avstand fra knappene (y ${a.knapperBunn}) ned til kortet i midten (y ${a.kortTopp}): ${a.loddrett} px`,
     ].join(" · ");
     rad = await bilde(okt, "forside", { hel, status, merknad, velgere: { ...toppenAvForsiden(vindu), ...restenAvForsiden(vindu), ...toppVelgere(vindu) } });
+    // De samme tallene som i merknaden, som egne felt i målefilen, så senere faser kan sammenligne dem direkte
+    rad.vifte = { midtkort: forLasting.kort, kortNr: forLasting.midt + 1, antallKort: forLasting.antall };
+    rad.tekstOgKort = a;
     const etter = await vifte(side);
     if (forLasting.midt === 0 && etter.midt === 0 && etter.iRo) break;
     // Vifta rakk å bytte kort: raden forkastes og siden lastes på nytt
     if (forsok === 3) throw new Error("vifta sto ikke på første kort da bildet ble tatt");
     rad.forkastet = true; // tas ut av målefilen til slutt; bildet skrives over av neste forsøk
   }
-  await fellesUtsnitt(okt);
+  await fellesUtsnitt(okt, status);
   return rad;
 }
 
 /** Utsnitt av toppmenyen (alle vinduer), bunnmenyen (berøring) og bunnteksten (FIRE), tatt på forsiden. */
-async function fellesUtsnitt(okt) {
+async function fellesUtsnitt(okt, status) {
   const { side, vindu } = okt;
   await side.evaluate(() => scrollTo(0, 0));
-  await bilde(okt, "toppmeny", { element: "header.sticky", velgere: toppVelgere(vindu), merknad: "på forsiden, øverst på siden" });
-  if (erBeroring(vindu)) await bunnmenyUtsnitt(okt, "bunnmeny--forside");
+  await bilde(okt, "toppmeny", { element: "header.sticky", status, velgere: toppVelgere(vindu), merknad: "på forsiden, øverst på siden" });
+  if (erBeroring(vindu)) await bunnmenyUtsnitt(okt, "bunnmeny--forside", status);
   if (!FIRE.includes(vindu)) return;
   if (erPc(vindu)) {
     await side.locator("footer").scrollIntoViewIfNeeded();
-    await bilde(okt, "bunntekst", { element: "footer", velgere: BUNNTEKST });
+    await bilde(okt, "bunntekst", { element: "footer", status, velgere: BUNNTEKST, merknad: "på forsiden" });
     return;
   }
   // Berøring: bunnteksten er høyere enn vinduet på telefon, så utsnittet tas som striper. Vindusbildet felles.js tar, slettes.
   const topp = await side.locator("footer").evaluate((e) => { e.scrollIntoView({ block: "end" }); return Math.round(e.getBoundingClientRect().top + scrollY); });
-  await egetUtsnitt(okt, "bunntekst", { velgere: BUNNTEKST, merknad: "bunnteksten har ekstra luft nederst, der bunnmenyen ligger over; utsnittet er satt sammen av striper" }, "footer", (fil) => stripebilde(okt, fil, topp));
+  await egetUtsnitt(okt, "bunntekst", { status, velgere: BUNNTEKST, merknad: "på forsiden; bunnteksten har ekstra luft nederst, der bunnmenyen ligger over; utsnittet er satt sammen av striper" }, "footer", (fil) => stripebilde(okt, fil, topp));
 }
 
 /** Etter ett trykk på neste-pil: kort 2 står i midten og infolinjen har byttet. */
@@ -482,7 +495,8 @@ async function vifteNeste(okt) {
   const v = await vifte(side);
   const henger = await side.locator(toppenAvForsiden(vindu).pilNeste).first().evaluate((e) => e.matches(":hover"));
   const pil = erPc(vindu) ? "musa er flyttet bort fra pilen" : henger ? "pilen står mørk etter trykket (på berøring blir «mus over» hengende til neste trykk et annet sted)" : "pilen er lys igjen etter trykket";
-  await bilde(okt, "forside--vifte-neste", { status, velgere: toppenAvForsiden(vindu, 2), merknad: `etter ett trykk på «Neste kort»: ${v.kort} (kort 2 av ${v.antall}) står i midten; ${pil}` });
+  const rad = await bilde(okt, "forside--vifte-neste", { status, velgere: toppenAvForsiden(vindu, 2), merknad: `etter ett trykk på «Neste kort»: ${v.kort} (kort 2 av ${v.antall}) står i midten; ${pil}` });
+  rad.vifte = { midtkort: v.kort, kortNr: v.midt + 1, antallKort: v.antall };
 }
 
 /** Mus over et element i toppen av forsiden (PC). Vifta holdes i ro på første kort. */
@@ -490,10 +504,17 @@ async function musOver(okt, navn, velger, hva, ekstra = {}) {
   const { side, vindu } = okt;
   const status = await t.ga(side, "/");
   await stillVifte(side);
+  const stil = () => side.locator(velger).first().evaluate((e) => Object.fromEntries([...getComputedStyle(e)].map((k) => [k, getComputedStyle(e).getPropertyValue(k)])));
+  const uten = await stil();
   await side.locator(velger).first().hover();
   await side.waitForFunction((v) => [...document.querySelectorAll(v)].some((e) => e.matches(":hover")), velger);
   await ferdigAnimert(side, velger);
-  await bilde(okt, navn, { status, velgere: { ...toppenAvForsiden(vindu), ...ekstra }, merknad: `mus over ${hva}` });
+  const med = await stil();
+  // Hva «mus over» faktisk endrer på elementet (hele den beregnede stilen, ikke bare det som måles ellers)
+  const endret = Object.keys(uten).filter((k) => uten[k] !== med[k]);
+  const rad = await bilde(okt, navn, { status, velgere: { ...toppenAvForsiden(vindu), ...ekstra },
+    merknad: `mus over ${hva}; ${endret.length ? `endrer ${endret.join(", ")}` : "ingenting i stilen på elementet endrer seg (ingen synlig «mus over»)"}` });
+  rad.musOverEndrer = endret;
 }
 
 /** Tastaturfokus på første knapp i toppen av forsiden. */

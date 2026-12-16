@@ -32,6 +32,7 @@ async function steg(navn, vindu, jobb) {
   const okt = await t.apne(vindu);
   try {
     await jobb(okt);
+    await kreverBeroring(okt);
   } catch (e) {
     antallFeil += 1;
     console.log(`FEIL ${navn}--${vindu}: ${String(e.message).split("\n").slice(0, 2).join(" | ")}`);
@@ -91,7 +92,7 @@ async function musOver(side, velger, maalt = velger) {
   await side.waitForTimeout(600); // overgangene varer 150–500 ms
   const etter = await les(side, maalt, EGENSKAPER);
   const ulike = EGENSKAPER.filter((k) => forst[k] !== etter[k]).map((k) => `${k}: ${forst[k]} -> ${etter[k]}`);
-  return endret && ulike.length ? `Endret ved mus over: ${ulike.join("; ")}` : "Ingen stilendring ved mus over.";
+  return endret && ulike.length ? `Endret ved mus over: ${ulike.join("; ")}.` : "Ingen stilendring ved mus over.";
 }
 
 /** Skriver bokstav for bokstav, slik en bruker gjør, så forslagslisten åpner seg. */
@@ -287,25 +288,90 @@ async function gullramme(side) {
 
 // ---------- Bilde av hele siden ----------
 
+/** Stopper hvis berøringsemuleringen er slått av (se bildeMedHel). Da ville bilder og målinger vært av oppsettet for mus. */
+async function kreverBeroring(okt) {
+  if (!beroring(okt.vindu)) return;
+  const grov = await okt.side.evaluate(() => matchMedia("(pointer: coarse)").matches);
+  if (!grov) throw new Error("berøringsemuleringen er slått av; bildet er av oppsettet for mus");
+}
+
+/**
+ * Det som står fast i vinduet mens siden rulles: toppmenyen (og filterlinjen i markedet fra 768 px) øverst, bunnmenyen nederst.
+ * Gir høyden på hver av dem, pluss 24 px for skyggen under toppmenyen og «Selg»-knappen som stikker opp over bunnmenyen.
+ */
+const fastIVindu = (side) =>
+  side.evaluate(() => {
+    let topp = 0, bunn = 0;
+    for (const e of document.querySelectorAll("body *")) {
+      const s = getComputedStyle(e);
+      if (s.position !== "sticky" && s.position !== "fixed") continue;
+      const r = e.getBoundingClientRect();
+      if (r.width < innerWidth / 2 || r.height === 0 || s.visibility === "hidden" || s.opacity === "0") continue;
+      if (s.position === "sticky") {
+        if (s.top !== "auto") topp = Math.max(topp, parseFloat(s.top) + r.height);
+      } else if (r.bottom <= innerHeight / 2) topp = Math.max(topp, r.bottom);
+      else if (r.top >= innerHeight / 2) bunn = Math.max(bunn, innerHeight - r.top);
+    }
+    return { topp: topp ? Math.ceil(topp) + 24 : 0, bunn: bunn ? Math.ceil(bunn) + 24 : 0 };
+  });
+
+/**
+ * Bilde av hele siden satt sammen av striper: siden rulles ett vindu om gangen, hvert vindu klippes mellom det som står
+ * fast øverst og nederst, og stripene settes sammen på et lerret i en tom fane. Vinduet og oppsettet røres ikke.
+ * Toppmenyen kommer med i første stripe og bunnmenyen i siste, slik de står øverst og nederst på siden.
+ */
+async function stripebilde(okt, fil) {
+  const { side } = okt;
+  const m = await side.evaluate(() => ({ b: innerWidth, h: innerHeight, hoyde: document.documentElement.scrollHeight, dpr: devicePixelRatio, rull: scrollY }));
+  const fast = await fastIVindu(side);
+  if (m.hoyde * m.dpr > 16384) throw new Error(`siden er ${m.hoyde} px høy; lerretet tåler ikke mer enn ${Math.floor(16384 / m.dpr)} px`);
+  if (m.h - fast.topp - fast.bunn < 100) throw new Error("for lite av vinduet er fritt mellom toppmeny og bunnmeny");
+  const maksRull = Math.max(0, m.hoyde - m.h);
+  const lerret = await side.context().newPage();
+  await lerret.evaluate(({ b, h }) => { const c = document.createElement("canvas"); c.width = b; c.height = h; window.lerret = c; }, { b: Math.round(m.b * m.dpr), h: Math.round(m.hoyde * m.dpr) });
+  let dekket = 0;
+  while (dekket < m.hoyde) {
+    const rull = Math.max(0, Math.min(maksRull, dekket === 0 ? 0 : dekket - fast.topp));
+    const y0 = dekket - rull;
+    const y1 = Math.min(rull >= maksRull ? m.h : m.h - fast.bunn, m.hoyde - rull);
+    // Rull, og vent til bildene som nå er i vinduet er pakket ut og tegnet
+    await side.evaluate(async (y) => {
+      scrollTo({ top: y, behavior: "instant" });
+      const iVindu = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.top < innerHeight; };
+      await Promise.all([...document.images].filter((b) => b.complete && iVindu(b)).map((b) => b.decode().catch(() => {})));
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    }, rull);
+    await side.waitForTimeout(80);
+    const png = await side.screenshot({ type: "png", clip: { x: 0, y: y0, width: m.b, height: y1 - y0 } });
+    await lerret.evaluate(async ({ data, y }) => {
+      const flis = new Image();
+      flis.src = "data:image/png;base64," + data;
+      await flis.decode();
+      window.lerret.getContext("2d").drawImage(flis, 0, y);
+    }, { data: png.toString("base64"), y: Math.round(dekket * m.dpr) });
+    dekket = rull + y1;
+  }
+  const jpeg = await lerret.evaluate(() => window.lerret.toDataURL("image/jpeg", 0.9).split(",")[1]);
+  await lerret.close();
+  fs.writeFileSync(path.join(UT, "bilder", GRUPPE, fil), Buffer.from(jpeg, "base64"));
+  await side.evaluate((y) => scrollTo({ top: y, behavior: "instant" }), m.rull);
+}
+
 /**
  * Som bilde() i felles.js med valg.hel, men riktig i berøringsvinduer.
- * Playwrights «fullPage» slår av berøringsmodus i Chromium (pointer: coarse blir pointer: fine) til neste sidelasting.
+ * Playwrights «fullPage» slår av berøringsemuleringen i Chromium (pointer: coarse blir pointer: fine) til neste sidelasting.
  * Da vises PC-oppsettet (ingen bunnmeny, flere knapper i toppmenyen), både på bildet av hele siden og i målingene etterpå.
- * Her tas derfor vanlig bilde og målinger først. Bildet av hele siden tas ved å gjøre vinduet like høyt som siden.
+ * Å strekke vinduet til sidens høyde går heller ikke: korte sider vokser da, fordi innholdet har en minstehøyde på 62 % av vinduet.
+ * Her tas derfor vanlig bilde og målinger først, og bildet av hele siden som striper (se stripebilde).
  */
 async function bildeMedHel(okt, navn, valg) {
   if (!beroring(okt.vindu)) return t.bilde(okt, navn, { ...valg, hel: true });
-  const { side, vindu } = okt;
+  await kreverBeroring(okt);
   const rad = await t.bilde(okt, navn, { ...valg, hel: false });
-  const { width, height } = VINDUER[vindu].viewport;
-  const hoyde = () => side.evaluate(() => document.documentElement.scrollHeight);
-  await side.setViewportSize({ width, height: await hoyde() });
-  await side.setViewportSize({ width, height: await hoyde() }); // en gang til, i tilfelle høyden endret seg med vinduet
-  await side.waitForTimeout(400);
-  await side.screenshot({ type: "jpeg", quality: 90, path: path.join(UT, "bilder", GRUPPE, `${navn}--${vindu}--hel.jpg`) });
-  await side.setViewportSize({ width, height });
+  await stripebilde(okt, `${navn}--${okt.vindu}--hel.jpg`);
+  await kreverBeroring(okt);
   rad.hel = true;
-  rad.merknad = [rad.merknad, "Hele siden er tatt med vinduet strukket til sidens høyde, så berøringsoppsettet beholdes; bunnmenyen står derfor nederst på bildet."].filter(Boolean).join(" ");
+  rad.merknad = [rad.merknad, "Hele siden er satt sammen av striper, så berøringsoppsettet beholdes; toppmenyen står øverst og bunnmenyen nederst på bildet."].filter(Boolean).join(" ");
   return rad;
 }
 
@@ -413,8 +479,11 @@ async function side2(okt) {
   const status = await apneMarked(okt, "/marked?side=2");
   await synlig(okt.side, 'nav[aria-label="Sider"] button[aria-current="page"]:text-is("2")');
   await t.lastAlt(okt.side);
+  // Sidevelgeren ligger under kortene. Den rulles til midten av vinduet, så det vanlige bildet viser at side 2 er valgt.
+  await okt.side.evaluate(() => document.querySelector('nav[aria-label="Sider"]').scrollIntoView({ block: "center", behavior: "instant" }));
+  await okt.side.waitForTimeout(250);
   const v = markedVelgere(okt.vindu);
-  await bildeMedHel(okt, "marked--side-2", { status, merknad: "Tre annonser på side 2. Sidevelgeren ligger under kortene; se bildet av hele siden.",
+  await bildeMedHel(okt, "marked--side-2", { status, merknad: "Tre annonser på side 2. Vinduet er rullet så sidevelgeren står midt i bildet; toppen av siden vises på bildet av hele siden.",
     velgere: { sidevelger: v.sidevelger, sideAktiv: v.sideAktiv, sideAnnen: v.sideAnnen, sideForrige: v.sideForrige, sideNeste: v.sideNeste, antall: v.antall, kortRamme: "main .group .card-frame", eksempelMerke: v.eksempelMerke } });
 }
 
@@ -437,7 +506,7 @@ async function hjerteMusOver(okt) {
   const status = await apneMarked(okt);
   const hjerte = `${kort(HAALAND)} > button[aria-pressed]`;
   const endring = await musOver(okt.side, hjerte);
-  await t.bilde(okt, "marked--hjerte-mus-over", { status, velgere: { hjerte, hjerteIkon: `${hjerte} svg` }, merknad: `Musa over hjertet. ${endring}` });
+  await t.bilde(okt, "marked--hjerte-mus-over", { status, velgere: { hjerte, hjerteIkon: `${hjerte} svg` }, merknad: `Musa over hjertet. ${endring} Hjertet ligger på kortet, så kortet er også i mus over-tilstand (bildet forstørret, tittelen understreket).` });
 }
 
 async function hjerteFokus(okt) {
@@ -448,8 +517,10 @@ async function hjerteFokus(okt) {
   const hjerte = `${kort(HAALAND)} > button:focus-visible`;
   await synlig(okt.side, hjerte);
   await okt.side.waitForTimeout(250);
-  const ring = await les(okt.side, hjerte, ["outlineStyle", "outlineWidth", "outlineColor", "outlineOffset"]);
-  await t.bilde(okt, "marked--hjerte-fokus", { status, velgere: { hjerteFokus: hjerte }, merknad: `Tastaturfokus med Tab. Fokusring: ${JSON.stringify(ring)}` });
+  const ring = await les(okt.side, hjerte, ["outlineStyle", "outlineWidth", "outlineColor", "outlineOffset", "borderTopLeftRadius"]);
+  const utenFokus = await les(okt.side, `${kort(RONALDINHO)} > button[aria-pressed]`, ["borderTopLeftRadius"]);
+  await t.bilde(okt, "marked--hjerte-fokus", { status, velgere: { hjerteFokus: hjerte, hjerteUtenFokus: `${kort(RONALDINHO)} > button[aria-pressed]` },
+    merknad: `Tastaturfokus med Tab. Fokusring: ${JSON.stringify(ring)}. Hjørneradius uten fokus: ${utenFokus.borderTopLeftRadius}.` });
 }
 
 async function hjerteTrykket(okt) {
@@ -526,12 +597,18 @@ async function toppsokForslag(okt) {
       forslagNavn: 'header [role="option"] span.font-medium', forslagType: 'header [role="option"] span.text-xs' } });
 }
 
-/** Et populært søk som er valgt (mørk chip). Vises bare når søket ikke gir treff. */
+/** Et populært søk som er valgt (data-current="true"). Vises bare når søket ikke gir treff. Merknaden sier om chipen faktisk ser annerledes ut. */
 async function populaertValgt(okt) {
   const v = { ...sokVelgere(okt.vindu, "uten"), populaerChipValgt: 'main section .flex-wrap button[data-current="true"]' };
   const status = await t.ga(okt.side, "/sok?q=Messi");
   await synlig(okt.side, v.populaerChipValgt);
-  await t.bilde(okt, "sok--populaert-valgt", { status, velgere: { populaerChipValgt: v.populaerChipValgt, populaerChip: v.populaerChip, h1: v.h1, h1Sokeord: v.h1Sokeord, tomBoks: v.tomBoks }, merknad: "Søk på «Messi» gir ingen treff lokalt, så chipen «Messi» under Populære søk er valgt." });
+  await iRo(okt.side, v.populaerChipValgt);
+  const STIL = ["color", "backgroundColor", "boxShadow"];
+  const valgt = await les(okt.side, v.populaerChipValgt, STIL);
+  const annen = await les(okt.side, 'main section .flex-wrap button:not([data-current="true"])', STIL);
+  const lik = STIL.every((k) => valgt[k] === annen[k]);
+  await t.bilde(okt, "sok--populaert-valgt", { status, velgere: { populaerChipValgt: v.populaerChipValgt, populaerChip: v.populaerChip, h1: v.h1, h1Sokeord: v.h1Sokeord, tomBoks: v.tomBoks },
+    merknad: `Søk på «Messi» gir ingen treff lokalt, så chipen «Messi» under Populære søk er merket som valgt (data-current="true"). ${lik ? "Den ser likevel helt lik ut som de andre chipene (samme farge, bakgrunn og skygge)." : `Valgt: ${JSON.stringify(valgt)}; ikke valgt: ${JSON.stringify(annen)}.`}` });
 }
 
 async function solgtSokUtenTreff(okt) {
