@@ -244,3 +244,12 @@ Kontroll: `docs/utkast-forside/zoom-piler-telefon.js` (375, 390, 393, 402, 430):
 - Lange navn krymper så de får plass på én linje: `min(ønsket, plass / antall tegn / tegnbredde)`, med nedre grense 6 m (navn) og 5,5 m (sett); under grensen kuttes teksten med «…». `--tegn` settes på `<p>` i `HeroFan.tsx` (Slab).
 - Kortet blir 6 px høyere; luften ned til infolinjen er 20 px (før 26).
 - Kontroll: `docs/utkast-forside/maal-navneplate-telefon.js` (bredder 320–430), berøringstesten og PC-testene bestått lokalt.
+
+## Testadresse med passord (16.12.2026)
+- **Adresse:** https://hobbystrada-test.vercel.app – følger grenen `testside`. Alt som sendes til `testside`, legges ut der i løpet av et par minutter. Den ekte siden (`main`) påvirkes ikke.
+- **Passord:** nettsidens eget passord (`/privat`), fra miljøvariabelen `SITE_PASSWORD` for **Preview** i Vercel. Eieren setter verdien selv i Vercel; den skal ikke skrives i chatten. Etter bytte: tom commit på `testside` for ny utrulling.
+- **Unntak fra Vercel-innlogging:** bare denne ene adressen er unntatt (Vercel → Settings → Deployment Protection → Deployment Protection Exceptions). Alle andre forhåndsvisninger krever fortsatt Vercel-innlogging. Fjernes samme sted, eller med `PATCH /v1/aliases/hobbystrada-test.vercel.app/protection-bypass` og `{"override":{"scope":"alias-protection-override","action":"revoke"}}`.
+- **Skjult for Google:** `robots.txt` sier `Disallow: /` og sidene har `noindex`, fordi passordet er satt.
+- **Forskjeller fra den ekte siden:** samme database (samme annonser), men ingen Vipps-nøkler og ingen e-postnøkkel i Preview. Innlogging med Vipps og e-post virker derfor ikke på testadressen.
+- **Bruk:** designsystemet fra designeren bygges på `testside` (eller en gren som flettes inn dit) og vurderes der før noe går til `main`.
+- **Skriftfilene (Suisse Intl):** skal ikke sendes til GitHub så lenge prosjektet er offentlig, og ikke legges ut på den ekte siden før lisensen står på HOBBYSTRADA ULLEBERG.
