@@ -1254,7 +1254,8 @@ html[data-stil="pro"] .font-heading.pris-tall { font-weight: 600; }
 .tl-knapper a:first-child:active { background: var(--action-primary-pressed); }
 
 /* ---- Forsidetoppen: designerens gradient «Midnight» med hvit tekst (bryter: src/lib/forside-bakgrunn.ts) ---- */
-:root { --gradient-midnight: linear-gradient(135deg, #101216 0%, #101754 50%, #263CFF 100%); }
+/* Mørkere enn designerens Midnight etter eierens ønske 16.12.2026: blue-950 → blue-900 → blue-800 (alle fra tokens.css). */
+:root { --gradient-midnight: linear-gradient(135deg, #0B1035 0%, #101754 50%, #111D8A 100%); }
 .forside-midnight { background: var(--gradient-midnight) !important; color: var(--text-inverse); }
 .forside-midnight::before, .forside-midnight::after { display: none !important; }
 .forside-midnight :is(.mt-h, .tl-h), .forside-midnight :is(.mt-h, .tl-h) * { color: var(--text-inverse) !important; -webkit-text-fill-color: var(--text-inverse) !important; background-image: none !important; }
@@ -1280,3 +1281,8 @@ html[data-stil="pro"] .font-heading.pris-tall { font-weight: 600; }
 /* Kortvifta uten toning: ingen uttoning mot kantene og ingen mørk hinne over sidekortene (eierens ønske 16.12.2026). Størrelse og plassering er uendret. */
 html .mag .mag-kortscene, html .tl .tl-scene { -webkit-mask-image: none !important; mask-image: none !important; }
 html .fs .fs-dim { display: none !important; }
+/* PC-forsiden: hele venstre kort synes. Vifta klippes ved ytterkanten av de to sidekortene (1,19 × kortbredden fra midten), ikke ved kolonnen. */
+@media (min-width: 1024px) {
+  html[data-vis="magasin"] .mag.mag-delt:has(.mag-kortscene) .mag-kortscene { overflow: visible; }
+  html[data-vis="magasin"] .mag.mag-delt .mag-kortscene .fs[data-apen] { overflow: visible; clip-path: inset(-400px calc(50% - 1.19 * var(--kw))); }
+}

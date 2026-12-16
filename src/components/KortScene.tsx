@@ -44,14 +44,16 @@ const mod = (i: number, n: number) => ((i % n) + n) % n;
 const OPPSETT = {
   mobil: { steg: 78, steg2: 68, s1: 0.24, s2: 0.08, d1: 0.28, d2: 0.16 },
   pc: { steg: 88, steg2: 74, s1: 0.18, s2: 0.13, d1: 0.16, d2: 0.2 },
+  /** PC-forsiden med tekst til venstre: sidekortene står 10 % lenger inn bak midtkortet, så hele venstre kort får plass uten å gå inn i teksten. */
+  pcTett: { steg: 78, steg2: 74, s1: 0.18, s2: 0.13, d1: 0.16, d2: 0.2 },
 } as const;
 
 /**
  * Hvor et kort står når det er «d» plasser fra midten (d = 0 er kortet som er fremme).
  * Forskyvningen er i prosent av kortets egen bredde, så oppsettet følger kortstørrelsen på alle skjermer.
  */
-function plass(d: number, pc = false) {
-  const L = pc ? OPPSETT.pc : OPPSETT.mobil;
+function plass(d: number, pc = false, tett = false) {
+  const L = pc ? (tett ? OPPSETT.pcTett : OPPSETT.pc) : OPPSETT.mobil;
   const a = Math.abs(d);
   // Nabokortene står litt inn bak kortet i midten, så hele kortet med rammen synes. Kortene to plasser unna synes bare på brede skjermer.
   const x = Math.sign(d) * (Math.min(a, 1) * L.steg + Math.max(a - 1, 0) * L.steg2);
@@ -103,6 +105,7 @@ export function KortScene({
   info = "full",
   pc = false,
   ettSidekort = false,
+  tett = false,
 }: {
   kort: KarusellKort[];
   apen?: boolean;
@@ -112,6 +115,8 @@ export function KortScene({
   /** Sett når det bare er plass til ett kort på hver side (PC-oppsettet på telefon). Kortene lenger ut ligger da utenfor
    *  det synlige, og tas ut av tastaturrekkefølgen og skjermleseren (inert) til de kommer inn. De er fortsatt tegnet. */
   ettSidekort?: boolean;
+  /** Sidekortene tettere inntil midtkortet (OPPSETT.pcTett). Brukes på PC-forsiden. */
+  tett?: boolean;
 }) {
   const n = kort.length;
   // Raden går rundt uten ende. Med færre enn fire kort gjentas de, så det alltid står et kort på hver side.
@@ -176,7 +181,7 @@ export function KortScene({
         }
         continue;
       }
-      const s = plass(d, pc);
+      const s = plass(d, pc, tett);
       const synlighet = bredt ? s.bred : s.smal;
       k.style.transform = s.transform;
       if (f.syn !== synlighet) {
@@ -328,7 +333,7 @@ export function KortScene({
     () => 
       Array.from({ length: plasser }, (_, i) => {
           const x = kort[i % n];
-          const s = plass(wrap(i, plasser), pc);
+          const s = plass(wrap(i, plasser), pc, tett);
           const kopi = i >= n;
           return (
             <Link

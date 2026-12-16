@@ -13,7 +13,10 @@ Eieren ba om at alle gamle farger og skrifttyper byttes til designsystemet før 
 - Knappene på den mørke flaten: «Se alle annonser» er nøytral invers (hvit), «Legg ut kort» er kontur i hvitt.
 - Navneplaten på kortholderen og infolinjen under vifta har samme gradient og hvit tekst. «Annonseløft» i infolinjen er hvit.
 - Fokusringen på mørk flate er blue-300, som designeren bruker for mørk flate.
-- Kortvifta har ingen uttoning mot kantene og ingen mørk hinne over sidekortene. Størrelse og plassering er uendret.
+- Kortvifta har ingen uttoning mot kantene og ingen mørk hinne over sidekortene. Kortstørrelsen er uendret.
+- Gradienten er gjort mørkere etter eierens ønske: blue-950 → blue-900 → blue-800 (alle fra tokens.css), i stedet for designerens Midnight som ender i International Blue.
+- PC: hele venstre kort synes. Sidekortene står 10 % lenger inn bak midtkortet (OPPSETT.pcTett i KortScene.tsx), og vifta klippes ved ytterkanten av sidekortene i stedet for ved kolonnen. Målt i 12 vindusstørrelser fra 1024 × 700 til 3840 × 2000: hele kortet synes, minst 15 px luft til teksten, ingen vannrett rulling.
+- Telefon er uendret: der ville et helt venstre kort dekke overskriften.
 - Designeren skriver at gradientene er valgfrie og hører til kommunikasjon. Valget må godkjennes av ham.
 
 ## Eksempelmerket på testadressen

@@ -96,7 +96,7 @@ export default async function Home() {
           {PC_TOPP === "scene" ? (
             // Samme karusell som på telefon, tilpasset PC: større kort, to synlige på hver side, pilknapper og piltaster
             <div className="mag-kortscene">
-              <KortScene kort={karusellKort(all, 8, true)} apen holder pc info="kompakt" />
+              <KortScene kort={karusellKort(all, 8, true)} apen holder pc tett={PC_OPPSETT === "delt"} info="kompakt" />
             </div>
           ) : (
             <>
