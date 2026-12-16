@@ -88,7 +88,7 @@ export function Search({ listings }: { listings: Listing[] }) {
                     type="button"
                     data-current={q.toLowerCase() === p.toLowerCase() ? "true" : undefined}
                     onClick={() => go(p)}
-                    className="rounded-full bg-white px-4 py-2 text-sm font-medium text-slate-700 ring-1 ring-inset ring-slate-300 transition hover:ring-primary data-[current=true]:bg-primary data-[current=true]:text-white data-[current=true]:ring-primary"
+                    className="rounded-full bg-white px-4 py-2 text-sm font-medium text-slate-700 ring-1 ring-inset ring-slate-300 transition hover:ring-primary data-[current=true]:bg-knapp data-[current=true]:text-white data-[current=true]:ring-primary"
                   >
                     {p}
                   </button>
@@ -108,7 +108,7 @@ export function Search({ listings }: { listings: Listing[] }) {
             </Link>
           </p>
           <Link
-            className="inline-flex h-10 items-center gap-2 rounded-full border border-slate-300 bg-white px-4 text-sm font-medium text-slate-800 transition hover:border-primary hover:text-primary"
+            className="inline-flex h-10 items-center gap-2 rounded-full border border-slate-300 bg-white px-4 text-sm font-medium text-slate-800 transition hover:border-knapp hover:text-primary"
             href={q ? `/marked?q=${encodeURIComponent(q)}` : "/marked"}
           >
             <SlidersHorizontalIcon className="h-4 w-4" aria-hidden="true" />

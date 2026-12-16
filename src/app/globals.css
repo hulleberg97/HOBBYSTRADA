@@ -172,10 +172,10 @@ html { font-synthesis-weight: none; }
   --action-primary-hover: var(--blue-600);
   --action-primary-pressed: var(--blue-700);
   --action-on-primary: #FFFFFF;
-  /* Knapper: eierens valg 16.12.2026 = designerens mørkere blå blue-900. Sett --knapp-primar: var(--blue-500) for designerens standard (#263CFF). Lenker, fokus og valgt tilstand bruker fortsatt --action-primary. */
-  --knapp-primar: var(--blue-900);
-  --knapp-primar-hover: var(--blue-800);
-  --knapp-primar-trykk: var(--blue-950);
+  /* Knapper: eierens valg 16.12.2026 = designerens mørkeste blå blue-950, samme som forsidetoppen og bunnfeltet (først blue-900). Valgte filterknapper, sidetall og runde tallmerker bruker samme farge. Sett --knapp-primar: var(--blue-500) for designerens standard (#263CFF). Lenker, fokus og valgt tilstand bruker fortsatt --action-primary. */
+  --knapp-primar: var(--blue-950);
+  --knapp-primar-hover: var(--blue-900);
+  --knapp-primar-trykk: var(--blue-800);
   --knapp-pa-primar: #FFFFFF;
   /* Bunnfeltet (footer): eierens valg 16.12.2026 = samme blå som forsidetoppen (designerens blue-950, jevn). Sett var(--neutral-900) for nøytral mørk. */
   --bunn-bakgrunn: var(--flate-midnight);
@@ -447,7 +447,7 @@ html[data-glans] :is(.bg-white, .card-frame):not(select, [aria-current="true"], 
   box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgb(19 21 27 / 0.04), 0 10px 30px -18px rgb(19 21 27 / 0.25);
 }
 html[data-glans] .card-frame { background: var(--fill-subtle); }
-html[data-glans] :is(a, button).bg-primary { background: var(--action-neutral); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 6px 16px -8px rgb(19 21 27 / 0.6); }
+html[data-glans] :is(a, button).bg-primary { background: var(--knapp-primar); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 6px 16px -8px rgb(19 21 27 / 0.6); }
 html[data-glans] :is(a, button):is(.bg-brand, .bg-knapp):not(.knapp-pa-mork) { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 6px 16px -8px rgb(19 21 27 / 0.6); }
 html[data-glans] :is(.bg-background, .bg-background\/95) { background: transparent; }
 html[data-glans] [data-featured="true"] .card-frame { box-shadow: inset 0 0 0 1.5px var(--accent), 0 10px 30px -18px color-mix(in srgb, var(--accent) 60%, transparent); }
@@ -658,7 +658,7 @@ html main select.rounded-full { background-color: var(--nb-boble) !important; bo
 html[data-glans] :is(a, button).rounded-full:is(.bg-white, .bg-slate-100, .bg-slate-200):not([aria-current="true"], [aria-current="page"], [aria-pressed="true"], [aria-checked="true"]):hover,
 html main :is(button, a).rounded-full.border:not(.bg-primary):not([aria-pressed="true"]):not([aria-current="true"]):hover,
 html main select.rounded-full:hover { background-color: var(--nb-boble-hover) !important; }
-html main button[aria-pressed="true"].rounded-full:not(.uten-valgt-fyll) { background: var(--neutral-900) !important; color: #fff !important; border-color: var(--neutral-900) !important; box-shadow: none !important; }
+html main button[aria-pressed="true"].rounded-full:not(.uten-valgt-fyll) { background: var(--knapp-primar) !important; color: #fff !important; border-color: var(--knapp-primar) !important; box-shadow: none !important; }
 html header.sticky a[href="/auth/login"], html header.sticky a[href="/account"] { background: var(--nb-boble) !important; box-shadow: none !important; }
 html[data-glans] span.rounded-full.bg-white, html main span.rounded-full.bg-slate-100 { background: var(--nb-boble); color: var(--text-secondary); }
 /* Flater: hvite med tydeligere, myk skygge, så bokser skilles fra bakgrunnen */
@@ -1267,8 +1267,8 @@ footer :focus-visible, .forside-midnight :focus-visible { outline-color: var(--b
 :is(a, button).bg-knapp:disabled { background: var(--knapp-primar) !important; }
 :is(a, button).bg-knapp:not(.knapp-pa-mork):disabled { box-shadow: none !important; }
 /* Mørke nøytrale knapper: hover og trykk */
-html[data-glans] :is(a, button).bg-primary:hover { background: var(--neutral-800); }
-html[data-glans] :is(a, button).bg-primary:active { background: var(--neutral-700); }
+html[data-glans] :is(a, button).bg-primary:hover { background: var(--knapp-primar-hover); }
+html[data-glans] :is(a, button).bg-primary:active { background: var(--knapp-primar-trykk); }
 /* Dialoger: 16 px hjørner og dempet skygge (ikke glans-skyggen) */
 html[data-glans] body [role="dialog"].bg-white.bg-white { box-shadow: 0 0 0 1px var(--stroke-subtle), 0 12px 32px -12px rgb(19 21 27 / 0.28); }
 /* Priser: Semibold 600 overalt (type-price) */
@@ -1314,3 +1314,16 @@ html .fs .fs-dim { display: none !important; }
   html[data-vis="magasin"] .mag.mag-delt:has(.mag-kortscene) .mag-kortscene { overflow: visible; }
   html[data-vis="magasin"] .mag.mag-delt .mag-kortscene .fs[data-apen] { overflow: visible; clip-path: inset(-400px calc(50% - 1.19 * var(--kw))); }
 }
+
+/* Én mørkeblå (eierens valg 16.12.2026, «samme blåfarge på alle knapper»): alt som hadde den nøytrale mørke fyllfargen (bg-primary:
+   valgte filterknapper, sidetall, «Hopp til innhold», runde tallmerker og initialer) får knappefargen. Tekstfargen text-primary er uendret.
+   Fjern denne regelen for å få nøytral mørk (#13151B) tilbake på dem. */
+html .bg-primary { background-color: var(--knapp-primar); }
+
+/* Navneplaten på holderen på PC: samme forhold til kortet som på telefon (telefonmålene delt på kortbredden 163), så navn og sett er
+   lesbare i den store vifta. Lange navn krymper litt så de står på én linje (--tegn settes i HeroFan.tsx).
+   Fjern disse fire reglene for å få den gamle, mindre teksten tilbake på PC (11 og 10 px). */
+.mag .fs[data-pc] .fan-slab > div:first-child { --tb: calc(var(--kw) * 0.638); gap: calc(var(--kw) * 0.0307); padding: calc(var(--kw) * 0.0337) calc(var(--kw) * 0.0429); }
+.mag .fs[data-pc] .fan-slab > div:first-child > :first-child { height: calc(var(--kw) * 0.092); }
+.mag .fs[data-pc] .fan-slab > div:first-child p:first-child { font-size: max(calc(var(--kw) * 0.0368), min(calc(var(--kw) * 0.0521), calc(var(--tb) / var(--tegn, 16) / 0.68))); letter-spacing: 0.01em; }
+.mag .fs[data-pc] .fan-slab > div:first-child p:last-child { margin-top: calc(var(--kw) * 0.003); font-size: max(calc(var(--kw) * 0.0337), min(calc(var(--kw) * 0.0429), calc(var(--tb) / var(--tegn, 20) / 0.56))); }

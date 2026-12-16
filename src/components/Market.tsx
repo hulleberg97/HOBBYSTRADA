@@ -81,7 +81,7 @@ export function MarketView({ listings, search }: { listings: Listing[]; search: 
     ).filter(([l]) => l),
   ];
   const pagerBtn =
-    "flex h-10 min-w-10 items-center justify-center rounded-lg border border-[var(--stroke-control)] bg-white px-3 font-mono-data text-sm transition hover:border-foreground disabled:cursor-not-allowed disabled:opacity-40 data-[current=true]:border-primary data-[current=true]:bg-primary data-[current=true]:text-primary-foreground";
+    "flex h-10 min-w-10 items-center justify-center rounded-lg border border-[var(--stroke-control)] bg-white px-3 font-mono-data text-sm transition hover:border-foreground disabled:cursor-not-allowed disabled:opacity-40 data-[current=true]:border-knapp data-[current=true]:bg-knapp data-[current=true]:text-primary-foreground";
 
   return (
     <div>
@@ -134,7 +134,7 @@ export function MarketView({ listings, search }: { listings: Listing[]; search: 
                 <button
                   aria-current={count === 0 && !f.q ? "true" : undefined}
                   onClick={() => go({ ...EMPTY, sort: f.sort })}
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:border-slate-400 aria-[current=true]:border-primary aria-[current=true]:bg-primary aria-[current=true]:text-white"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:border-slate-400 aria-[current=true]:border-knapp aria-[current=true]:bg-knapp aria-[current=true]:text-white"
                 >
                   <LayoutGridIcon className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
                   Alle kort
@@ -167,7 +167,7 @@ export function MarketView({ listings, search }: { listings: Listing[]; search: 
                   const [min, max] = PRICES[e.target.value] ?? [null, null];
                   if (e.target.value !== "custom") update({ min, max });
                 }}
-                className="h-10 appearance-none rounded-full border border-slate-200 bg-white pl-4 pr-9 text-sm font-medium text-slate-800 hover:border-slate-400 focus:border-brand focus:outline-none data-[active=true]:border-primary data-[active=true]:text-primary"
+                className="h-10 appearance-none rounded-full border border-slate-200 bg-white pl-4 pr-9 text-sm font-medium text-slate-800 hover:border-slate-400 focus:border-brand focus:outline-none data-[active=true]:border-knapp data-[active=true]:text-primary"
               >
                 <option value="">Alle priser</option>
                 <option value="0-500">Under 500 kr</option>
@@ -211,7 +211,7 @@ export function MarketView({ listings, search }: { listings: Listing[]; search: 
                   type="button"
                   aria-pressed={f.types.includes(t)}
                   onClick={() => toggle(t)}
-                  className="shrink-0 whitespace-nowrap rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-[13px] font-medium text-slate-700 transition hover:border-slate-400 aria-pressed:border-primary aria-pressed:bg-primary/5 aria-pressed:text-primary aria-pressed:ring-1 aria-pressed:ring-primary"
+                  className="shrink-0 whitespace-nowrap rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-[13px] font-medium text-slate-700 transition hover:border-slate-400 aria-pressed:border-knapp aria-pressed:bg-knapp/5 aria-pressed:text-primary aria-pressed:ring-1 aria-pressed:ring-primary"
                 >
                   {typeLabel(t)}
                 </button>
@@ -244,7 +244,7 @@ export function MarketView({ listings, search }: { listings: Listing[]; search: 
                 key={l}
                 type="button"
                 onClick={() => update(patch)}
-                className="inline-flex items-center gap-1.5 rounded-full bg-primary/5 px-3 py-1.5 text-[13px] font-medium text-primary ring-1 ring-inset ring-primary/30 transition hover:bg-primary/10"
+                className="inline-flex items-center gap-1.5 rounded-full bg-primary/5 px-3 py-1.5 text-[13px] font-medium text-primary ring-1 ring-inset ring-primary/30 transition hover:bg-knapp/10"
               >
                 {l}
                 <XIcon className="h-3.5 w-3.5" aria-label="Fjern" />

@@ -8,7 +8,7 @@ import type { Listing } from "@/lib/types";
 const RUNS = [1, 5, 10, 25, 50, 99];
 const label = "mb-2 block text-xs font-medium uppercase tracking-normal text-slate-500";
 const chip =
-  "rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-[13px] font-medium text-slate-700 transition hover:border-slate-400 aria-pressed:border-primary aria-pressed:bg-primary/5 aria-pressed:text-primary aria-pressed:ring-1 aria-pressed:ring-primary";
+  "rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-[13px] font-medium text-slate-700 transition hover:border-slate-400 aria-pressed:border-knapp aria-pressed:bg-knapp/5 aria-pressed:text-primary aria-pressed:ring-1 aria-pressed:ring-primary";
 const select =
   "h-11 w-full appearance-none rounded-xl border border-slate-200 bg-white bg-[length:16px] bg-[right_0.9rem_center] bg-no-repeat px-3.5 pr-9 text-sm text-slate-800 outline-none focus:border-brand";
 const arrow = {

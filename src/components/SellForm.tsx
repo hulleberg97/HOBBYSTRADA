@@ -299,7 +299,7 @@ export function SellForm({ user, owner = false }: { user: { name: string; email:
             <li key={label} aria-current={i === step ? "step" : undefined}>
               <span
                 data-done={i <= step ? "true" : undefined}
-                className="block h-1.5 rounded-full bg-slate-300/70 transition-colors data-[done=true]:bg-primary"
+                className="block h-1.5 rounded-full bg-slate-300/70 transition-colors data-[done=true]:bg-knapp"
               ></span>
               <span className="mt-1.5 block truncate text-[11px] font-semibold text-slate-500 sm:text-xs [[aria-current=step]_&]:text-slate-950">
                 {i + 1}. <span className="sm:hidden">{label === "Tilstand og pris" ? "Pris" : label}</span>
@@ -514,7 +514,7 @@ export function SellForm({ user, owner = false }: { user: { name: string; email:
                     type="button"
                     aria-pressed={types.includes(t)}
                     onClick={() => toggleType(t)}
-                    className="h-9 rounded-full border border-border px-3.5 text-sm font-medium transition hover:border-foreground/40 aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground"
+                    className="h-9 rounded-full border border-border px-3.5 text-sm font-medium transition hover:border-foreground/40 aria-pressed:border-knapp aria-pressed:bg-knapp aria-pressed:text-primary-foreground"
                   >
                     {t}
                   </button>

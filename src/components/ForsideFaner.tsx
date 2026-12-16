@@ -22,7 +22,7 @@ export function ForsideFaner({ faner, kort }: { faner: Fane[]; kort: { id: strin
             type="button"
             aria-pressed={f.key === aktiv}
             onClick={() => setAktiv(f.key)}
-            className="flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#fff] px-4 text-sm font-medium tracking-[-0.01em] text-slate-900 shadow-[inset_0_0_0_1px_var(--stroke-default)] transition aria-pressed:bg-primary aria-pressed:text-white aria-pressed:shadow-none"
+            className="flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#fff] px-4 text-sm font-medium tracking-[-0.01em] text-slate-900 shadow-[inset_0_0_0_1px_var(--stroke-default)] transition aria-pressed:bg-knapp aria-pressed:text-white aria-pressed:shadow-none"
           >
             {f.ikon}
             {f.label}

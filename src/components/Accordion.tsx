@@ -16,7 +16,7 @@ export function AccordionItem({ q, children }: { q: string; children: React.Reac
         className="flex w-full items-center justify-between gap-6 py-5 text-left"
       >
         <span className="text-base font-medium tracking-[-0.01em] text-slate-950 sm:text-[17px]">{q}</span>
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-100 transition group-data-[open=true]:bg-primary group-data-[open=true]:text-white">
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-100 transition group-data-[open=true]:bg-knapp group-data-[open=true]:text-white">
           <PlusIcon className="h-4 w-4 transition-transform duration-200 group-data-[open=true]:rotate-45" aria-hidden="true" />
         </span>
       </button>
