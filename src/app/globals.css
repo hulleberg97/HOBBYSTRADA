@@ -177,8 +177,8 @@ html { font-synthesis-weight: none; }
   --knapp-primar-hover: var(--blue-800);
   --knapp-primar-trykk: var(--blue-950);
   --knapp-pa-primar: #FFFFFF;
-  /* Bunnfeltet (footer): eierens valg 16.12.2026 = samme blå som forsidetoppen (designerens blue-950 → blue-900 → blue-800). Sett var(--neutral-900) for nøytral mørk. */
-  --bunn-bakgrunn: var(--gradient-midnight);
+  /* Bunnfeltet (footer): eierens valg 16.12.2026 = samme blå som forsidetoppen (designerens blue-950, jevn). Sett var(--neutral-900) for nøytral mørk. */
+  --bunn-bakgrunn: var(--flate-midnight);
   --action-secondary: var(--neutral-200);
   --action-secondary-hover: var(--neutral-300);
   --action-secondary-pressed: var(--neutral-400);
@@ -1281,7 +1281,9 @@ html[data-stil="pro"] .font-heading.pris-tall { font-weight: 600; }
 /* ---- Forsidetoppen: designerens gradient «Midnight» med hvit tekst (bryter: src/lib/forside-bakgrunn.ts) ---- */
 /* Mørkere enn designerens Midnight etter eierens ønske 16.12.2026: blue-950 → blue-900 → blue-800 (alle fra tokens.css). */
 :root { --gradient-midnight: linear-gradient(135deg, #0B1035 0%, #101754 50%, #111D8A 100%); }
-.forside-midnight { background: var(--gradient-midnight) !important; color: var(--text-inverse); }
+/* Eierens valg 16.12.2026: jevn blue-950 på forsidetoppen, kortvifta og bunnfeltet. Sett --flate-midnight: var(--gradient-midnight) for overgangen. */
+:root { --flate-midnight: var(--blue-950); }
+.forside-midnight { background: var(--flate-midnight) !important; color: var(--text-inverse); }
 .forside-midnight::before, .forside-midnight::after { display: none !important; }
 .forside-midnight :is(.mt-h, .tl-h), .forside-midnight :is(.mt-h, .tl-h) * { color: var(--text-inverse) !important; -webkit-text-fill-color: var(--text-inverse) !important; background-image: none !important; }
 .forside-midnight :is(.mag-topp p, .tl-tekst p) { color: var(--text-inverse) !important; -webkit-text-fill-color: var(--text-inverse) !important; }
@@ -1293,10 +1295,10 @@ html[data-stil="pro"] .font-heading.pris-tall { font-weight: 600; }
 .forside-midnight .mag-knapper a:not(:first-child):hover, .forside-midnight .tl-knapper a:not(:first-child):hover { background: rgb(255 255 255 / 0.1) !important; }
 .forside-midnight :is(.mag-knapper, .tl-knapper) a svg { color: currentColor !important; }
 /* Kortvifta: navneplate og infolinje i Midnight med hvit tekst */
-.forside-midnight .fan-navneplate { background: var(--gradient-midnight) !important; --tw-ring-color: rgb(255 255 255 / 0.28); }
+.forside-midnight .fan-navneplate { background: var(--flate-midnight) !important; --tw-ring-color: rgb(255 255 255 / 0.28); }
 .forside-midnight .fan-navneplate p { color: var(--text-inverse) !important; }
 .forside-midnight .fan-navneplate .fan-navneplate-sett { color: rgb(255 255 255 / 0.8) !important; }
-.forside-midnight .fs .fs-info { background: var(--gradient-midnight) !important; color: var(--text-inverse) !important; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.28), 0 16px 28px -18px rgb(0 0 0 / 0.6) !important; }
+.forside-midnight .fs .fs-info { background: var(--flate-midnight) !important; color: var(--text-inverse) !important; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.28), 0 16px 28px -18px rgb(0 0 0 / 0.6) !important; }
 .forside-midnight .fs .fs-info :is(b, strong) { color: var(--text-inverse) !important; }
 .forside-midnight .fs .fs-info small { color: rgb(255 255 255 / 0.8) !important; }
 .forside-midnight .fs .fs-info i { background: rgb(255 255 255 / 0.16) !important; color: var(--text-inverse) !important; }
