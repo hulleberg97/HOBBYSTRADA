@@ -3,30 +3,30 @@ import { ArrowRightIcon } from "lucide-react";
 
 /**
  * Felles byggeklosser, så alle sider ser like ut:
- * lys bakgrunn, mørkeblå runde hovedknapper, runde knapper med ramme som andrevalg, og gull bare for premium.
+ * lys bakgrunn, blå runde hovedknapper, runde knapper med ramme som andrevalg, og gull bare for betalt plassering.
  */
 export const btnPrimary =
-  "inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-primary px-5 text-sm font-semibold text-white transition hover:bg-black disabled:opacity-50 sm:h-12 sm:px-6";
+  "inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-brand px-5 text-sm font-semibold text-white transition hover:bg-brand-hover active:bg-brand-pressed disabled:opacity-50 sm:h-12 sm:px-6";
 export const btnSecondary =
   "inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-white px-5 text-sm font-semibold text-slate-900 ring-1 ring-inset ring-slate-300 transition hover:ring-slate-500 sm:h-12 sm:px-6";
 export const field =
-  "h-12 w-full rounded-xl border border-slate-300 bg-white px-4 text-[15px] text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-primary focus:ring-2 focus:ring-primary/15";
+  "h-12 w-full rounded-xl border border-slate-300 bg-white px-4 text-[15px] text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-brand focus:ring-2 focus:ring-brand/15";
 export const fieldLabel = "mb-1.5 block text-sm font-semibold text-slate-900";
 
-/** Liten gull-etikett med strek foran, brukt over overskrifter. */
+/** Liten grå etikett med strek foran, brukt over overskrifter. */
 export function Eyebrow({ children, center = false }: { children: React.ReactNode; center?: boolean }) {
   return (
     <p
       data-center={center ? "true" : undefined}
-      className="eyebrow flex items-center data-[center=true]:justify-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8a6a24]"
+      className="eyebrow flex items-center data-[center=true]:justify-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-600"
     >
-      <span className="h-px w-6 bg-[#cfa653]" aria-hidden="true"></span>
+      <span className="h-px w-6 bg-slate-950" aria-hidden="true"></span>
       {children}
     </p>
   );
 }
 
-/** Toppen av en underside: gull-etikett, stor overskrift og kort ingress på lys bakgrunn. */
+/** Toppen av en underside: liten etikett, stor overskrift og kort ingress på lys bakgrunn. */
 export function PageHeader({
   eyebrow,
   title,

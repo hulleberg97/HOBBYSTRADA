@@ -72,7 +72,7 @@ export default function AboutPage() {
           </div>
         </div>
         <p className="mx-auto mt-10 max-w-3xl text-center text-sm text-slate-600">
-          HOBBYSTRADA drives av HOBBYSTRADA ULLEBERG, org.nr. 938 698 929, Kongsberg. Fullstendige opplysninger står i <Link href="/vilkar">vilkårene</Link>.
+          HOBBYSTRADA drives av HOBBYSTRADA ULLEBERG, org.nr. 938 698 929, Kongsberg. Fullstendige opplysninger står i <Link href="/vilkar" className="text-brand">vilkårene</Link>.
         </p>
       </section>
       <section>
@@ -152,7 +152,7 @@ export default function AboutPage() {
       <section className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
         <p className="text-[15px] text-slate-700">
           Følg HOBBYSTRADA på Instagram:{" "}
-          <a href="https://www.instagram.com/hobbystrada" target="_blank" rel="noopener noreferrer" className="font-semibold text-slate-900 underline underline-offset-4">
+          <a href="https://www.instagram.com/hobbystrada" target="_blank" rel="noopener noreferrer" className="font-semibold text-brand underline underline-offset-4">
             @hobbystrada
           </a>
         </p>

@@ -192,7 +192,7 @@ export function Header() {
               <FavoriteCount />
             </Link>
             <Link
-              className="selg-topp hidden h-10 items-center whitespace-nowrap rounded-full bg-primary px-5 text-sm font-semibold text-white transition hover:bg-black sm:flex"
+              className="selg-topp hidden h-10 items-center whitespace-nowrap rounded-full bg-primary px-5 text-sm font-semibold text-white transition hover:bg-slate-800 sm:flex"
               href="/selg"
             >
               Legg ut kort
@@ -224,7 +224,7 @@ export function Header() {
                   placeholder: "Søk etter spiller, klubb eller sett",
                   autoFocus: true,
                   className:
-                    "h-11 w-full rounded-full border border-slate-300 bg-white pl-11 pr-4 text-[15px] outline-none placeholder:text-slate-500 focus:border-primary",
+                    "h-11 w-full rounded-full border border-slate-300 bg-white pl-11 pr-4 text-[15px] outline-none placeholder:text-slate-500 focus:border-brand",
                 }}
               />
             </label>
@@ -248,7 +248,7 @@ export function Header() {
                 <span className="text-slate-400">›</span>
               </Link>
             ))}
-            <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8a6a24]">Slik fungerer det</p>
+            <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-600">Slik fungerer det</p>
             <ul className="mt-1">
               {HELP.map(([href, label]) => (
                 <li key={href}>
@@ -267,7 +267,7 @@ export function Header() {
           <div className="mt-auto grid grid-cols-2 gap-2 pt-6 sm:hidden">
             <Link
               onClick={() => setMenu(false)}
-              className="flex h-12 items-center justify-center rounded-full bg-[#f5f1e8] text-sm font-semibold text-[#0b1426]"
+              className="flex h-12 items-center justify-center rounded-full bg-[var(--neutral-200)] text-sm font-semibold text-slate-950"
               href={user ? "/account" : "/auth/login"}
             >
               {user ? "Min side" : "Logg inn"}

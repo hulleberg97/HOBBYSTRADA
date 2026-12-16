@@ -23,7 +23,7 @@ export function SalesReport({ now }: { now: string }) {
       <div className="flex flex-wrap items-center gap-2">
         <span className="text-sm text-slate-600">Månedsrapport:</span>
         {months.map((m) => (
-          <a key={m.href} href={m.href} className="rounded-full bg-primary px-4 py-1.5 text-sm font-semibold text-white hover:bg-black">
+          <a key={m.href} href={m.href} className="rounded-full bg-primary px-4 py-1.5 text-sm font-semibold text-white hover:bg-slate-800">
             {m.label}
           </a>
         ))}

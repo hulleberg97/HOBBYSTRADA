@@ -22,7 +22,7 @@ export function ForsideFaner({ faner, kort }: { faner: Fane[]; kort: { id: strin
             type="button"
             aria-pressed={f.key === aktiv}
             onClick={() => setAktiv(f.key)}
-            className="flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#fff] px-4 text-sm font-semibold text-slate-900 shadow-[inset_0_0_0_1px_#e2e8f0] transition aria-pressed:bg-primary aria-pressed:text-white aria-pressed:shadow-none"
+            className="flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#fff] px-4 text-sm font-semibold text-slate-900 shadow-[inset_0_0_0_1px_var(--stroke-default)] transition aria-pressed:bg-primary aria-pressed:text-white aria-pressed:shadow-none"
           >
             {f.ikon}
             {f.label}
@@ -37,7 +37,7 @@ export function ForsideFaner({ faner, kort }: { faner: Fane[]; kort: { id: strin
           ))}
       </div>
       <div className="mt-7 px-4 sm:px-6">
-        <Link href={fane.href} className="flex h-12 items-center justify-center gap-2 rounded-full bg-[#fff] text-sm font-semibold text-slate-950 shadow-[inset_0_0_0_1px_#cbd5e1]">
+        <Link href={fane.href} className="flex h-12 items-center justify-center gap-2 rounded-full bg-[#fff] text-sm font-semibold text-slate-950 shadow-[inset_0_0_0_1px_var(--neutral-400)]">
           {fane.alle}
           <ArrowRightIcon className="h-4 w-4" aria-hidden="true" />
         </Link>

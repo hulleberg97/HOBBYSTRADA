@@ -12,7 +12,7 @@ import { BildeBeskjaering } from "@/components/BildeBeskjaering";
 
 const label = "mb-1.5 block font-mono-data text-[11px] uppercase tracking-[0.14em] text-muted-foreground";
 const field =
-  "h-11 w-full rounded-lg border border-border bg-white px-3 text-sm text-foreground outline-none transition placeholder:text-muted-foreground/70 focus:border-foreground/40 focus:ring-2 focus:ring-ring/30";
+  "h-11 w-full rounded-lg border border-border bg-white px-3 text-sm text-foreground outline-none transition placeholder:text-muted-foreground/70 focus:border-brand focus:ring-2 focus:ring-brand/15";
 
 const TYPES = ["Autograf", "Patch / relic", "Rookie", "Nummerert", "Base", "Annet"];
 const GRADERS = ["Ugradert (raw)", "PSA", "BGS", "SGC", "CGC", "Annet"];
@@ -268,13 +268,13 @@ export function SellForm({ user, owner = false }: { user: { name: string; email:
         {slug && (
           <Link
             href={`/annonseloft?annonse=${slug}`}
-            className="mt-5 flex items-center justify-between gap-3 rounded-2xl bg-amber-50 px-5 py-4 text-left ring-1 ring-inset ring-accent/40 transition hover:ring-accent"
+            className="mt-5 flex items-center justify-between gap-3 rounded-2xl bg-slate-50 px-5 py-4 text-left ring-1 ring-inset ring-slate-200 transition hover:ring-slate-500"
           >
             <span>
               <span className="block text-sm font-semibold text-slate-900">Vil du selge raskere?</span>
               <span className="block text-xs text-slate-600">Løft annonsen til toppen av markedet, eller gi den gullmerke og plass på forsiden.</span>
             </span>
-            <span className="shrink-0 rounded-full bg-accent px-3.5 py-2 text-xs font-semibold text-accent-foreground">Løft annonsen</span>
+            <span className="shrink-0 rounded-full bg-primary px-3.5 py-2 text-xs font-semibold text-primary-foreground">Løft annonsen</span>
           </Link>
         )}
       </div>
@@ -655,16 +655,16 @@ export function SellForm({ user, owner = false }: { user: { name: string; email:
           )}
           {owner ? null : (
             <label className="mt-5 flex cursor-pointer items-start gap-3 text-sm text-muted-foreground">
-              <input type="checkbox" name="privat" required autoComplete="off" className="mt-0.5 h-4 w-4 shrink-0 accent-[hsl(var(--primary))]" />
+              <input type="checkbox" name="privat" required autoComplete="off" className="mt-0.5 h-4 w-4 shrink-0 accent-brand" />
               <span>Jeg selger som privatperson og ikke som ledd i næringsvirksomhet.</span>
             </label>
           )}
           <label className="mt-3 flex cursor-pointer items-start gap-3 text-sm text-muted-foreground">
-            <input type="checkbox" name="confirm" required className="mt-0.5 h-4 w-4 shrink-0 accent-[hsl(var(--primary))]" />
+            <input type="checkbox" name="confirm" required className="mt-0.5 h-4 w-4 shrink-0 accent-brand" />
             <span>
               Jeg eier kortet, opplysningene stemmer, og jeg godtar at kjøpere kan sende meg meldinger om annonsen via HOBBYSTRADA. Jeg forstår at handelen
               skjer direkte mellom meg og kjøperen. Jeg godtar{" "}
-              <Link href="/vilkar" target="_blank" className="font-medium text-foreground underline underline-offset-2">
+              <Link href="/vilkar" target="_blank" className="font-medium text-brand underline underline-offset-2">
                 vilkårene
               </Link>
               .
@@ -696,7 +696,7 @@ export function SellForm({ user, owner = false }: { user: { name: string; email:
       </div>
       <aside data-last={step === 3 ? "true" : undefined} className="hidden data-[last=true]:block lg:sticky lg:top-24 lg:block">
         <div className="rounded-3xl bg-white p-5 ring-1 ring-slate-300/70">
-          <p className="font-mono-data text-[11px] uppercase tracking-[0.18em] text-[#8a6a24]">Forhåndsvisning</p>
+          <p className="font-mono-data text-[11px] uppercase tracking-[0.18em] text-slate-600">Forhåndsvisning</p>
           <div className="mx-auto mt-4 aspect-[5/7] w-full max-w-[220px]">
             {front ? (
               // eslint-disable-next-line @next/next/no-img-element

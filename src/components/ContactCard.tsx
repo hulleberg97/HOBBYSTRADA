@@ -12,7 +12,7 @@ import { useUser } from "./useUser";
 import type { Listing } from "@/lib/types";
 
 const input =
-  "w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm outline-none transition placeholder:text-slate-400 focus:border-primary focus:ring-2 focus:ring-primary/15";
+  "w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm outline-none transition placeholder:text-slate-400 focus:border-brand focus:ring-2 focus:ring-brand/15";
 
 export function ContactCard({ listing: l }: { listing: Listing }) {
   const [open, setOpen] = useState(false);
@@ -80,7 +80,7 @@ export function ContactCard({ listing: l }: { listing: Listing }) {
         ref={card}
         id="kontakt"
         data-featured={l.featured ? "true" : undefined}
-        className="scroll-mt-24 rounded-3xl bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.06)] ring-1 ring-slate-200 data-[featured=true]:ring-2 data-[featured=true]:ring-accent sm:p-6"
+        className="scroll-mt-24 rounded-3xl bg-white p-5 shadow-[0_1px_2px_rgb(19_21_27/0.06)] ring-1 ring-slate-200 data-[featured=true]:ring-2 data-[featured=true]:ring-accent sm:p-6"
       >
         <div className="flex items-start justify-between gap-4">
           <div>
@@ -132,7 +132,7 @@ export function ContactCard({ listing: l }: { listing: Listing }) {
             {l.isExample ? null : (
               <p className="mt-1.5 text-xs text-slate-600">
                 <strong className="font-semibold text-slate-800">Privat selger.</strong> Forbrukerkjøpsloven og angrerett gjelder ikke.{" "}
-                <Link href="/vilkar#ansvar-mellom-kjoper-og-selger" className="underline underline-offset-2 hover:text-slate-900">
+                <Link href="/vilkar#ansvar-mellom-kjoper-og-selger" className="text-brand underline underline-offset-2 hover:text-brand-hover">
                   Les mer
                 </Link>
               </p>
@@ -164,7 +164,7 @@ export function ContactCard({ listing: l }: { listing: Listing }) {
               ) : user === null ? (
                 <Link
                   href={loginHref}
-                  className="flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90"
+                  className="flex h-12 items-center justify-center gap-2 rounded-full bg-brand px-5 text-sm font-semibold text-white transition hover:bg-brand-hover active:bg-brand-pressed"
                 >
                   <MessageSquareIcon className="h-4 w-4" aria-hidden="true" />
                   Logg inn for å kontakte selgeren
@@ -175,7 +175,7 @@ export function ContactCard({ listing: l }: { listing: Listing }) {
                   aria-expanded={open}
                   disabled={user === undefined}
                   onClick={() => setOpen(!open)}
-                  className="flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90 disabled:opacity-60"
+                  className="flex h-12 items-center justify-center gap-2 rounded-full bg-brand px-5 text-sm font-semibold text-white transition hover:bg-brand-hover active:bg-brand-pressed disabled:opacity-60"
                 >
                   <MessageSquareIcon className="h-4 w-4" aria-hidden="true" />
                   Send melding til selger
@@ -237,7 +237,7 @@ export function ContactCard({ listing: l }: { listing: Listing }) {
                   <button
                     type="submit"
                     disabled={state === "sending"}
-                    className="flex h-11 items-center justify-center gap-2 rounded-full bg-primary text-sm font-semibold text-primary-foreground transition hover:bg-primary/90 disabled:opacity-60"
+                    className="flex h-11 items-center justify-center gap-2 rounded-full bg-brand text-sm font-semibold text-white transition hover:bg-brand-hover active:bg-brand-pressed disabled:opacity-60"
                   >
                     {state === "sending" ? "Sender …" : mode === "offer" ? "Send bud" : "Send melding"}
                   </button>
@@ -279,7 +279,7 @@ export function ContactCard({ listing: l }: { listing: Listing }) {
             type="button"
             tabIndex={barOpen ? 0 : -1}
             onClick={openForm}
-            className="flex h-11 shrink-0 items-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground"
+            className="flex h-11 shrink-0 items-center gap-2 rounded-full bg-brand px-5 text-sm font-semibold text-white hover:bg-brand-hover active:bg-brand-pressed"
           >
             <MessageSquareIcon className="h-4 w-4" aria-hidden="true" />
             {user === null ? "Logg inn for å kontakte" : "Send melding"}

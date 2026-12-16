@@ -184,9 +184,9 @@ export function MobilForside({ all }: { all: Listing[] }) {
         </div>
       )}
       <div className="px-4 pt-9 sm:px-6">
-        <div className={`relative overflow-hidden rounded-2xl bg-[#f5f1e8] p-5 ${bilder.length ? "min-h-[140px] pr-[158px]" : ""}`}>
+        <div className={`relative overflow-hidden rounded-2xl bg-slate-100 p-5 ${bilder.length ? "min-h-[140px] pr-[158px]" : ""}`}>
           <h2 className="font-heading text-xl font-bold leading-tight tracking-[-0.02em] text-slate-950">Selg kortene dine</h2>
-          <p className="mt-1 text-sm leading-snug text-[#5b5648]">Gratis å legge ut. Kjøperne tar kontakt i chatten.</p>
+          <p className="mt-1 text-sm leading-snug text-slate-600">Gratis å legge ut. Kjøperne tar kontakt i chatten.</p>
           <Link href="/selg" prefetch={false} className="mt-3 inline-flex h-10 items-center rounded-full bg-primary px-4 text-sm font-semibold text-white">
             Legg ut kort
           </Link>
@@ -199,7 +199,7 @@ export function MobilForside({ all }: { all: Listing[] }) {
               height={218}
               loading="lazy"
               sizes="78px"
-              className={`pointer-events-none absolute h-[109px] w-[78px] rounded-md object-cover shadow-[0_14px_24px_-12px_rgb(11_20_38/0.5)] ${i === 0 ? "right-[66px] top-7 -rotate-[9deg]" : "right-3 top-4 rotate-[7deg]"}`}
+              className={`pointer-events-none absolute h-[109px] w-[78px] rounded-md object-cover shadow-[0_14px_24px_-12px_rgb(19_21_27/0.5)] ${i === 0 ? "right-[66px] top-7 -rotate-[9deg]" : "right-3 top-4 rotate-[7deg]"}`}
             />
           ))}
         </div>

@@ -22,10 +22,10 @@ export function LegalPage({ title, updated, sections }: { title: string; updated
             <h2 className="mb-3 font-heading text-h4 font-semibold text-foreground">Kontakt</h2>
             <p>
               Du kan kontakte oss via{" "}
-              <Link href="/kontakt" className="text-foreground underline underline-offset-2">
+              <Link href="/kontakt" className="text-brand underline underline-offset-2">
                 kontaktskjemaet
               </Link>{" "}
-              eller på <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>.
+              eller på <a href={`mailto:${COMPANY.email}`} className="text-brand">{COMPANY.email}</a>.
             </p>
           </section>
         </div>

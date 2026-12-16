@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 export const metadata: Metadata = { title: "Åpner snart", robots: { index: false, follow: false } };
 
 const field =
-  "w-full border-b border-foreground/20 bg-transparent px-0 py-3 text-sm placeholder:text-muted-foreground focus:border-foreground focus:outline-none transition-colors";
+  "w-full border-b border-foreground/20 bg-transparent px-0 py-3 text-sm placeholder:text-muted-foreground focus:border-brand focus:outline-none transition-colors";
 const button =
-  "flex w-full items-center justify-center gap-2 bg-foreground py-3.5 text-sm font-semibold uppercase tracking-wide text-background transition-opacity hover:opacity-90";
+  "flex w-full items-center justify-center gap-2 bg-brand py-3.5 text-sm font-semibold uppercase tracking-wide text-white transition-opacity hover:opacity-90 active:bg-brand-pressed";
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ neste?: string; feil?: string }> }) {
   const { neste = "/", feil } = await searchParams;

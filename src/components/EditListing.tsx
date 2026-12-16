@@ -8,7 +8,7 @@ import { CLUBS, LEAGUES, clubOptions } from "@/lib/clubs";
 import { CONDITIONS, conditionLabel } from "@/lib/conditions";
 
 const field =
-  "h-11 w-full rounded-lg border border-border bg-white px-3 text-sm text-foreground outline-none transition focus:border-foreground/40 focus:ring-2 focus:ring-ring/30";
+  "h-11 w-full rounded-lg border border-border bg-white px-3 text-sm text-foreground outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/15";
 const label = "mb-1.5 block font-mono-data text-[11px] uppercase tracking-[0.14em] text-muted-foreground";
 
 const MAX_IMAGES = 6;
@@ -243,7 +243,7 @@ export function EditListing({ id, price, location, condition, description, image
         <button
           type="submit"
           disabled={busy}
-          className="inline-flex h-10 items-center rounded-full bg-primary px-5 text-sm font-semibold text-white transition hover:bg-black disabled:opacity-50"
+          className="inline-flex h-10 items-center rounded-full bg-brand px-5 text-sm font-semibold text-white transition hover:bg-brand-hover active:bg-brand-pressed disabled:opacity-50"
         >
           {busy ? "Lagrer …" : "Lagre endringer"}
         </button>

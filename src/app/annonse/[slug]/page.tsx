@@ -145,7 +145,7 @@ export default async function ListingPage({ params }: Props) {
                   }
                 />
               ) : (
-                <div className="relative overflow-hidden rounded-3xl bg-gradient-to-b from-white via-slate-50 to-slate-200 ring-1 ring-inset ring-slate-200">
+                <div className="relative overflow-hidden rounded-3xl bg-slate-50 ring-1 ring-inset ring-slate-200">
                   <div className="absolute left-4 top-4 z-10 flex flex-wrap gap-1.5">
                     {l.isExample && <ExampleBadge size="side" />}
                     {(l.featured || l.bumpedAt) && (
@@ -163,7 +163,7 @@ export default async function ListingPage({ params }: Props) {
                   )}
                   <div className="px-10 pb-10 pt-16 sm:px-20 sm:pb-14 sm:pt-20">
                     <div className="mx-auto w-full max-w-[300px] sm:max-w-[340px]">
-                      <div className="rounded-[18px] border border-white bg-gradient-to-br from-white via-slate-100 to-white p-3 shadow-2xl shadow-slate-900/30">
+                      <div className="rounded-[18px] border border-white bg-[var(--fill-elevated)] p-3 shadow-2xl shadow-slate-900/30">
                         <div className="aspect-[5/7] overflow-hidden rounded-[10px] bg-primary">
                           <CardArt listing={l} square detail />
                         </div>

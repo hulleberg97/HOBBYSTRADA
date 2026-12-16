@@ -10,10 +10,10 @@ const label = "mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text
 const chip =
   "rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-[13px] font-medium text-slate-700 transition hover:border-slate-400 aria-pressed:border-primary aria-pressed:bg-primary/5 aria-pressed:text-primary aria-pressed:ring-1 aria-pressed:ring-primary";
 const select =
-  "h-11 w-full appearance-none rounded-xl border border-slate-200 bg-white bg-[length:16px] bg-[right_0.9rem_center] bg-no-repeat px-3.5 pr-9 text-sm text-slate-800 outline-none focus:border-primary";
+  "h-11 w-full appearance-none rounded-xl border border-slate-200 bg-white bg-[length:16px] bg-[right_0.9rem_center] bg-no-repeat px-3.5 pr-9 text-sm text-slate-800 outline-none focus:border-brand";
 const arrow = {
   backgroundImage:
-    "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E\")",
+    "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23777D90' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E\")",
 };
 
 function FacetSelect({
@@ -184,7 +184,7 @@ export function FilterPanel({
             onChange={(place) => update({ place })}
           />
           <label className="flex cursor-pointer items-center gap-3 text-sm font-medium text-slate-800">
-            <input type="checkbox" checked={f.photo} onChange={(e) => update({ photo: e.target.checked })} className="h-4 w-4 accent-[hsl(var(--primary))]" />
+            <input type="checkbox" checked={f.photo} onChange={(e) => update({ photo: e.target.checked })} className="h-4 w-4 accent-brand" />
             Bare annonser med bilde
           </label>
         </div>
@@ -197,7 +197,7 @@ export function FilterPanel({
           >
             Nullstill
           </button>
-          <button type="button" onClick={onClose} className="h-12 flex-1 rounded-full bg-primary text-sm font-semibold text-white transition hover:bg-black">
+          <button type="button" onClick={onClose} className="h-12 flex-1 rounded-full bg-brand text-sm font-semibold text-white transition hover:bg-brand-hover active:bg-brand-pressed">
             Vis {resultCount} {resultCount === 1 ? "annonse" : "annonser"}
           </button>
         </div>

@@ -189,7 +189,7 @@ export default async function AdminPage() {
                       {r.reporter_email && (
                         <>
                           ·{" "}
-                          <a href={`mailto:${r.reporter_email}`} className="underline">
+                          <a href={`mailto:${r.reporter_email}`} className="text-brand underline">
                             {r.reporter_email}
                           </a>
                         </>
@@ -198,7 +198,7 @@ export default async function AdminPage() {
                     <p className="mt-1 font-semibold text-slate-950">{r.reason}</p>
                     <p className="mt-0.5">
                       {l ? (
-                        <Link href={`/annonse/${l.slug}`} className="underline">
+                        <Link href={`/annonse/${l.slug}`} className="text-brand underline">
                           {l.title}
                         </Link>
                       ) : (
@@ -232,7 +232,7 @@ export default async function AdminPage() {
                       {BOOSTS[o.plan as BoostKey].name} – {formatPrice(Number(o.amount))}
                     </p>
                     <p className="text-sm text-slate-600">
-                      <Link href={`/annonse/${o.listings?.slug}`} className="underline">
+                      <Link href={`/annonse/${o.listings?.slug}`} className="text-brand underline">
                         {o.listings?.title ?? o.listing_title ?? "Slettet annonse"}
                       </Link>{" "}
                       · {o.buyer_email} · {date(o.created_at)}
@@ -256,13 +256,13 @@ export default async function AdminPage() {
                   <li key={m.id} className="rounded-3xl bg-white p-5 text-sm ring-1 ring-slate-200">
                     <p className="text-xs text-slate-500">
                       {date(m.created_at)} ·{" "}
-                      <Link href={`/annonse/${m.listing_slug}`} className="underline">
+                      <Link href={`/annonse/${m.listing_slug}`} className="text-brand underline">
                         annonsen
                       </Link>
                     </p>
                     <p className="mt-1 font-semibold">
                       {m.sender_name} ·{" "}
-                      <a href={`mailto:${m.sender_email}`} className="underline">
+                      <a href={`mailto:${m.sender_email}`} className="text-brand underline">
                         {m.sender_email}
                       </a>
                     </p>
@@ -285,7 +285,7 @@ export default async function AdminPage() {
                     </p>
                     <p className="mt-1 font-semibold">
                       {m.name} ·{" "}
-                      <a href={`mailto:${m.email}`} className="underline">
+                      <a href={`mailto:${m.email}`} className="text-brand underline">
                         {m.email}
                       </a>
                     </p>
@@ -332,7 +332,7 @@ export default async function AdminPage() {
                     {r.buyerName} · {r.plan} · {r.listingTitle}
                   </span>
                   <span className="font-semibold text-slate-950">{formatPrice(r.amount)}</span>
-                  <a href={`/kvittering/${r.id}`} className="text-xs underline underline-offset-2">
+                  <a href={`/kvittering/${r.id}`} className="text-xs text-brand underline underline-offset-2">
                     Kvittering
                   </a>
                 </li>
@@ -354,7 +354,7 @@ export default async function AdminPage() {
                   <span className="text-slate-600">{c.buyer_name}</span>
                   {c.accepted_offer != null && <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-900">Godtatt bud: {formatPrice(Number(c.accepted_offer))}</span>}
                   <span className="text-xs text-slate-500">{date(c.last_message_at)}</span>
-                  <Link href={`/meldinger/${c.id}`} className="text-xs underline underline-offset-2">
+                  <Link href={`/meldinger/${c.id}`} className="text-xs text-brand underline underline-offset-2">
                     Åpne
                   </Link>
                 </li>

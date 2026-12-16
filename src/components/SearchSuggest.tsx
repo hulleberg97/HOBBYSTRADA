@@ -95,7 +95,7 @@ export function SearchSuggest({
         <ul
           id={id}
           role="listbox"
-          className={`absolute inset-x-0 top-[calc(100%+6px)] z-50 overflow-hidden rounded-2xl bg-white py-1.5 text-left text-slate-900 shadow-[0_18px_40px_-12px_rgba(2,6,23,0.35)] ring-1 ring-slate-200 ${listClassName}`}
+          className={`absolute inset-x-0 top-[calc(100%+6px)] z-50 overflow-hidden rounded-2xl bg-white py-1.5 text-left text-slate-900 shadow-[0_18px_40px_-12px_rgb(19_21_27/0.35)] ring-1 ring-slate-200 ${listClassName}`}
         >
           {hits.map((h, i) => (
             <li

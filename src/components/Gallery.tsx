@@ -51,11 +51,11 @@ export function Gallery({ images, title, badges }: { images: string[]; title: st
 
   return (
     <>
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-b from-white via-slate-50 to-slate-200 ring-1 ring-inset ring-slate-200">
+      <div className="relative overflow-hidden rounded-3xl bg-slate-50 ring-1 ring-inset ring-slate-200">
         {badges}
         <div className="px-8 pb-8 pt-14 sm:px-12 sm:pb-10 sm:pt-16">
           <div className="mx-auto w-full max-w-[320px] sm:max-w-[420px]">
-            <div className="rounded-[18px] border border-white bg-gradient-to-br from-white via-slate-100 to-white p-3 shadow-2xl shadow-slate-900/30">
+            <div className="rounded-[18px] border border-white bg-[var(--fill-elevated)] p-3 shadow-2xl shadow-slate-900/30">
               <div className="aspect-[5/7] overflow-hidden rounded-[10px] bg-primary">
                 <button
                   type="button"

@@ -24,7 +24,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
     <div className="min-h-screen bg-background print:bg-white">
       <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6">
         <div className="mb-6 flex items-center justify-between print:hidden">
-          <Link href="/account?fane=konto" className="text-sm text-slate-600 underline underline-offset-2">
+          <Link href="/account?fane=konto" className="text-sm text-brand underline underline-offset-2">
             ← Min side
           </Link>
           <PrintButton />

@@ -63,13 +63,13 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
           </div>
           <div className="flex flex-wrap gap-2">
             {isAdmin(user) && (
-              <Link href="/admin" className="inline-flex h-11 items-center rounded-full bg-accent px-5 text-sm font-semibold text-accent-foreground">
+              <Link href="/admin" className="inline-flex h-11 items-center rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground">
                 Administrasjon
               </Link>
             )}
             <Link
               href="/selg"
-              className={`${listings.length === 0 ? "hidden" : "inline-flex"} h-11 md:hidden items-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-white transition hover:bg-black`}
+              className={`${listings.length === 0 ? "hidden" : "inline-flex"} h-11 md:hidden items-center gap-2 rounded-full bg-brand px-5 text-sm font-semibold text-white transition hover:bg-brand-hover active:bg-brand-pressed`}
             >
               <PlusIcon className="h-4 w-4" aria-hidden="true" />
               Legg ut kort
@@ -104,7 +104,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
                 <p className="mt-1 text-sm text-slate-600">Legg ut det første kortet ditt på et par minutter.</p>
                 <Link
                   href="/selg"
-                  className="mt-6 inline-flex h-11 items-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-white transition hover:bg-black"
+                  className="mt-6 inline-flex h-11 items-center gap-2 rounded-full bg-brand px-5 text-sm font-semibold text-white transition hover:bg-brand-hover active:bg-brand-pressed"
                 >
                   <PlusIcon className="h-4 w-4" aria-hidden="true" />
                   Legg ut kort
@@ -148,7 +148,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
                       ]}
                     />
                     {l.status === "active" && boostOf.get(l.slug) && (
-                      <span className="inline-flex h-9 items-center gap-1 rounded-full bg-accent/15 px-4 text-xs font-semibold text-[#8a6a24] ring-1 ring-inset ring-accent/50">
+                      <span className="inline-flex h-9 items-center gap-1 rounded-full bg-slate-100 px-4 text-xs font-semibold text-slate-700 ring-1 ring-inset ring-slate-200">
                         <ZapIcon className="h-3.5 w-3.5" aria-hidden="true" />
                         Aktivt løft: {boostOf.get(l.slug)!.name} til {until(boostOf.get(l.slug)!.until)}
                       </span>
@@ -156,7 +156,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
                     {l.status === "active" && !boostOf.get(l.slug) && (
                       <Link
                         href={`/annonseloft?annonse=${l.slug}`}
-                        className="inline-flex h-9 items-center gap-1 rounded-full bg-accent px-4 text-xs font-semibold text-accent-foreground"
+                        className="inline-flex h-9 items-center gap-1 rounded-full bg-primary px-4 text-xs font-semibold text-primary-foreground"
                       >
                         <ZapIcon className="h-3.5 w-3.5" aria-hidden="true" />
                         Løft annonsen
@@ -226,7 +226,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
                         </p>
                         <p className="truncate text-slate-500">
                           {p.slug ? (
-                            <Link href={`/annonse/${p.slug}`} className="underline underline-offset-2">
+                            <Link href={`/annonse/${p.slug}`} className="text-brand underline underline-offset-2">
                               {p.title}
                             </Link>
                           ) : (
@@ -236,7 +236,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
                       </div>
                       <p className="shrink-0 text-right font-semibold text-slate-950">
                         {formatPrice(p.amount)}
-                        <Link href={`/kvittering/${p.id}`} className="block text-xs font-normal text-slate-500 underline underline-offset-2">
+                        <Link href={`/kvittering/${p.id}`} className="block text-xs font-normal text-brand underline underline-offset-2">
                           Kvittering
                         </Link>
                       </p>

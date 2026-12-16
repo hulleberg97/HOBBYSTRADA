@@ -5,11 +5,11 @@ import type { Notification, NotificationKind } from "@/lib/notifications";
 
 const ICON: Record<NotificationKind, { Icon: typeof BellIcon; tone: string }> = {
   approved: { Icon: CheckCircle2Icon, tone: "bg-emerald-50 text-emerald-700" },
-  rejected: { Icon: XCircleIcon, tone: "bg-red-50 text-red-700" },
-  boost: { Icon: ZapIcon, tone: "bg-accent/15 text-[#8a6a24]" },
-  boost_expiring: { Icon: ClockIcon, tone: "bg-accent/15 text-[#8a6a24]" },
-  saved_search: { Icon: SearchIcon, tone: "bg-sky-50 text-sky-700" },
-  offer: { Icon: TagIcon, tone: "bg-accent/15 text-[#8a6a24]" },
+  rejected: { Icon: XCircleIcon, tone: "bg-destructive/10 text-destructive" },
+  boost: { Icon: ZapIcon, tone: "bg-slate-100 text-slate-700" },
+  boost_expiring: { Icon: ClockIcon, tone: "bg-slate-100 text-slate-700" },
+  saved_search: { Icon: SearchIcon, tone: "bg-brand-subtle text-brand-strong" },
+  offer: { Icon: TagIcon, tone: "bg-brand-subtle text-brand-strong" },
 };
 
 /** Listen på Varsler-siden. Uleste har blå prikk og lys bakgrunn. */
@@ -36,7 +36,7 @@ export function NotificationList({ items }: { items: Notification[] }) {
                     <span className="min-w-0 flex-1">
                       <span className="flex items-start justify-between gap-3">
                         <span className="font-semibold text-slate-950">{n.title}</span>
-                        {!n.read && <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-sky-600" aria-label="Nytt" />}
+                        {!n.read && <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-brand" aria-label="Nytt" />}
                       </span>
                       {n.body && <span className="mt-0.5 block text-sm text-slate-700">{n.body}</span>}
                       <span className="mt-1 block text-xs text-slate-500" suppressHydrationWarning>
@@ -45,7 +45,7 @@ export function NotificationList({ items }: { items: Notification[] }) {
                     </span>
                   </>
                 );
-                const cls = `flex gap-4 p-4 sm:p-5 ${n.read ? "" : "bg-sky-50/40"}`;
+                const cls = `flex gap-4 p-4 sm:p-5 ${n.read ? "" : "bg-brand-subtle/40"}`;
                 return (
                   <li key={n.id}>
                     {n.href ? (

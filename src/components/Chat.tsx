@@ -245,7 +245,7 @@ export function Chat({ conversation: c, initial }: { conversation: Conversation;
     }
   };
 
-  const field = "h-11 rounded-xl border border-slate-300 bg-white px-3 text-[15px] text-slate-900 outline-none placeholder:text-slate-400 focus:border-primary";
+  const field = "h-11 rounded-xl border border-slate-300 bg-white px-3 text-[15px] text-slate-900 outline-none placeholder:text-slate-400 focus:border-brand";
 
   return (
     <div className="mx-auto flex min-h-[calc(100dvh-72px)] max-w-[880px] flex-col bg-white">
@@ -278,7 +278,7 @@ export function Chat({ conversation: c, initial }: { conversation: Conversation;
               <div data-mine={m.mine ? "true" : undefined} className="group flex flex-col items-start data-[mine=true]:items-end">
                 <div className="max-w-[85%] rounded-2xl rounded-bl-md bg-slate-100 px-4 py-2.5 text-[15px] leading-relaxed text-slate-900 group-data-[mine=true]:rounded-bl-2xl group-data-[mine=true]:rounded-br-md group-data-[mine=true]:bg-primary group-data-[mine=true]:text-white sm:max-w-[70%]">
                   {m.offer && (
-                    <p className="mb-1 inline-flex items-center gap-1.5 rounded-full bg-accent px-2.5 py-0.5 text-xs font-semibold text-accent-foreground">
+                    <p className="mb-1 inline-flex items-center gap-1.5 rounded-full bg-brand-subtle px-2.5 py-0.5 text-xs font-semibold text-brand-strong">
                       <TagIcon className="h-3 w-3" aria-hidden="true" />
                       Bud: {formatPrice(m.offer)}
                       {m.offerStatus === "accepted" && <span className="ml-1 rounded-full bg-emerald-600 px-1.5 text-[10px] text-white">Godtatt</span>}
@@ -308,7 +308,7 @@ export function Chat({ conversation: c, initial }: { conversation: Conversation;
                       type="button"
                       disabled={deciding !== null}
                       onClick={() => decide(m.id, true)}
-                      className="inline-flex h-9 items-center gap-1.5 rounded-full bg-primary px-4 text-sm font-semibold text-white transition hover:bg-primary/90 disabled:opacity-50"
+                      className="inline-flex h-9 items-center gap-1.5 rounded-full bg-brand px-4 text-sm font-semibold text-white transition hover:bg-brand-hover active:bg-brand-pressed disabled:opacity-50"
                     >
                       <CheckIcon className="h-4 w-4" aria-hidden="true" />
                       Godta budet
@@ -340,7 +340,7 @@ export function Chat({ conversation: c, initial }: { conversation: Conversation;
                 href={payLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-3 inline-flex h-11 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-white transition hover:bg-black"
+                className="mt-3 inline-flex h-11 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-white transition hover:bg-slate-800"
               >
                 Åpne Vipps og betal selgeren
               </a>
@@ -359,7 +359,7 @@ export function Chat({ conversation: c, initial }: { conversation: Conversation;
                     <input value={adresse.sted} onChange={(e) => setAdresse({ ...adresse, sted: e.target.value })} placeholder="Poststed" autoComplete="address-level2" className={`${field} min-w-0 flex-1`} required />
                   </div>
                   <div className="flex gap-2 pt-1">
-                    <button type="submit" disabled={sending} className="inline-flex h-10 flex-1 items-center justify-center rounded-full bg-primary text-sm font-semibold text-white transition hover:bg-primary/90 disabled:opacity-50">
+                    <button type="submit" disabled={sending} className="inline-flex h-10 flex-1 items-center justify-center rounded-full bg-brand text-sm font-semibold text-white transition hover:bg-brand-hover active:bg-brand-pressed disabled:opacity-50">
                       Send adressen
                     </button>
                     <button type="button" onClick={() => setPanel(null)} className="inline-flex h-10 items-center justify-center rounded-full border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50">
@@ -396,7 +396,7 @@ export function Chat({ conversation: c, initial }: { conversation: Conversation;
                 <form onSubmit={sendSporing} className="mt-2 space-y-2 text-left">
                   <input value={sporingNr} onChange={(e) => setSporingNr(e.target.value)} placeholder="Sendingsnummer fra Posten" autoComplete="off" className={`${field} w-full`} required />
                   <div className="flex gap-2 pt-1">
-                    <button type="submit" disabled={sending} className="inline-flex h-10 flex-1 items-center justify-center rounded-full bg-primary text-sm font-semibold text-white transition hover:bg-primary/90 disabled:opacity-50">
+                    <button type="submit" disabled={sending} className="inline-flex h-10 flex-1 items-center justify-center rounded-full bg-brand text-sm font-semibold text-white transition hover:bg-brand-hover active:bg-brand-pressed disabled:opacity-50">
                       Send til kjøperen
                     </button>
                     <button type="button" onClick={() => setPanel(null)} className="inline-flex h-10 items-center justify-center rounded-full border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50">
@@ -460,7 +460,7 @@ export function Chat({ conversation: c, initial }: { conversation: Conversation;
               onChange={(e) => setOffer(e.target.value.replace(/\D/g, ""))}
               aria-label="Ditt bud i kroner"
               placeholder="Ditt bud"
-              className="h-11 w-full rounded-xl border border-slate-200 px-3.5 pr-12 font-mono-data text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
+              className="h-11 w-full rounded-xl border border-slate-200 px-3.5 pr-12 font-mono-data text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/15"
             />
             <span className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 font-mono-data text-xs text-slate-500">kr</span>
             <p className="mt-1.5 text-[11px] leading-relaxed text-slate-500">Budet er et uforpliktende prisforslag. Dere er ikke bundet før du har betalt.</p>
@@ -472,7 +472,7 @@ export function Chat({ conversation: c, initial }: { conversation: Conversation;
               type="button"
               onClick={() => setOffer(offer === null ? "" : null)}
               aria-pressed={offer !== null}
-              className="flex h-11 shrink-0 items-center gap-1.5 rounded-full border border-slate-200 px-3.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 aria-pressed:border-accent aria-pressed:bg-accent/10"
+              className="flex h-11 shrink-0 items-center gap-1.5 rounded-full border border-slate-200 px-3.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground"
             >
               <TagIcon className="h-4 w-4" aria-hidden="true" />
               Bud
@@ -500,13 +500,13 @@ export function Chat({ conversation: c, initial }: { conversation: Conversation;
             maxLength={2000}
             placeholder={image ? "Skriv noe til bildet (valgfritt)" : "Skriv en melding"}
             aria-label="Melding"
-            className="max-h-40 min-h-11 flex-1 resize-none rounded-2xl border border-slate-200 px-4 py-2.5 text-[15px] outline-none [field-sizing:content] focus:border-primary focus:ring-2 focus:ring-primary/15"
+            className="max-h-40 min-h-11 flex-1 resize-none rounded-2xl border border-slate-200 px-4 py-2.5 text-[15px] outline-none [field-sizing:content] focus:border-brand focus:ring-2 focus:ring-brand/15"
           />
           <button
             type="submit"
             disabled={sending || (!text.trim() && !image)}
             aria-label="Send"
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary text-white transition hover:bg-primary/90 disabled:opacity-40"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand text-white transition hover:bg-brand-hover active:bg-brand-pressed disabled:opacity-40"
           >
             <SendIcon className="h-4 w-4" aria-hidden="true" />
           </button>

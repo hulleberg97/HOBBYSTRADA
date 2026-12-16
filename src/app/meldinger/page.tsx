@@ -37,7 +37,7 @@ export default async function MessagesPage() {
             <MessageSquareIcon className="mx-auto h-8 w-8 text-slate-400" aria-hidden="true" />
             <p className="mt-3 font-semibold text-slate-950">Ingen meldinger ennå</p>
             <p className="mt-1 text-sm text-slate-600">Når du sender eller får en melding om et kort, finner du samtalen her.</p>
-            <Link href="/marked" className="mt-5 inline-flex h-11 items-center rounded-full bg-primary px-5 text-sm font-semibold text-white">
+            <Link href="/marked" className="mt-5 inline-flex h-11 items-center rounded-full bg-brand px-5 text-sm font-semibold text-white hover:bg-brand-hover active:bg-brand-pressed">
               Se kortene i markedet
             </Link>
           </div>
@@ -48,7 +48,7 @@ export default async function MessagesPage() {
                 <Link
                   href={`/meldinger/${c.id}`}
                   data-unread={c.unread ? "true" : undefined}
-                  className="group flex items-center gap-4 bg-white p-4 transition hover:bg-slate-50 data-[unread=true]:bg-sky-50/60 sm:p-5"
+                  className="group flex items-center gap-4 bg-white p-4 transition hover:bg-slate-50 data-[unread=true]:bg-brand-subtle/60 sm:p-5"
                 >
                   <ListingThumb image={c.listingImage} title={c.listingTitle} />
                   <div className="min-w-0 flex-1">
@@ -65,7 +65,7 @@ export default async function MessagesPage() {
                       {c.lastMessage}
                     </p>
                   </div>
-                  {c.unread && <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-sky-600" aria-label="Ulest" />}
+                  {c.unread && <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-brand" aria-label="Ulest" />}
                 </Link>
               </li>
             ))}

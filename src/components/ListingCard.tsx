@@ -47,10 +47,10 @@ export function ListingCard({
                 loading={eager ? "eager" : "lazy"}
                 fetchPriority={eager ? "high" : "auto"}
                 sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                className="h-full w-full rounded-md bg-slate-200 object-cover shadow-[0_18px_30px_-18px_rgba(15,23,42,0.6)]"
+                className="h-full w-full rounded-md bg-slate-200 object-cover shadow-[0_18px_30px_-18px_rgb(19_21_27/0.6)]"
               />
             ) : (
-              <div className="h-full w-full shadow-[0_18px_30px_-18px_rgba(15,23,42,0.6)]">
+              <div className="h-full w-full shadow-[0_18px_30px_-18px_rgb(19_21_27/0.6)]">
                 <CardArt listing={listing} />
               </div>
             )}

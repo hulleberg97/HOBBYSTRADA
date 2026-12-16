@@ -7,7 +7,7 @@ import { REPORT_REASONS } from "@/lib/reports";
 import { useUser } from "./useUser";
 
 const field =
-  "h-12 w-full rounded-2xl border border-slate-300 bg-white px-4 text-[15px] text-slate-950 outline-none transition placeholder:text-slate-400 hover:border-slate-400 focus:border-primary focus:ring-2 focus:ring-primary/10";
+  "h-12 w-full rounded-2xl border border-slate-300 bg-white px-4 text-[15px] text-slate-950 outline-none transition placeholder:text-slate-400 hover:border-slate-400 focus:border-brand focus:ring-2 focus:ring-brand/10";
 const label = "mb-1.5 block text-sm font-medium text-slate-800";
 
 export function ReportForm({ slug }: { slug: string }) {
@@ -50,7 +50,7 @@ export function ReportForm({ slug }: { slug: string }) {
         <FlagIcon className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
         <span>
           Du rapporterer{" "}
-          <Link href={`/annonse/${slug}`} className="font-medium text-primary underline underline-offset-2">
+          <Link href={`/annonse/${slug}`} className="font-medium text-brand underline underline-offset-2">
             denne annonsen
           </Link>
           . Er du blitt svindlet, bør du også kontakte politiet.
@@ -94,7 +94,7 @@ export function ReportForm({ slug }: { slug: string }) {
       <button
         type="submit"
         disabled={state === "sending"}
-        className="mt-6 inline-flex h-12 w-full items-center justify-center rounded-full bg-primary px-8 text-sm font-semibold text-white transition hover:bg-black disabled:opacity-60 sm:w-auto"
+        className="mt-6 inline-flex h-12 w-full items-center justify-center rounded-full bg-brand px-8 text-sm font-semibold text-white transition hover:bg-brand-hover active:bg-brand-pressed disabled:opacity-60 sm:w-auto"
       >
         {state === "sending" ? "Sender …" : "Send rapport"}
       </button>
