@@ -358,20 +358,30 @@ async function stripebilde(okt, fil) {
 }
 
 /**
- * Som bilde() i felles.js med valg.hel, men riktig i berøringsvinduer.
+ * Som bilde() i felles.js med valg.hel, men riktig i berøringsvinduer og når vinduet er rullet.
  * Playwrights «fullPage» slår av berøringsemuleringen i Chromium (pointer: coarse blir pointer: fine) til neste sidelasting.
  * Da vises PC-oppsettet (ingen bunnmeny, flere knapper i toppmenyen), både på bildet av hele siden og i målingene etterpå.
  * Å strekke vinduet til sidens høyde går heller ikke: korte sider vokser da, fordi innholdet har en minstehøyde på 62 % av vinduet.
- * Her tas derfor vanlig bilde og målinger først, og bildet av hele siden som striper (se stripebilde).
+ * Her tas derfor vanlig bilde og målinger først. Hele siden tas som striper i berøringsvinduer (se stripebilde).
+ * Med mus brukes «fullPage», men fra toppen av siden: er vinduet rullet, tegnes toppmenyen og filterlinjen midt på bildet.
  */
 async function bildeMedHel(okt, navn, valg) {
-  if (!beroring(okt.vindu)) return t.bilde(okt, navn, { ...valg, hel: true });
+  const { side, vindu } = okt;
   await kreverBeroring(okt);
   const rad = await t.bilde(okt, navn, { ...valg, hel: false });
-  await stripebilde(okt, `${navn}--${okt.vindu}--hel.jpg`);
+  const fil = `${navn}--${vindu}--hel.jpg`;
+  if (beroring(vindu)) {
+    await stripebilde(okt, fil);
+    rad.merknad = [rad.merknad, "Hele siden er satt sammen av striper, så berøringsoppsettet beholdes; toppmenyen står øverst og bunnmenyen nederst på bildet."].filter(Boolean).join(" ");
+  } else {
+    const rull = await side.evaluate(() => scrollY);
+    const rullTil = (y) => side.evaluate((y) => new Promise((r) => { scrollTo({ top: y, behavior: "instant" }); requestAnimationFrame(() => requestAnimationFrame(r)); }), y);
+    if (rull) await rullTil(0);
+    await side.screenshot({ type: "jpeg", quality: 90, fullPage: true, path: path.join(UT, "bilder", GRUPPE, fil) });
+    if (rull) await rullTil(rull);
+  }
   await kreverBeroring(okt);
   rad.hel = true;
-  rad.merknad = [rad.merknad, "Hele siden er satt sammen av striper, så berøringsoppsettet beholdes; toppmenyen står øverst og bunnmenyen nederst på bildet."].filter(Boolean).join(" ");
   return rad;
 }
 
