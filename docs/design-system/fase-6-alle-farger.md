@@ -66,3 +66,10 @@ Tre uavhengige kontroller gikk over 26 sider på PC og telefon (7 430 teksteleme
 - E-post: vekt 700 → 600, knappen i blue-900 med 8 px hjørner.
 
 Ikke rettet (trenger beslutning): Instagram-bildet (Inter, vekt 800) og PDF-en (Helvetica Bold) kan ikke bruke Suisse uten nytt skriftformat eller ny avhengighet; «ANNONSELØFT»-pillen på kortholderen er hvit og rund; sekundærknapper har ingen egen trykket tilstand; gamle Fraunces-filer og døde serif-regler ligger igjen (ingen synlig effekt).
+
+## Eierens siste valg (16.12.2026, kveld)
+- Forsidetoppen, kortvifta og bunnfeltet: jevn blue-950 (`--flate-midnight`), ikke overgang. Bunnfeltet var nøytral mørk (#13151B). De små overskriftene og bunnlinjen i bunnfeltet er hvit 55 % og 60 % (var 45 % og 50 %) så kontrasten holder AA på blått.
+- Alle fylte knapper og valgte tilstander: blue-950 (`--knapp-primar`), hover blue-900, trykk blue-800. Regelen `html .bg-primary` gir også runde tallmerker og initialer samme farge; tekstfargen `text-primary` er uendret.
+- Navneplaten på PC: fire regler under `.mag .fs[data-pc] .fan-slab` gir samme forhold som på telefon. Ingen navn eller sett kuttes i vinduer fra 1024 × 700 til 2560 × 1440.
+- Kontrollert: 387 bilder og 10 398 målte elementer mot før-bildene (ingen sidehøyde endret mer enn 3 %, ingen vannrett rulling, ingen nye kutt), axe lik før og etter på 13 sider × 2 enheter, telefontesten og PC-testen (15 vindusstørrelser) bestått.
+- Måleskriptene finner ikke lenger «loftKnapp» og de solgte kortene hos selger, fordi velgerne peker på gamle klassenavn (`bg-primary`, `opacity-80`). Elementene finnes; velgerne bør oppdateres før neste sammenligning.

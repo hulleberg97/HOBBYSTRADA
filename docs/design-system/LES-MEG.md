@@ -52,12 +52,12 @@ Arbeidet skjer på grenen `testside`, som vises på testadressen. Den ekte netts
 Valgene står med begrunnelse i fasenotatene. Designeren kan endre dem.
 
 - **Skrift:** Suisse Intl på hele siden (bare lokalt og på testadressen til lisensen er avklart). Forsideoverskriften i Semibold 600, uten streken under «neste». Alle tidligere vekter 700–900 er 600.
-- **Hovedknapper og bunnmenyen:** designerens blue-900 (#101754) i stedet for International Blue. Ett token, `--knapp-primar`, styrer fargen. Lenker, fokus og valgt tilstand er International Blue.
-- **Forsidetoppen, navneplaten og infolinjen under kortvifta:** mørk blå gradient (blue-950 → blue-900 → blue-800) med hvit tekst. Designeren skriver at gradienter hører til kommunikasjon; dette er eierens valg. Bryter: `src/lib/forside-bakgrunn.ts`.
-- **Kortvifta:** ingen uttoning. På PC vises hele venstre kort; sidekortene står 10 % lenger inn bak midtkortet.
+- **Alle fylte knapper:** designerens blue-950 (#0B1035) i stedet for International Blue (først blue-900, endret samme dag). Gjelder hovedknapper, «Selg» og aktivt punkt i bunnmenyen på telefon, valgte filterknapper, sidetall og runde tallmerker. Ett token, `--knapp-primar`, styrer fargen. Lenker og fokus er International Blue. Lysegrå sekundærknapper, røde slettknapper og Vipps-knappene er uendret.
+- **Forsidetoppen, navneplaten, infolinjen under kortvifta og bunnfeltet (footer):** jevn blue-950 med hvit tekst (først overgangen blue-950 → blue-900 → blue-800). Designeren skriver at flatene skal være nøytrale; dette er eierens valg. Ett token, `--flate-midnight`. Bryter for hvit topp: `src/lib/forside-bakgrunn.ts`.
+- **Kortvifta:** ingen uttoning. På PC vises hele venstre kort; sidekortene står 10 % lenger inn bak midtkortet. Navneplaten på holderne har samme forhold til kortet på PC som på telefon (navnet rundt 18–21 px på PC, før 11).
 - **«Annonseløft»:** mørkt merke med krone (neutral-900). Gull er borte. Teksten «gullmerke og gullramme» i salgsvilkårene må endres av Låvli før lansering.
 - **«Eksempelannonse»:** lys grå. Skjult på testadressen etter eierens ønske; den ekte nettsiden viser alltid merket.
-- **Valgte filterknapper:** sterk nøytral (#13151B).
+- **Valgte filterknapper:** blue-950, som knappene (først sterk nøytral #13151B).
 - **Unntak:** Vipps-farger, logoen, kortbildene og kortillustrasjonene.
 
 ## Avvik mellom manualen, pakken og nettsiden
