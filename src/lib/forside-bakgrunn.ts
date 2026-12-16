@@ -1,7 +1,10 @@
 /**
  * BRYTER: bakgrunnen bak toppen av forsiden (overskrift, knapper og kortvifta), på PC og telefon.
- * «midnight»: designerens gradient «Midnight» (tokens.css: --gradient-midnight) med hvit tekst (--text-inverse). Valgt av eieren 16.12.2026 på testsiden.
- * «lys»:      lys, nøytral flate som før.
- * Designeren skriver at gradientene er valgfrie og hører til kommunikasjon, ikke vanlig brukerflate. Valget må derfor godkjennes av designeren.
+ * «lysgra»:   designerens lyseste grå (neutral-50, #F7F8FB) med mørk tekst. Valgt av eieren 16.12.2026 på testsiden («lysest grå»).
+ * «midnight»: jevn mørkeblå (blue-950, tokenet --flate-midnight) med hvit tekst. Eierens forrige valg samme dag.
+ * «lys»:      hvit flate som før migreringen.
  */
-export const FORSIDE_BAKGRUNN = "midnight" as "midnight" | "lys";
+export const FORSIDE_BAKGRUNN = "lysgra" as "lysgra" | "midnight" | "lys";
+
+/** Klassen som settes på forsidetoppen (PC og telefon). Stilene ligger i globals.css. */
+export const FORSIDE_KLASSE = FORSIDE_BAKGRUNN === "midnight" ? " forside-midnight" : FORSIDE_BAKGRUNN === "lysgra" ? " forside-lysgra" : "";

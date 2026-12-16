@@ -1327,3 +1327,8 @@ html .bg-primary { background-color: var(--knapp-primar); }
 .mag .fs[data-pc] .fan-slab > div:first-child > :first-child { height: calc(var(--kw) * 0.092); }
 .mag .fs[data-pc] .fan-slab > div:first-child p:first-child { font-size: max(calc(var(--kw) * 0.0368), min(calc(var(--kw) * 0.0521), calc(var(--tb) / var(--tegn, 16) / 0.68))); letter-spacing: 0.01em; }
 .mag .fs[data-pc] .fan-slab > div:first-child p:last-child { margin-top: calc(var(--kw) * 0.003); font-size: max(calc(var(--kw) * 0.0337), min(calc(var(--kw) * 0.0429), calc(var(--tb) / var(--tegn, 20) / 0.56))); }
+
+/* Forsidetoppen i designerens lyseste grå (eierens valg 16.12.2026, bryter i src/lib/forside-bakgrunn.ts).
+   Teksten er mørk som ellers på siden. Navneplaten på kortholderne bruker knappefargen, så det bare finnes én mørk blå. */
+.forside-lysgra { background: var(--neutral-50) !important; }
+.forside-lysgra .fan-navneplate { background: var(--knapp-primar) !important; }

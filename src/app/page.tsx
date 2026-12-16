@@ -19,7 +19,7 @@ import { KortScene } from "@/components/KortScene";
 import { karusellKort } from "@/lib/karusell";
 import { MobilForside } from "@/components/MobilForside";
 import { EKS_PA_ANNONSEKORT } from "@/lib/eksempel";
-import { FORSIDE_BAKGRUNN } from "@/lib/forside-bakgrunn";
+import { FORSIDE_KLASSE } from "@/lib/forside-bakgrunn";
 import { formatPrice } from "@/lib/format";
 import { Eyebrow, btnSecondary } from "@/components/ui";
 import { BOOSTS, BOOST_PERKS } from "@/lib/boosts";
@@ -69,7 +69,7 @@ export default async function Home() {
       {/* Telefon og nettbrett: søk, faner og annonser med en gang. PC: overskrift og annonserad som før. */}
       <MobilForside all={all} />
       {fanList[0] && (
-        <section className={`vis-magasin mag kun-pc flex flex-col justify-between bg-background${PC_TOPP === "scene" && PC_OPPSETT === "delt" ? " mag-delt" : ""}${FORSIDE_BAKGRUNN === "midnight" ? " forside-midnight" : ""}`}>
+        <section className={`vis-magasin mag kun-pc flex flex-col justify-between bg-background${PC_TOPP === "scene" && PC_OPPSETT === "delt" ? " mag-delt" : ""}${FORSIDE_KLASSE}`}>
           <div className="mag-topp mx-auto grid w-full max-w-[1320px] grid-cols-1 items-center gap-6 px-6 pt-6 sm:px-8 lg:grid-cols-[1fr_1.05fr] lg:gap-4 lg:pt-6">
             <div className="relative z-10">
               <div className="mt-d hidden">
