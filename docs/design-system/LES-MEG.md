@@ -30,12 +30,12 @@ Migreringen følger designerens manual «Hobbystrada — Visual Identity Migrati
 | Fase | Innhold | Status |
 |---|---|---|
 | 1 | Teknisk gjennomgang, ingen endringer | Ferdig 16.12.2026. Rapport: https://claude.ai/artifact/JDE6gsg4WhjoWgCENohiKe |
-| 2 | Designpakken inn i prosjektet, før-bilder | Skript ferdige 16.12.2026; før-bildene tas lokalt |
-| 3 | Farger | Bygget 16.12.2026, se `fase-3-farger.md` |
+| 2 | Designpakken inn i prosjektet, før-bilder | Ferdig 16.12.2026. Før-bildene er tatt lokalt (se `baseline/`) |
+| 3 | Farger | Bygget 16.12.2026, se `fase-3-farger.md` og `fase-6-alle-farger.md` (alle gamle farger byttet) |
 | 4 | Skrift (Suisse Int'l) | Bygget 16.12.2026. Testadressen viser Suisse Intl (lastet opp utenom GitHub), se `fase-4-skrift.md` |
 | 5 | Komponenter | Bygget 16.12.2026, se `fase-5-komponenter.md` |
-| 6 | Gjennomgang og regresjonskontroll | Ikke startet |
-| 7 | Lansering til den ekte nettsiden | Ikke startet |
+| 6 | Gjennomgang og regresjonskontroll | Ferdig 16.12.2026: uavhengig kodegjennomgang, kartlegging av alle knapper, full gjennomgang av tekst, farger og komponenter, og sammenligning før/etter. Se `fase-6-alle-farger.md` |
+| 7 | Lansering til den ekte nettsiden | Venter på designerens vurdering, lisensen, plassering av skriftfilene, ny tekst fra Låvli og «sett live» |
 
 Arbeidet skjer på grenen `testside`, som vises på testadressen. Den ekte nettsiden publiseres bare fra `main`, og ingenting flettes dit før fase 7 og «sett live» fra eieren.
 
@@ -46,6 +46,19 @@ Arbeidet skjer på grenen `testside`, som vises på testadressen. Den ekte netts
 3. Pakken merket V1.0 er riktig pakke: ja.
 4. Utkastet med lik kortholder på PC og telefon (grenen `utkast-holder-lik`) settes ikke live. Før-bildene viser derfor nettsiden slik den er på `main`.
 5. Innloggede sider holdes utenfor før-bildene.
+
+## Eierens valg i fase 3–6 (16.12.2026)
+
+Valgene står med begrunnelse i fasenotatene. Designeren kan endre dem.
+
+- **Skrift:** Suisse Intl på hele siden (bare lokalt og på testadressen til lisensen er avklart). Forsideoverskriften i Semibold 600, uten streken under «neste». Alle tidligere vekter 700–900 er 600.
+- **Hovedknapper og bunnmenyen:** designerens blue-900 (#101754) i stedet for International Blue. Ett token, `--knapp-primar`, styrer fargen. Lenker, fokus og valgt tilstand er International Blue.
+- **Forsidetoppen, navneplaten og infolinjen under kortvifta:** mørk blå gradient (blue-950 → blue-900 → blue-800) med hvit tekst. Designeren skriver at gradienter hører til kommunikasjon; dette er eierens valg. Bryter: `src/lib/forside-bakgrunn.ts`.
+- **Kortvifta:** ingen uttoning. På PC vises hele venstre kort; sidekortene står 10 % lenger inn bak midtkortet.
+- **«Annonseløft»:** mørkt merke med krone (neutral-900). Gull er borte. Teksten «gullmerke og gullramme» i salgsvilkårene må endres av Låvli før lansering.
+- **«Eksempelannonse»:** lys grå. Skjult på testadressen etter eierens ønske; den ekte nettsiden viser alltid merket.
+- **Valgte filterknapper:** sterk nøytral (#13151B).
+- **Unntak:** Vipps-farger, logoen, kortbildene og kortillustrasjonene.
 
 ## Avvik mellom manualen, pakken og nettsiden
 
@@ -58,7 +71,11 @@ Meldt i rapporten fra fase 1. De viktigste:
 - Fem radiusnavn i `tokens.css` er de samme som Tailwinds egne, med andre verdier.
 - Hvit tekst på `status-error` (#F43F5E) gir 3,67:1, og `text-tertiary` (#777D90) gir 4,10:1. Begge er under 4,5:1.
 
-## Spørsmål som må besvares før senere faser
+## Spørsmål fra fase 1
+
+De fleste er besvart av eierens valg over. Fortsatt åpne: lisensen og plasseringen av skriftfilene, tabellsifre i priser, og om e-post, Instagram-bilde og PDF skal bruke Suisse.
+
+### Spørsmålene slik de ble stilt
 
 Før fase 3 (farger):
 
