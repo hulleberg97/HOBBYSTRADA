@@ -8,7 +8,7 @@ Bygget 16.12.2026 på testgrenen, oppå fase 3. Alle valg under kan designeren e
 - **Skriftfilene ligger ikke i repoet.** `@font-face` i `globals.css` peker på `/fonts/suisse/SuisseIntl-{Regular,Medium,Semibold}.woff2`. Mappen `public/fonts/suisse/` står i `.gitignore`. Uten filene (testadressen og bygg fra GitHub) vises reserveskriften. Filene legges inn først når lisensen står på HOBBYSTRADA ULLEBERG og det er bestemt hvor de skal ligge.
 - **Ingen falsk fet:** `font-synthesis-weight: none`. Tailwinds `font-bold`, `font-extrabold` og `font-black` er satt til 600, og alle `font-weight: 700/800/900` i `globals.css` er satt til 600 (Suisse Intl har bare 400, 500 og 600).
 - **Overskrifter:** `.font-heading` har vekt 500 (typeskalaen sier 500 for alle overskrifter).
-- **Forsideoverskriften «Finn ditt neste kort»:** Suisse Intl 500 i stedet for Fraunces 700 kursiv, sporing -0,045 em (display-L). «neste» er ikke lenger kursiv, siden Suisse Intl ikke har kursiv. Den blå streken under ordet er beholdt og festet til ordets egen linjeboks, så den sitter ved grunnlinjen både med Suisse Intl og med reserveskriften.
+- **Forsideoverskriften «Finn ditt neste kort»:** Suisse Intl Semibold 600 (eierens ønske 16.12.2026: «suisse bold på forsiden»; pakken har ingen Bold 700, så Semibold er den kraftigste vekten), sporing -0,045 em. «neste» er ikke kursiv. Den blå streken under «neste» er skjult etter eierens ønske («fjern den streken, den passer ikke»); elementet `.mt-strek` står igjen uten strek.
 - **Magasintittelen** (`.mag-tittel`) og de skjulte variantene som brukte Sora, Jakarta eller Fraunces, bruker nå `--font-primary`.
 
 ## Kontrollert lokalt (med skriftfilene)
@@ -22,3 +22,11 @@ Bygget 16.12.2026 på testgrenen, oppå fase 3. Alle valg under kan designeren e
 ## Ikke gjort her (fase 5)
 
 Vekt på korttitler (medium) og priser (semibold) i rutenettet, knappetekst 500 og størrelser på merker hører til komponentfasen.
+
+## Justert etter før/etter-sammenligningen (fase 6)
+
+Suisse Intl er litt bredere enn Schibsted Grotesk. To steder ble for trange:
+
+- Knappene øverst på telefonforsiden gikk 1–2 px utenfor raden. De har fått knappetekstens sporing fra typeskalaen (-0,01 em).
+- Raden «Lagre / Del / Rapporter» på annonsesiden gjorde siden 2 px for bred på 320 px skjermer. Raden kan nå bryte til to linjer når den ikke får plass (`flex-wrap`). Den kontaktknappen som følger med nederst på telefon, har samme sporing.
+- Navnet i den faste linjen nederst på annonsesiden kuttes med «…» litt tidligere enn før for lange navn (for eksempel Bastian Schweinsteiger på 390 px). Det er tilsiktet kutting som før.

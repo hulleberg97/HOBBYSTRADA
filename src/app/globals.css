@@ -747,7 +747,7 @@ html[data-tittel2="a"] .mt-a, html[data-tittel2="b"] .mt-b, html[data-tittel2="c
 @media (min-width: 1024px) and (max-height: 759px) { .mt-a .mt-3 { margin-top: 0.4rem; font-size: 3.4rem; } }
 /* inline-block: streken måles fra ordets egen linjeboks, så den havner ved grunnlinjen både med Suisse Intl og med reserveskriften */
 .mt-strek { position: relative; white-space: nowrap; display: inline-block; }
-.mt-strek::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0.02em; height: 0.16em; background: var(--action-primary); border-radius: 999px; z-index: -1; opacity: 0.8; }
+.mt-strek::after { display: none; content: ""; position: absolute; left: 0; right: 0; bottom: 0.02em; height: 0.16em; background: var(--action-primary); border-radius: 999px; z-index: -1; opacity: 0.8; }
 
 /* TEST ?skrift=bricolage|serif|unbounded|syne|fraunces: skrifttype på overskriften */
 html[data-skrift="bricolage"] .mt-h { font-family: var(--f-bricolage); font-weight: 600; letter-spacing: -0.03em; }
@@ -756,7 +756,7 @@ html[data-skrift="unbounded"] .mt-h { font-family: var(--f-unbounded); font-weig
 html[data-skrift="serif"] .mt-h { font-family: var(--f-serif); font-weight: 400; letter-spacing: -0.015em; text-transform: none; font-size: clamp(2.7rem, 9vw, 4.4rem); line-height: 0.86; }
 @media (min-width: 1024px) and (max-height: 759px) { html[data-skrift="serif"] .mt-h { font-size: 3.6rem; } html[data-skrift="fraunces"] .mt-h { font-size: 3.1rem; line-height: 0.9; } }
 html[data-skrift="serif"] .mt-h .text-\[\#a8822f\], html[data-skrift="serif"] .mt-h .mt-strek { font-style: italic; }
-html[data-skrift="fraunces"] .mt-h { font-family: var(--font-primary); font-weight: 500; letter-spacing: -0.045em; text-transform: none; font-size: clamp(2.2rem, 7.6vw, 3.7rem); line-height: 0.96; }
+html[data-skrift="fraunces"] .mt-h { font-family: var(--font-primary); font-weight: 600; letter-spacing: -0.045em; text-transform: none; font-size: clamp(2.2rem, 7.6vw, 3.7rem); line-height: 0.96; }
 html[data-skrift="fraunces"] .mt-h .text-\[\#a8822f\], html[data-skrift="fraunces"] .mt-h .mt-strek { font-style: normal; }
 
 /* Annonseraden står helt nederst, så speilingen under kortene ender akkurat ved skjermkanten */
@@ -1194,6 +1194,6 @@ html[data-stil="pro"] .kun-mobil :is(a, button).rounded-full:is(.bg-primary, .bg
 /* Pris på kort: semibold (price-m) */
 html[data-stil="pro"] .card-pris .font-heading { font-weight: 600; }
 /* Knappene øverst på telefonforsiden */
-.tl-knapper a { border-radius: 8px; }
+.tl-knapper a { border-radius: 8px; letter-spacing: -0.01em; } /* knappetekst: type-button-tracking */
 /* Merket for betalt plassering i karusellens infolinje */
 .fs-k-loft { border-radius: 4px; }

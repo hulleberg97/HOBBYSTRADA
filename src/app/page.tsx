@@ -72,7 +72,7 @@ export default async function Home() {
           <div className="mag-topp mx-auto grid w-full max-w-[1320px] grid-cols-1 items-center gap-6 px-6 pt-6 sm:px-8 lg:grid-cols-[1fr_1.05fr] lg:gap-4 lg:pt-6">
             <div className="relative z-10">
               <div className="mt-d hidden">
-                <h1 className="mt-h text-[2.4rem] font-medium leading-[1.05] tracking-[-0.035em] text-slate-950 sm:text-[3.2rem] lg:text-[3.8rem]">
+                <h1 className="mt-h text-[2.4rem] font-semibold leading-[1.05] tracking-[-0.035em] text-slate-950 sm:text-[3.2rem] lg:text-[3.8rem]">
                   <span className="mag-l">Finn ditt</span>{" "}
                   <span className="mag-l">
                     <span className="mt-strek">neste</span> kort

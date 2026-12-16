@@ -246,7 +246,7 @@ export function ContactCard({ listing: l }: { listing: Listing }) {
             )}
           </div>
         )}
-        <div className="mt-5 flex items-center gap-2 border-t border-slate-100 pt-4 text-sm">
+        <div className="mt-5 flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-slate-100 pt-4 text-sm">
           <FavoriteButton slug={l.slug} title={l.title} variant="detail" />
           <button
             type="button"
@@ -279,7 +279,7 @@ export function ContactCard({ listing: l }: { listing: Listing }) {
             type="button"
             tabIndex={barOpen ? 0 : -1}
             onClick={openForm}
-            className="flex h-11 shrink-0 items-center gap-2 rounded-full bg-brand px-5 text-sm font-semibold text-white hover:bg-brand-hover active:bg-brand-pressed"
+            className="flex h-11 shrink-0 items-center gap-2 rounded-full bg-brand px-5 text-sm font-semibold tracking-[-0.01em] text-white hover:bg-brand-hover active:bg-brand-pressed"
           >
             <MessageSquareIcon className="h-4 w-4" aria-hidden="true" />
             {user === null ? "Logg inn for å kontakte" : "Send melding"}
