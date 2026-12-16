@@ -1330,5 +1330,5 @@ html .bg-primary { background-color: var(--knapp-primar); }
 
 /* Forsidetoppen i designerens lyseste grå (eierens valg 16.12.2026, bryter i src/lib/forside-bakgrunn.ts).
    Teksten er mørk som ellers på siden. Navneplaten på kortholderne bruker knappefargen, så det bare finnes én mørk blå. */
-.forside-lysgra { background: var(--neutral-50) !important; }
+.forside-lysgra { background: var(--neutral-100) !important; }
 .forside-lysgra .fan-navneplate { background: var(--knapp-primar) !important; }
