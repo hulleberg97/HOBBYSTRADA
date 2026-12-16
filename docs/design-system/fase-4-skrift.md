@@ -22,3 +22,13 @@ Bygget 16.12.2026 på testgrenen, oppå fase 3. Alle valg under kan designeren e
 ## Ikke gjort her (fase 5)
 
 Vekt på korttitler (medium) og priser (semibold) i rutenettet, knappetekst 500 og størrelser på merker hører til komponentfasen.
+
+## Testadressen med Suisse Intl (16.12.2026)
+
+Eieren ba om at Suisse Intl skal vises på testadressen. Filene kan ikke ligge i GitHub, fordi prosjektet er offentlig. Derfor:
+
+- Testadressen (`hobbystrada-test.vercel.app`) bygges ikke lenger automatisk fra grenen `testside`. Domenet er koblet til grenen `testside-skrift`, som ikke skal oppdateres.
+- En oppdatering lastes opp fra en lokal kopi av `testside` med skriftfilene lagt i `public/fonts/suisse/` (Vercel CLI, `vercel deploy`, forhåndsvisning, aldri `--prod`). Deretter pekes testadressen til den nye opplastingen (alias).
+- Skriftfilene ligger bak passordet: uten innlogging sendes forespørselen til `/privat`.
+- Den ekte nettsiden er ikke berørt og bruker fortsatt ikke Suisse Intl. Før skriften kan brukes der, må lisensen stå på HOBBYSTRADA ULLEBERG, og det må bestemmes hvor filene skal ligge.
+- Slik tilbakestilles testadressen til vanlig drift: sett domenets gitBranch tilbake til `testside` i Vercel (Settings → Domains) og slett grenen `testside-skrift`.
