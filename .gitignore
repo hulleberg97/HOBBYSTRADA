@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Lisensierte skriftfiler (Suisse Intl) skal aldri i repoet
+/public/fonts/suisse/
