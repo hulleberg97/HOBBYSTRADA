@@ -23,7 +23,7 @@ export default function GuiderPage() {
             <li key={g.slug}>
               <Link
                 href={`/guider/${g.slug}`}
-                className="flex items-center justify-between gap-4 rounded-3xl p-5 ring-1 ring-inset ring-slate-300/70 transition hover:ring-primary sm:p-6"
+                className="flex items-center justify-between gap-4 rounded-[12px] p-5 ring-1 ring-inset ring-slate-300/70 transition hover:ring-primary sm:p-6"
               >
                 <span>
                   <span className="block font-heading text-lg font-semibold tracking-tight text-slate-950">{g.kort}</span>

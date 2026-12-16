@@ -45,7 +45,7 @@ export function Search({ listings }: { listings: Listing[] }) {
               e.preventDefault();
               go(input);
             }}
-            className="mt-6 flex max-w-3xl items-center gap-2 rounded-full border border-slate-300 bg-white p-1.5 pl-5 shadow-sm transition focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/10"
+            className="mt-6 flex max-w-3xl items-center gap-2 rounded-full border border-[color:var(--stroke-control)] bg-white p-1.5 pl-5 shadow-sm transition focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/10"
           >
             <SearchIcon className="h-5 w-5 shrink-0 text-slate-500" aria-hidden="true" />
             <label htmlFor="search-input" className="sr-only">
@@ -56,7 +56,7 @@ export function Search({ listings }: { listings: Listing[] }) {
               type="search"
               placeholder="Spiller, sett eller kortnummer"
               autoFocus
-              className="h-11 min-w-0 flex-1 bg-transparent text-base text-slate-950 outline-none placeholder:text-slate-500 [&::-webkit-search-cancel-button]:hidden"
+              className="h-11 min-w-0 flex-1 bg-transparent text-base text-slate-950 outline-none placeholder:text-muted-foreground [&::-webkit-search-cancel-button]:hidden"
               value={input}
               onChange={(e) => setInput(e.target.value)}
             />
@@ -73,7 +73,7 @@ export function Search({ listings }: { listings: Listing[] }) {
                 <XIcon className="h-4 w-4" aria-hidden="true" />
               </button>
             )}
-            <button type="submit" className="h-11 shrink-0 rounded-full bg-knapp px-6 text-sm font-semibold text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk">
+            <button type="submit" className="h-11 shrink-0 rounded-full bg-knapp px-6 text-sm font-medium tracking-[-0.01em] text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk">
               Søk
             </button>
           </form>

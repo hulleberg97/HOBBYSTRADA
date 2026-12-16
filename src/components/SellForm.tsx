@@ -12,7 +12,7 @@ import { BildeBeskjaering } from "@/components/BildeBeskjaering";
 
 const label = "mb-1.5 block font-mono-data text-[11px] uppercase tracking-[0.14em] text-muted-foreground";
 const field =
-  "h-11 w-full rounded-lg border border-[color:var(--stroke-control)] bg-[color:var(--fill-subtle)] px-3 text-sm text-foreground outline-none transition placeholder:text-muted-foreground/70 focus:border-brand focus:ring-2 focus:ring-brand/15";
+  "h-11 w-full rounded-lg border border-[color:var(--stroke-control)] bg-[color:var(--fill-subtle)] px-3 text-sm text-foreground outline-none transition placeholder:text-muted-foreground focus:border-brand focus:ring-2 focus:ring-brand/15";
 
 const TYPES = ["Autograf", "Patch / relic", "Rookie", "Nummerert", "Base", "Annet"];
 const GRADERS = ["Ugradert (raw)", "PSA", "BGS", "SGC", "CGC", "Annet"];
@@ -70,7 +70,7 @@ function PhotoSlot({
             <button
               type="button"
               onClick={onCrop}
-              className="absolute bottom-2 left-2 inline-flex h-8 items-center gap-1.5 rounded-full bg-white/90 px-3 text-xs font-semibold text-slate-800 shadow"
+              className="absolute bottom-2 left-2 inline-flex h-8 items-center gap-1.5 rounded-full bg-white/90 px-3 text-xs font-medium tracking-[-0.01em] text-slate-800 shadow"
             >
               <CropIcon className="h-3.5 w-3.5" aria-hidden="true" />
               Beskjær
@@ -268,13 +268,13 @@ export function SellForm({ user, owner = false }: { user: { name: string; email:
         {slug && (
           <Link
             href={`/annonseloft?annonse=${slug}`}
-            className="mt-5 flex items-center justify-between gap-3 rounded-2xl bg-slate-50 px-5 py-4 text-left ring-1 ring-inset ring-slate-200 transition hover:ring-slate-500"
+            className="group mt-5 flex items-center justify-between gap-3 rounded-2xl bg-slate-50 px-5 py-4 text-left ring-1 ring-inset ring-slate-200 transition hover:ring-slate-500"
           >
             <span>
-              <span className="block text-sm font-semibold text-slate-900">Vil du selge raskere?</span>
+              <span className="block text-sm font-medium text-slate-900">Vil du selge raskere?</span>
               <span className="block text-xs text-slate-600">Løft annonsen til toppen av markedet, eller gi den gullmerke og plass på forsiden.</span>
             </span>
-            <span className="shrink-0 rounded-full bg-primary px-3.5 py-2 text-xs font-semibold text-primary-foreground">Løft annonsen</span>
+            <span className="shrink-0 rounded-full bg-knapp px-3.5 py-2 text-xs font-medium tracking-[-0.01em] text-pa-knapp transition group-hover:bg-knapp-hover group-active:bg-knapp-trykk">Løft annonsen</span>
           </Link>
         )}
       </div>
@@ -717,8 +717,8 @@ export function SellForm({ user, owner = false }: { user: { name: string; email:
               ["Pris", v.price ? formatPrice(Number(v.price)) : "— kr"],
             ].map(([k, val]) => (
               <div key={k} className="bg-white p-2.5">
-                <dt className="uppercase tracking-wider text-slate-500">{k}</dt>
-                <dd className="mt-1 truncate text-slate-900">{val}</dd>
+                <dt className="font-medium uppercase tracking-normal text-slate-500">{k}</dt>
+                <dd className={`mt-1 truncate text-slate-900${k === "Pris" ? " font-semibold" : ""}`}>{val}</dd>
               </div>
             ))}
           </dl>

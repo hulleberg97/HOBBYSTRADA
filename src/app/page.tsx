@@ -82,11 +82,11 @@ export default async function Home() {
                 <p className="mt-3 text-[13px] font-medium text-slate-600 sm:text-[15px] lg:text-base">Markedsplass for kjøp og salg av fotballkort.</p>
               </div>
               <div className="mag-knapper mt-7 flex flex-wrap gap-2.5">
-                <Link className="inline-flex h-12 items-center gap-2 rounded-full bg-knapp px-6 text-sm font-semibold text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk" href="/marked">
+                <Link className="inline-flex h-12 items-center gap-2 rounded-full bg-knapp px-6 text-sm font-medium tracking-[-0.01em] text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk" href="/marked">
                   Se alle annonser
                   <ArrowRightIcon className="h-4 w-4" aria-hidden="true" />
                 </Link>
-                <Link className="knapp-selg inline-flex h-12 items-center gap-1.5 rounded-full px-6 text-sm font-semibold text-primary ring-1 ring-inset ring-slate-950/30 transition hover:bg-slate-950/5" href="/selg">
+                <Link className="knapp-selg inline-flex h-12 items-center gap-1.5 rounded-full px-6 text-sm font-medium tracking-[-0.01em] text-primary ring-1 ring-inset ring-slate-950/30 transition hover:bg-slate-950/5" href="/selg">
                   <PlusIcon className="knapp-pluss hidden h-4 w-4" aria-hidden="true" />
                   Legg ut kort
                 </Link>
@@ -136,11 +136,11 @@ export default async function Home() {
             {c.autograf > 0 && (
               <li className="shrink-0 snap-start sm:min-w-0">
                 <Link
-                  className="group flex h-full items-center gap-2 whitespace-nowrap rounded-full bg-[#fff] py-2 pl-3 pr-3.5 shadow-[inset_0_0_0_1px_var(--stroke-default)] transition hover:shadow-[inset_0_0_0_1px_var(--stroke-control)] sm:flex-col sm:gap-2.5 sm:whitespace-normal sm:rounded-2xl sm:px-2 sm:py-4 sm:text-center sm:shadow-none sm:hover:bg-slate-100 sm:hover:shadow-none"
+                  className="group flex h-full items-center gap-2 whitespace-nowrap rounded-full bg-[#fff] py-2 pl-3 pr-3.5 shadow-[inset_0_0_0_1px_var(--stroke-default)] transition hover:shadow-[inset_0_0_0_1px_var(--stroke-control)] sm:flex-col sm:gap-2.5 sm:whitespace-normal sm:rounded-[12px] sm:px-2 sm:py-4 sm:text-center sm:shadow-none sm:hover:bg-slate-100 sm:hover:shadow-none"
                   href="/sok?q=autograf"
                 >
                   <PenLineIcon className="h-5 w-5 shrink-0 text-primary transition group-hover:text-slate-950 sm:h-8 sm:w-8" strokeWidth={1.4} aria-hidden="true" />
-                  <span className="text-[13px] font-semibold leading-tight text-slate-950 sm:text-sm">Autografkort</span>
+                  <span className="text-[13px] font-medium leading-tight text-slate-950 sm:text-sm">Autografkort</span>
                   <span className="text-xs font-medium text-slate-600">
                     {c.autograf}
                     <span className="hidden sm:inline"> kort</span>
@@ -151,11 +151,11 @@ export default async function Home() {
             {c.relic > 0 && (
               <li className="shrink-0 snap-start sm:min-w-0">
                 <Link
-                  className="group flex h-full items-center gap-2 whitespace-nowrap rounded-full bg-[#fff] py-2 pl-3 pr-3.5 shadow-[inset_0_0_0_1px_var(--stroke-default)] transition hover:shadow-[inset_0_0_0_1px_var(--stroke-control)] sm:flex-col sm:gap-2.5 sm:whitespace-normal sm:rounded-2xl sm:px-2 sm:py-4 sm:text-center sm:shadow-none sm:hover:bg-slate-100 sm:hover:shadow-none"
+                  className="group flex h-full items-center gap-2 whitespace-nowrap rounded-full bg-[#fff] py-2 pl-3 pr-3.5 shadow-[inset_0_0_0_1px_var(--stroke-default)] transition hover:shadow-[inset_0_0_0_1px_var(--stroke-control)] sm:flex-col sm:gap-2.5 sm:whitespace-normal sm:rounded-[12px] sm:px-2 sm:py-4 sm:text-center sm:shadow-none sm:hover:bg-slate-100 sm:hover:shadow-none"
                   href="/sok?q=relic"
                 >
                   <ShirtIcon className="h-5 w-5 shrink-0 text-primary transition group-hover:text-slate-950 sm:h-8 sm:w-8" strokeWidth={1.4} aria-hidden="true" />
-                  <span className="text-[13px] font-semibold leading-tight text-slate-950 sm:text-sm">
+                  <span className="text-[13px] font-medium leading-tight text-slate-950 sm:text-sm">
                     Patch / relic
                   </span>
                   <span className="text-xs font-medium text-slate-600">
@@ -168,7 +168,7 @@ export default async function Home() {
             {c.numbered > 0 && (
               <li className="shrink-0 snap-start sm:min-w-0">
                 <Link
-                  className="group flex h-full items-center gap-2 whitespace-nowrap rounded-full bg-[#fff] py-2 pl-3 pr-3.5 shadow-[inset_0_0_0_1px_var(--stroke-default)] transition hover:shadow-[inset_0_0_0_1px_var(--stroke-control)] sm:flex-col sm:gap-2.5 sm:whitespace-normal sm:rounded-2xl sm:px-2 sm:py-4 sm:text-center sm:shadow-none sm:hover:bg-slate-100 sm:hover:shadow-none"
+                  className="group flex h-full items-center gap-2 whitespace-nowrap rounded-full bg-[#fff] py-2 pl-3 pr-3.5 shadow-[inset_0_0_0_1px_var(--stroke-default)] transition hover:shadow-[inset_0_0_0_1px_var(--stroke-control)] sm:flex-col sm:gap-2.5 sm:whitespace-normal sm:rounded-[12px] sm:px-2 sm:py-4 sm:text-center sm:shadow-none sm:hover:bg-slate-100 sm:hover:shadow-none"
                   href="/marked?type=Nummerert"
                 >
                   <span
@@ -177,7 +177,7 @@ export default async function Home() {
                   >
                     1/1
                   </span>
-                  <span className="text-[13px] font-semibold leading-tight text-slate-950 sm:text-sm">
+                  <span className="text-[13px] font-medium leading-tight text-slate-950 sm:text-sm">
                     Nummererte kort
                   </span>
                   <span className="text-xs font-medium text-slate-600">
@@ -190,11 +190,11 @@ export default async function Home() {
             {c.rookie > 0 && (
               <li className="shrink-0 snap-start sm:min-w-0">
                 <Link
-                  className="group flex h-full items-center gap-2 whitespace-nowrap rounded-full bg-[#fff] py-2 pl-3 pr-3.5 shadow-[inset_0_0_0_1px_var(--stroke-default)] transition hover:shadow-[inset_0_0_0_1px_var(--stroke-control)] sm:flex-col sm:gap-2.5 sm:whitespace-normal sm:rounded-2xl sm:px-2 sm:py-4 sm:text-center sm:shadow-none sm:hover:bg-slate-100 sm:hover:shadow-none"
+                  className="group flex h-full items-center gap-2 whitespace-nowrap rounded-full bg-[#fff] py-2 pl-3 pr-3.5 shadow-[inset_0_0_0_1px_var(--stroke-default)] transition hover:shadow-[inset_0_0_0_1px_var(--stroke-control)] sm:flex-col sm:gap-2.5 sm:whitespace-normal sm:rounded-[12px] sm:px-2 sm:py-4 sm:text-center sm:shadow-none sm:hover:bg-slate-100 sm:hover:shadow-none"
                   href="/sok?q=RC"
                 >
                   <StarIcon className="h-5 w-5 shrink-0 text-primary transition group-hover:text-slate-950 sm:h-8 sm:w-8" strokeWidth={1.4} aria-hidden="true" />
-                  <span className="text-[13px] font-semibold leading-tight text-slate-950 sm:text-sm">Rookies</span>
+                  <span className="text-[13px] font-medium leading-tight text-slate-950 sm:text-sm">Rookies</span>
                   <span className="text-xs font-medium text-slate-600">
                     {c.rookie}
                     <span className="hidden sm:inline"> kort</span>
@@ -205,11 +205,11 @@ export default async function Home() {
             {c.base > 0 && (
               <li className="shrink-0 snap-start sm:min-w-0">
                 <Link
-                  className="group flex h-full items-center gap-2 whitespace-nowrap rounded-full bg-[#fff] py-2 pl-3 pr-3.5 shadow-[inset_0_0_0_1px_var(--stroke-default)] transition hover:shadow-[inset_0_0_0_1px_var(--stroke-control)] sm:flex-col sm:gap-2.5 sm:whitespace-normal sm:rounded-2xl sm:px-2 sm:py-4 sm:text-center sm:shadow-none sm:hover:bg-slate-100 sm:hover:shadow-none"
+                  className="group flex h-full items-center gap-2 whitespace-nowrap rounded-full bg-[#fff] py-2 pl-3 pr-3.5 shadow-[inset_0_0_0_1px_var(--stroke-default)] transition hover:shadow-[inset_0_0_0_1px_var(--stroke-control)] sm:flex-col sm:gap-2.5 sm:whitespace-normal sm:rounded-[12px] sm:px-2 sm:py-4 sm:text-center sm:shadow-none sm:hover:bg-slate-100 sm:hover:shadow-none"
                   href="/marked?type=Base"
                 >
                   <BadgeCheckIcon className="h-5 w-5 shrink-0 text-primary transition group-hover:text-slate-950 sm:h-8 sm:w-8" strokeWidth={1.4} aria-hidden="true" />
-                  <span className="text-[13px] font-semibold leading-tight text-slate-950 sm:text-sm">Base</span>
+                  <span className="text-[13px] font-medium leading-tight text-slate-950 sm:text-sm">Base</span>
                   <span className="text-xs font-medium text-slate-600">
                     {c.base}
                     <span className="hidden sm:inline"> kort</span>
@@ -219,11 +219,11 @@ export default async function Home() {
             )}
             <li className="shrink-0 snap-start sm:min-w-0">
               <Link
-                className="group flex h-full items-center gap-2 whitespace-nowrap rounded-full bg-[#fff] py-2 pl-3 pr-3.5 shadow-[inset_0_0_0_1px_var(--stroke-default)] transition hover:shadow-[inset_0_0_0_1px_var(--stroke-control)] sm:flex-col sm:gap-2.5 sm:whitespace-normal sm:rounded-2xl sm:px-2 sm:py-4 sm:text-center sm:shadow-none sm:hover:bg-slate-100 sm:hover:shadow-none"
+                className="group flex h-full items-center gap-2 whitespace-nowrap rounded-full bg-[#fff] py-2 pl-3 pr-3.5 shadow-[inset_0_0_0_1px_var(--stroke-default)] transition hover:shadow-[inset_0_0_0_1px_var(--stroke-control)] sm:flex-col sm:gap-2.5 sm:whitespace-normal sm:rounded-[12px] sm:px-2 sm:py-4 sm:text-center sm:shadow-none sm:hover:bg-slate-100 sm:hover:shadow-none"
                 href="/marked"
               >
                 <LayoutGridIcon className="h-5 w-5 shrink-0 text-primary transition group-hover:text-slate-950 sm:h-8 sm:w-8" strokeWidth={1.4} aria-hidden="true" />
-                <span className="text-[13px] font-semibold leading-tight text-slate-950 sm:text-sm">Alle kort</span>
+                <span className="text-[13px] font-medium leading-tight text-slate-950 sm:text-sm">Alle kort</span>
                 <span className="text-xs font-medium text-slate-600">
                   {c.all}
                     <span className="hidden sm:inline"> kort</span>
@@ -242,7 +242,7 @@ export default async function Home() {
                 <p className="mt-1 text-sm text-slate-700 sm:text-[15px]">Kort selgerne har løftet frem</p>
               </div>
               <Link
-                className="tap inline-flex shrink-0 items-center gap-0.5 text-sm font-semibold text-slate-900 underline-offset-4 transition hover:underline"
+                className="tap inline-flex shrink-0 items-center gap-0.5 text-sm font-medium text-slate-900 underline-offset-4 transition hover:underline"
                 href="/marked"
               >
                 Se alle
@@ -261,7 +261,7 @@ export default async function Home() {
               <p className="mt-1 text-sm text-slate-700 sm:text-[15px]">Nylig lagt ut</p>
             </div>
             <Link
-              className="tap inline-flex shrink-0 items-center gap-0.5 text-sm font-semibold text-slate-900 underline-offset-4 transition hover:underline"
+              className="tap inline-flex shrink-0 items-center gap-0.5 text-sm font-medium text-slate-900 underline-offset-4 transition hover:underline"
               href="/marked"
             >
               Se alle
@@ -278,32 +278,32 @@ export default async function Home() {
           <p className="mt-1 text-sm text-slate-600 sm:text-[15px]">Kjøper og selger avtaler direkte.</p>
           <div className="mt-6 grid gap-4 lg:grid-cols-2">
             <div className="flex flex-col rounded-3xl bg-white p-6 ring-1 ring-slate-300/70 sm:p-9">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-600">For kjøpere</p>
+              <p className="text-[11px] font-medium uppercase tracking-normal text-slate-600">For kjøpere</p>
               <ol className="mt-5 space-y-6">
                 <li className="flex gap-4">
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-white">1</span>
                   <div>
-                    <p className="font-semibold text-slate-950">Finn kortet</p>
+                    <p className="font-medium text-slate-950">Finn kortet</p>
                     <p className="mt-0.5 text-sm leading-relaxed text-slate-700">Søk på spiller, sett eller kortnummer.</p>
                   </div>
                 </li>
                 <li className="flex gap-4">
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-white">2</span>
                   <div>
-                    <p className="font-semibold text-slate-950">Kontakt selgeren</p>
+                    <p className="font-medium text-slate-950">Kontakt selgeren</p>
                     <p className="mt-0.5 text-sm leading-relaxed text-slate-700">Send en melding i chatten rett fra annonsen.</p>
                   </div>
                 </li>
                 <li className="flex gap-4">
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-white">3</span>
                   <div>
-                    <p className="font-semibold text-slate-950">Gjør avtalen</p>
+                    <p className="font-medium text-slate-950">Gjør avtalen</p>
                     <p className="mt-0.5 text-sm leading-relaxed text-slate-700">Avtal pris, betaling og frakt eller henting dere imellom.</p>
                   </div>
                 </li>
               </ol>
               <Link
-                className="mt-8 inline-flex h-11 w-max items-center gap-2 rounded-full px-5 text-sm font-semibold transition bg-white text-primary ring-1 ring-inset ring-slate-300"
+                className="mt-8 inline-flex h-11 w-max items-center gap-2 rounded-full px-5 text-sm font-medium tracking-[-0.01em] transition bg-white text-primary ring-1 ring-inset ring-slate-300"
                 href="/marked"
               >
                 Utforsk markedet
@@ -311,12 +311,12 @@ export default async function Home() {
               </Link>
             </div>
             <div className="flex flex-col rounded-3xl bg-white p-6 ring-1 ring-slate-300/70 sm:p-9">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-600">For selgere</p>
+              <p className="text-[11px] font-medium uppercase tracking-normal text-slate-600">For selgere</p>
               <ol className="mt-5 space-y-6">
                 <li className="flex gap-4">
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-white">1</span>
                   <div>
-                    <p className="font-semibold text-slate-950">Legg ut kort</p>
+                    <p className="font-medium text-slate-950">Legg ut kort</p>
                     <p className="mt-0.5 text-sm leading-relaxed text-slate-700">
                       Fyll inn spiller, sett, tilstand og pris, last opp bilder – ferdig på et par minutter.
                     </p>
@@ -325,20 +325,20 @@ export default async function Home() {
                 <li className="flex gap-4">
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-white">2</span>
                   <div>
-                    <p className="font-semibold text-slate-950">Bli kontaktet</p>
+                    <p className="font-medium text-slate-950">Bli kontaktet</p>
                     <p className="mt-0.5 text-sm leading-relaxed text-slate-700">Kjøperne tar kontakt med deg. Du bestemmer selv.</p>
                   </div>
                 </li>
                 <li className="flex gap-4">
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-white">3</span>
                   <div>
-                    <p className="font-semibold text-slate-950">Løft annonsen</p>
+                    <p className="font-medium text-slate-950">Løft annonsen</p>
                     <p className="mt-0.5 text-sm leading-relaxed text-slate-700">Vil du selge raskere, kan du fremheve den eller legge den øverst.</p>
                   </div>
                 </li>
               </ol>
               <Link
-                className="mt-8 inline-flex h-11 w-max items-center gap-2 rounded-full px-5 text-sm font-semibold transition bg-knapp text-pa-knapp hover:bg-knapp-hover active:bg-knapp-trykk"
+                className="mt-8 inline-flex h-11 w-max items-center gap-2 rounded-full px-5 text-sm font-medium tracking-[-0.01em] transition bg-knapp text-pa-knapp hover:bg-knapp-hover active:bg-knapp-trykk"
                 href="/selg"
               >
                 Legg ut kort
@@ -358,21 +358,21 @@ export default async function Home() {
               <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-white">
                 <ScanSearchIcon className="h-5 w-5" aria-hidden="true" />
               </span>
-              <h3 className="mt-5 text-lg font-semibold tracking-tight text-slate-950">Se kortet først</h3>
+              <h3 className="mt-5 text-lg font-medium tracking-tight text-slate-950">Se kortet først</h3>
               <p className="mt-1.5 text-sm leading-relaxed text-slate-700">Be om bilder av begge sider av kortet. Sjekk at nummer og opplag stemmer med annonsen.</p>
             </div>
             <div className="flex flex-col rounded-3xl bg-white p-6 ring-1 ring-slate-300/70 sm:p-7">
               <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-white">
                 <ShieldCheckIcon className="h-5 w-5" aria-hidden="true" />
               </span>
-              <h3 className="mt-5 text-lg font-semibold tracking-tight text-slate-950">Betal og send trygt</h3>
+              <h3 className="mt-5 text-lg font-medium tracking-tight text-slate-950">Betal og send trygt</h3>
               <p className="mt-1.5 text-sm leading-relaxed text-slate-700">Avtal betaling og frakt i chatten, og vurder frakt med sporing.</p>
             </div>
             <div className="flex flex-col rounded-3xl bg-white p-6 ring-1 ring-slate-300/70 sm:p-7">
               <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-white">
                 <FlagIcon className="h-5 w-5" aria-hidden="true" />
               </span>
-              <h3 className="mt-5 text-lg font-semibold tracking-tight text-slate-950">Rapporter mistenkelige annonser</h3>
+              <h3 className="mt-5 text-lg font-medium tracking-tight text-slate-950">Rapporter mistenkelige annonser</h3>
               <Link className={`${btnSecondary} mt-5 w-max`} href="/kontakt">
                 Rapporter annonse
                 <ArrowRightIcon className="h-4 w-4" aria-hidden="true" />
@@ -392,7 +392,7 @@ export default async function Home() {
               </p>
             </div>
             <Link
-              className="inline-flex h-11 items-center gap-2 rounded-full bg-knapp px-5 text-sm font-semibold text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk"
+              className="inline-flex h-11 items-center gap-2 rounded-full bg-knapp px-5 text-sm font-medium tracking-[-0.01em] text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk"
               href="/annonseloft"
             >
               Løft annonsen din
@@ -404,11 +404,11 @@ export default async function Home() {
               <Link
                 key={key}
                 href="/annonseloft"
-                className="boost-card group relative flex flex-col rounded-3xl bg-white p-6 text-slate-950 ring-1 ring-slate-300/70 transition duration-200 hover:-translate-y-1 hover:shadow-[0_18px_40px_-20px_rgb(19_21_27/0.35)] hover:ring-2 hover:ring-accent active:translate-y-0 active:scale-[0.99] sm:p-8"
+                className="boost-card group relative flex flex-col rounded-[12px] bg-white p-6 text-slate-950 ring-1 ring-slate-300/70 transition duration-200 hover:-translate-y-1 hover:shadow-[0_18px_40px_-20px_rgb(19_21_27/0.35)] hover:ring-2 hover:ring-accent active:translate-y-0 active:scale-[0.99] sm:p-8"
               >
                 <div className="flex items-center justify-between gap-3">
-                  <h3 className="text-lg font-semibold tracking-tight">{BOOSTS[key].name}</h3>
-                  <span className="rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-800 ring-1 ring-slate-300">{BOOSTS[key].days} dager</span>
+                  <h3 className="text-lg font-medium tracking-tight">{BOOSTS[key].name}</h3>
+                  <span className="rounded-full bg-white px-2.5 py-1 text-[11px] font-medium text-slate-800 ring-1 ring-slate-300">{BOOSTS[key].days} dager</span>
                 </div>
                 <p className="mt-6 flex items-baseline gap-1.5">
                   <span className="pris-tall font-heading text-5xl font-bold tracking-[-0.05em]">{BOOSTS[key].price}</span>

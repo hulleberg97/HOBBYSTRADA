@@ -245,7 +245,7 @@ export function Chat({ conversation: c, initial }: { conversation: Conversation;
     }
   };
 
-  const field = "h-11 rounded-xl border border-slate-300 bg-white px-3 text-[15px] text-slate-900 outline-none placeholder:text-slate-400 focus:border-brand";
+  const field = "h-11 rounded-xl border border-slate-300 bg-white px-3 text-[15px] text-slate-900 outline-none placeholder:text-muted-foreground focus:border-brand";
 
   return (
     <div className="mx-auto flex min-h-[calc(100dvh-72px)] max-w-[880px] flex-col bg-white">
@@ -308,7 +308,7 @@ export function Chat({ conversation: c, initial }: { conversation: Conversation;
                       type="button"
                       disabled={deciding !== null}
                       onClick={() => decide(m.id, true)}
-                      className="inline-flex h-9 items-center gap-1.5 rounded-full bg-knapp px-4 text-sm font-semibold text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk disabled:opacity-50"
+                      className="inline-flex h-9 items-center gap-1.5 rounded-full bg-knapp px-4 text-sm font-medium tracking-[-0.01em] text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk disabled:opacity-50"
                     >
                       <CheckIcon className="h-4 w-4" aria-hidden="true" />
                       Godta budet
@@ -317,7 +317,7 @@ export function Chat({ conversation: c, initial }: { conversation: Conversation;
                       type="button"
                       disabled={deciding !== null}
                       onClick={() => decide(m.id, false)}
-                      className="inline-flex h-9 items-center rounded-full border border-slate-300 px-4 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-50"
+                      className="inline-flex h-9 items-center rounded-full border border-slate-300 px-4 text-sm font-medium tracking-[-0.01em] text-slate-700 transition hover:bg-slate-50 disabled:opacity-50"
                     >
                       Avslå
                     </button>
@@ -340,7 +340,7 @@ export function Chat({ conversation: c, initial }: { conversation: Conversation;
                 href={payLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-3 inline-flex h-11 items-center justify-center gap-2 rounded-full bg-knapp px-6 text-sm font-semibold text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk"
+                className="mt-3 inline-flex h-11 items-center justify-center gap-2 rounded-full bg-knapp px-6 text-sm font-medium tracking-[-0.01em] text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk"
               >
                 Åpne Vipps og betal selgeren
               </a>
@@ -359,10 +359,10 @@ export function Chat({ conversation: c, initial }: { conversation: Conversation;
                     <input value={adresse.sted} onChange={(e) => setAdresse({ ...adresse, sted: e.target.value })} placeholder="Poststed" autoComplete="address-level2" className={`${field} min-w-0 flex-1`} required />
                   </div>
                   <div className="flex gap-2 pt-1">
-                    <button type="submit" disabled={sending} className="inline-flex h-10 flex-1 items-center justify-center rounded-full bg-knapp text-sm font-semibold text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk disabled:opacity-50">
+                    <button type="submit" disabled={sending} className="inline-flex h-10 flex-1 items-center justify-center rounded-full bg-knapp text-sm font-medium tracking-[-0.01em] text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk disabled:opacity-50">
                       Send adressen
                     </button>
-                    <button type="button" onClick={() => setPanel(null)} className="inline-flex h-10 items-center justify-center rounded-full border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50">
+                    <button type="button" onClick={() => setPanel(null)} className="inline-flex h-10 items-center justify-center rounded-full border border-slate-300 bg-white px-4 text-sm font-medium tracking-[-0.01em] text-slate-700 hover:bg-slate-50">
                       Avbryt
                     </button>
                   </div>
@@ -374,7 +374,7 @@ export function Chat({ conversation: c, initial }: { conversation: Conversation;
                   <button
                     type="button"
                     onClick={() => setPanel("adresse")}
-                    className="mt-2 inline-flex h-10 items-center justify-center gap-2 rounded-full border border-emerald-300 bg-white px-5 text-sm font-semibold text-emerald-900 transition hover:bg-emerald-100"
+                    className="mt-2 inline-flex h-10 items-center justify-center gap-2 rounded-full border border-emerald-300 bg-white px-5 text-sm font-medium tracking-[-0.01em] text-emerald-900 transition hover:bg-emerald-100"
                   >
                     <MapPinIcon className="h-4 w-4" aria-hidden="true" />
                     Send adressen min
@@ -396,10 +396,10 @@ export function Chat({ conversation: c, initial }: { conversation: Conversation;
                 <form onSubmit={sendSporing} className="mt-2 space-y-2 text-left">
                   <input value={sporingNr} onChange={(e) => setSporingNr(e.target.value)} placeholder="Sendingsnummer fra Posten" autoComplete="off" className={`${field} w-full`} required />
                   <div className="flex gap-2 pt-1">
-                    <button type="submit" disabled={sending} className="inline-flex h-10 flex-1 items-center justify-center rounded-full bg-knapp text-sm font-semibold text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk disabled:opacity-50">
+                    <button type="submit" disabled={sending} className="inline-flex h-10 flex-1 items-center justify-center rounded-full bg-knapp text-sm font-medium tracking-[-0.01em] text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk disabled:opacity-50">
                       Send til kjøperen
                     </button>
-                    <button type="button" onClick={() => setPanel(null)} className="inline-flex h-10 items-center justify-center rounded-full border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50">
+                    <button type="button" onClick={() => setPanel(null)} className="inline-flex h-10 items-center justify-center rounded-full border border-slate-300 bg-white px-4 text-sm font-medium tracking-[-0.01em] text-slate-700 hover:bg-slate-50">
                       Avbryt
                     </button>
                   </div>
@@ -413,7 +413,7 @@ export function Chat({ conversation: c, initial }: { conversation: Conversation;
                       href={POSTEN_SEND}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex h-10 items-center justify-center gap-2 rounded-full border border-emerald-300 bg-white px-5 text-sm font-semibold text-emerald-900 transition hover:bg-emerald-100"
+                      className="inline-flex h-10 items-center justify-center gap-2 rounded-full border border-emerald-300 bg-white px-5 text-sm font-medium tracking-[-0.01em] text-emerald-900 transition hover:bg-emerald-100"
                     >
                       <PackageIcon className="h-4 w-4" aria-hidden="true" />
                       Send pakke med Posten
@@ -421,7 +421,7 @@ export function Chat({ conversation: c, initial }: { conversation: Conversation;
                     <button
                       type="button"
                       onClick={() => setPanel("sporing")}
-                      className="inline-flex h-10 items-center justify-center rounded-full border border-emerald-300 bg-white px-5 text-sm font-semibold text-emerald-900 transition hover:bg-emerald-100"
+                      className="inline-flex h-10 items-center justify-center rounded-full border border-emerald-300 bg-white px-5 text-sm font-medium tracking-[-0.01em] text-emerald-900 transition hover:bg-emerald-100"
                     >
                       Legg inn sendingsnummer
                     </button>
@@ -472,7 +472,7 @@ export function Chat({ conversation: c, initial }: { conversation: Conversation;
               type="button"
               onClick={() => setOffer(offer === null ? "" : null)}
               aria-pressed={offer !== null}
-              className="flex h-11 shrink-0 items-center gap-1.5 rounded-full border border-slate-200 px-3.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground"
+              className="flex h-11 shrink-0 items-center gap-1.5 rounded-full border border-slate-200 px-3.5 text-sm font-medium tracking-[-0.01em] text-slate-700 transition hover:bg-slate-50 aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground"
             >
               <TagIcon className="h-4 w-4" aria-hidden="true" />
               Bud

@@ -63,7 +63,7 @@ export function Footer() {
           <div className="fot-kol columns-2 gap-8 sm:grid sm:grid-cols-3 [&>div]:mb-8 [&>div]:break-inside-avoid sm:[&>div]:mb-0">
             {COLS.map((c) => (
               <div key={c.title}>
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white/45">{c.title}</p>
+                <p className="text-xs font-medium uppercase tracking-normal text-white/45">{c.title}</p>
                 <ul className="mt-4 space-y-2.5">
                   {c.links.map(([href, label]) => (
                     <li key={href}>

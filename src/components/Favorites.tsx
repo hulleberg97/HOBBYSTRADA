@@ -34,7 +34,7 @@ export function Favorites({ listings }: { listings: Listing[] }) {
             <p className="mt-1.5 text-sm text-slate-600">Trykk på hjertet på et kort for å lagre det her.</p>
             <Link
               href="/marked"
-              className="mt-6 inline-flex h-11 items-center rounded-full bg-knapp px-5 text-sm font-semibold text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk"
+              className="mt-6 inline-flex h-11 items-center rounded-full bg-knapp px-5 text-sm font-medium tracking-[-0.01em] text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk"
             >
               Utforsk markedet
             </Link>

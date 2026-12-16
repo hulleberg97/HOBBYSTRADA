@@ -133,7 +133,7 @@ export function Header() {
                 <ChevronDownIcon className="h-4 w-4 transition [[aria-expanded=true]_&]:rotate-180" aria-hidden="true" />
               </button>
               {help && (
-                <div className="absolute right-0 top-full z-50 mt-2 w-[340px] rounded-3xl bg-white p-2 shadow-xl ring-1 ring-slate-300/70">
+                <div className="absolute right-0 top-full z-50 mt-2 w-[340px] rounded-[16px] bg-white p-2 shadow-xl ring-1 ring-slate-300/70">
                   {HELP.map(([href, label, hint]) => (
                     <Link key={href} href={href} onClick={() => setHelp(false)} className="block rounded-2xl px-4 py-3 transition hover:bg-slate-100">
                       <span className="block text-sm font-semibold text-slate-950">{label}</span>
@@ -146,7 +146,7 @@ export function Header() {
           </nav>
           <div className="ml-auto flex items-center gap-1.5 xl:ml-0">
             <Link
-              className="hidden h-10 items-center gap-2 rounded-full bg-slate-100 px-4 text-sm font-medium text-slate-700 transition hover:bg-slate-200 sm:flex"
+              className="hidden h-10 items-center gap-2 rounded-full bg-slate-100 px-4 text-sm font-medium tracking-[-0.01em] text-slate-700 transition hover:bg-slate-200 sm:flex"
               href={user ? "/account" : "/auth/login"}
             >
               <CircleUserIcon className="h-[18px] w-[18px]" strokeWidth={1.75} aria-hidden="true" />
@@ -192,7 +192,7 @@ export function Header() {
               <FavoriteCount />
             </Link>
             <Link
-              className="selg-topp hidden h-10 items-center whitespace-nowrap rounded-full bg-knapp px-5 text-sm font-semibold text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk sm:flex"
+              className="selg-topp hidden h-10 items-center whitespace-nowrap rounded-full bg-knapp px-5 text-sm font-medium tracking-[-0.01em] text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk sm:flex"
               href="/selg"
             >
               Legg ut kort
@@ -224,7 +224,7 @@ export function Header() {
                   placeholder: "Søk etter spiller, klubb eller sett",
                   autoFocus: true,
                   className:
-                    "h-11 w-full rounded-full border border-slate-300 bg-white pl-11 pr-4 text-[15px] outline-none placeholder:text-slate-500 focus:border-brand",
+                    "h-11 w-full rounded-full border border-slate-300 bg-white pl-11 pr-4 text-[15px] outline-none placeholder:text-muted-foreground focus:border-brand",
                 }}
               />
             </label>
@@ -241,14 +241,14 @@ export function Header() {
               <Link
                 key={href}
                 onClick={() => setMenu(false)}
-                className="flex items-center justify-between border-b border-slate-100 py-4 text-lg font-semibold tracking-tight last:border-0"
+                className="flex items-center justify-between border-b border-slate-100 py-4 text-lg font-medium tracking-tight last:border-0"
                 href={href}
               >
                 {label}
                 <span className="text-slate-400">›</span>
               </Link>
             ))}
-            <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-600">Slik fungerer det</p>
+            <p className="mt-6 text-[11px] font-medium uppercase tracking-normal text-slate-600">Slik fungerer det</p>
             <ul className="mt-1">
               {HELP.map(([href, label]) => (
                 <li key={href}>
@@ -267,14 +267,14 @@ export function Header() {
           <div className="mt-auto grid grid-cols-2 gap-2 pt-6 sm:hidden">
             <Link
               onClick={() => setMenu(false)}
-              className="flex h-12 items-center justify-center rounded-full bg-[var(--neutral-200)] text-sm font-semibold text-slate-950"
+              className="flex h-12 items-center justify-center rounded-full bg-[var(--neutral-200)] text-sm font-medium tracking-[-0.01em] text-slate-950"
               href={user ? "/account" : "/auth/login"}
             >
               {user ? "Min side" : "Logg inn"}
             </Link>
             <Link
               onClick={() => setMenu(false)}
-              className="flex h-12 items-center justify-center rounded-full bg-knapp text-sm font-semibold text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk"
+              className="flex h-12 items-center justify-center rounded-full bg-knapp text-sm font-medium tracking-[-0.01em] text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk"
               href="/selg"
             >
               Legg ut kort
@@ -282,7 +282,7 @@ export function Header() {
           </div>
           {user && (
             <form action="/auth/logout" method="post" className="pt-2 sm:mt-auto sm:pt-6">
-              <button className="h-12 w-full rounded-full text-sm font-semibold text-slate-700 ring-1 ring-inset ring-[var(--stroke-control)] transition hover:bg-slate-50">Logg ut</button>
+              <button className="h-12 w-full rounded-full text-sm font-medium tracking-[-0.01em] text-slate-700 ring-1 ring-inset ring-[var(--stroke-control)] transition hover:bg-slate-50">Logg ut</button>
             </form>
           )}
         </div>

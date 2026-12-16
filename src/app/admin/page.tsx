@@ -390,7 +390,7 @@ export default async function AdminPage() {
                   />
                   {l.status === "active" && <FanSlotSelect id={l.id!} on={Boolean(l.fanSlot)} />}
                   {l.status === "active" && (
-                    <a href={`/api/admin/ig/${l.slug}`} className="inline-flex items-center rounded-full px-3 py-1.5 text-xs font-semibold text-slate-700 ring-1 ring-inset ring-[var(--stroke-control)] hover:bg-slate-50">
+                    <a href={`/api/admin/ig/${l.slug}`} className="inline-flex items-center rounded-full px-3 py-1.5 text-xs font-medium tracking-[-0.01em] text-slate-700 ring-1 ring-inset ring-[var(--stroke-control)] hover:bg-slate-50">
                       Instagram-bilde
                     </a>
                   )}

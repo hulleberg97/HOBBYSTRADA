@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 export const metadata: Metadata = { title: "Åpner snart", robots: { index: false, follow: false } };
 
 const field =
-  "w-full border-b border-foreground/20 bg-transparent px-0 py-3 text-sm placeholder:text-muted-foreground focus:border-brand focus:outline-none transition-colors";
+  "w-full rounded-[8px] border border-[color:var(--stroke-control)] bg-[color:var(--fill-subtle)] px-3 py-[11.5px] text-sm placeholder:text-muted-foreground focus:border-brand focus:outline-none transition-colors";
 const button =
-  "flex w-full items-center justify-center gap-2 bg-knapp py-3.5 text-sm font-semibold uppercase tracking-wide text-pa-knapp transition-colors hover:bg-knapp-hover active:bg-knapp-trykk";
+  "flex w-full items-center justify-center gap-2 rounded-[8px] bg-knapp py-3.5 text-sm font-medium tracking-[-0.01em] text-pa-knapp transition-colors hover:bg-knapp-hover active:bg-knapp-trykk";
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ neste?: string; feil?: string }> }) {
   const { neste = "/", feil } = await searchParams;
@@ -19,7 +19,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ n
         <form className="space-y-5" method="post" action="/api/privat">
           <input type="hidden" name="neste" value={neste} />
           <div>
-            <label htmlFor="passord" className="mb-2 block text-xs font-semibold uppercase tracking-widest">
+            <label htmlFor="passord" className="mb-2 block text-xs font-medium uppercase tracking-normal">
               Passord
             </label>
             <input id="passord" name="passord" type="password" required autoFocus autoComplete="current-password" className={field} />

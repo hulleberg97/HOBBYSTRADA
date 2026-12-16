@@ -15,7 +15,7 @@ const UnreadBadge = dynamic(() => import("./UnreadBadge").then((m) => m.UnreadBa
  */
 const UTEN = [/^\/annonse\//, /^\/meldinger\/.+/, /^\/auth\//, /^\/annonseloft\/betaling/, /^\/kvittering/, /^\/admin/, /^\/privat/];
 
-const punkt = "relative flex flex-col items-center justify-end gap-0.5 pb-1.5 pt-2 text-[11px] font-semibold text-slate-500 aria-[current=page]:text-knapp";
+const punkt = "relative flex flex-col items-center justify-end gap-0.5 pb-1.5 pt-2 text-[11px] font-medium text-slate-500 aria-[current=page]:text-knapp";
 const ikon = "h-[22px] w-[22px]";
 
 /**

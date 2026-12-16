@@ -68,7 +68,7 @@ export function ListingActions({ id, actions }: { id: string; actions: Action[] 
           type="button"
           disabled={busy}
           onClick={() => run(a)}
-          className={`inline-flex h-9 items-center rounded-full px-4 text-xs font-semibold transition disabled:opacity-50 ${tone[a.tone ?? "default"]}`}
+          className={`inline-flex h-9 items-center rounded-full px-4 text-xs font-medium tracking-[-0.01em] transition disabled:opacity-50 ${tone[a.tone ?? "default"]}`}
         >
           {a.del && !a.ask && confirmDelete ? "Bekreft sletting" : a.label}
         </button>
@@ -105,7 +105,7 @@ export function ListingActions({ id, actions }: { id: string; actions: Action[] 
             </div>
           )}
           <div className="flex items-center gap-3">
-            <button type="button" disabled={busy} onClick={() => run(asking)} className="inline-flex h-9 items-center rounded-full px-4 text-xs font-semibold text-destructive ring-1 ring-inset ring-destructive/30 hover:bg-destructive/5 disabled:opacity-50">
+            <button type="button" disabled={busy} onClick={() => run(asking)} className="inline-flex h-9 items-center rounded-full px-4 text-xs font-medium tracking-[-0.01em] text-destructive ring-1 ring-inset ring-destructive/30 hover:bg-destructive/5 disabled:opacity-50">
               {asking.ask.confirm}
             </button>
             <button type="button" onClick={() => setAsking(null)} className="text-xs font-medium text-slate-500 underline">
@@ -146,7 +146,7 @@ export function MarkPaid({ id, vipps }: { id: string; vipps: boolean }) {
         type="button"
         disabled={busy}
         onClick={() => run(vipps)}
-        className="inline-flex h-9 items-center rounded-full bg-slate-100 px-4 text-xs font-semibold text-slate-800 transition hover:bg-slate-200 disabled:opacity-50"
+        className="inline-flex h-9 items-center rounded-full bg-slate-100 px-4 text-xs font-medium tracking-[-0.01em] text-slate-800 transition hover:bg-slate-200 disabled:opacity-50"
       >
         {busy ? "Et øyeblikk …" : vipps ? "Sjekk status hos Vipps" : "Betalt – aktiver løftet"}
       </button>
@@ -167,7 +167,7 @@ export function ResolveReport({ id }: { id: string }) {
         await fetch(`/api/admin/reports/${id}`, { method: "POST" });
         router.refresh();
       }}
-      className="inline-flex h-9 items-center rounded-full bg-slate-100 px-4 text-xs font-semibold text-slate-800 transition hover:bg-slate-200 disabled:opacity-50"
+      className="inline-flex h-9 items-center rounded-full bg-slate-100 px-4 text-xs font-medium tracking-[-0.01em] text-slate-800 transition hover:bg-slate-200 disabled:opacity-50"
     >
       {busy ? "Lagrer …" : "Ferdig behandlet"}
     </button>

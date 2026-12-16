@@ -230,6 +230,10 @@ html { font-synthesis-weight: none; }
   [role="button"]:not(:disabled) {
     cursor: pointer;
   }
+  /* Plassholdertekst: text-secondary (designerens design-system.html), i stedet for preflightens 50 % av tekstfargen */
+  ::placeholder {
+    color: var(--text-secondary);
+  }
 }
 
 @utility font-mono-data {
@@ -369,7 +373,9 @@ html[data-stil="pro"] body { color: var(--text-primary); }
 @layer utilities {
 /* Profesjonell stil (fast, data-stil="pro" på <html>): roligere, mer profesjonelt uttrykk. Påvirker ingenting før det slås på. */
 html[data-stil="pro"] .font-heading { letter-spacing: -0.02em !important; font-weight: 500; }
-html[data-stil="pro"] .font-mono-data { letter-spacing: 0.04em !important; font-weight: 600; }
+html[data-stil="pro"] .font-mono-data { letter-spacing: 0 !important; font-weight: 500; } /* etikett/tall: label 500, sporing 0 */
+html[data-stil="pro"] :is(input, select, textarea).font-mono-data { font-weight: 400; } /* feltinnhold: brødtekst 400 */
+html[data-stil="pro"] .card-art .font-mono-data { letter-spacing: 0.04em !important; font-weight: 600; } /* kortillustrasjonen (CardArt) beholdes som før */
 /* Knapper og felt: mindre runde, som på etablerte markedsplasser */
 /* Fase 5: knapper og felt har 8 px hjørner (radius-sm). Høyder og bredder er uendret. */
 html[data-stil="pro"] :is(a, button, input, form).rounded-full:is(.h-9, .h-10, .h-11, .h-12, .h-14):not([role="tab"], [aria-selected], [aria-pressed], .w-9, .w-10, .w-11, .w-12, .aspect-square) { border-radius: 8px; }
@@ -378,7 +384,7 @@ html[data-stil="pro"] .rounded-3xl { border-radius: 14px; }
 html[data-stil="pro"] .rounded-2xl { border-radius: 12px; }
 html[data-stil="pro"] .rounded-xl { border-radius: 8px; }
 /* Etiketter: uten gullstrek og bred sperring, i dempet farge */
-html[data-stil="pro"] .eyebrow { letter-spacing: 0.08em; color: var(--text-secondary); }
+html[data-stil="pro"] .eyebrow { letter-spacing: 0; color: var(--text-secondary); }
 html[data-stil="pro"] .eyebrow > span[aria-hidden] { display: none; }
 html[data-stil="pro"] .hero-bg[data-tekst="5"] .hero-sub { letter-spacing: 0.12em; color: var(--text-secondary); }
 /* Tekst i varm grå i stedet for kald blågrå */
@@ -655,6 +661,9 @@ html header.sticky a[href="/auth/login"], html header.sticky a[href="/account"] 
 html[data-glans] span.rounded-full.bg-white, html main span.rounded-full.bg-slate-100 { background: var(--nb-boble); color: var(--text-secondary); }
 /* Flater: hvite med tydeligere, myk skygge, så bokser skilles fra bakgrunnen */
 html[data-glans] :is(.bg-white, .card-frame):not(select, a.rounded-full, button.rounded-full, span.rounded-full, [aria-current="true"], [aria-current="page"], [aria-pressed="true"], [aria-checked="true"]) { box-shadow: 0 0 0 1px rgb(19 21 27 / 0.06), 0 2px 4px rgb(19 21 27 / 0.04), 0 16px 36px -18px rgb(19 21 27 / 0.22); }
+/* Søkefeltet på markedet: kontrollkant (stroke-control) i stedet for glansskyggen, blå kant med fokus. Dobbel klasse for å slå glansregelen over. */
+html[data-glans] main form.markt-sok.markt-sok { box-shadow: inset 0 0 0 1px var(--stroke-control); }
+html[data-glans] main form.markt-sok.markt-sok:focus-within { box-shadow: inset 0 0 0 2px var(--stroke-focus); }
 
 /* Overskriften: Sora i marineblått med dyp skygge som løfter den fra bakgrunnen, og «Norges markedsplass for samlere» i gull */
 html[data-linje="s6"][data-ot="u1"] .hero-bg .hero-sub.hero-sub { font-family: var(--font-primary); letter-spacing: -0.03em; font-size: clamp(1.9rem, 3.4vw, 3rem);
@@ -872,7 +881,9 @@ html[data-pill] .mag-rull-ramme .fan-pill { background: rgb(255 255 255 / 0.7) !
 /* Unntak: tekstfelt som har sin egen fokusmarkering (ramme rundt feltet eller rundt boksen det står i) får ikke en ekstra ramme inni.
    Nettlesere regner alltid et aktivt tekstfelt som tastaturfokus, også på telefon. */
 /* :where() gjør at regelen aldri vinner over en egen regel for et bestemt felt (for eksempel søkefeltet på forsiden) */
-:where(:focus-visible:not(:is(input, textarea, select).outline-none)) { outline: 2px solid var(--stroke-focus); outline-offset: 2px; border-radius: 4px; }
+:where(:focus-visible:not(:is(input, textarea, select).outline-none)) { outline: 2px solid var(--stroke-focus); outline-offset: 2px; }
+/* Rene tekstlenker uten egen radius får en avrundet ring; knapper, chips og kort beholder sin egen radius */
+:where(a:not([class*="rounded"]):focus-visible) { border-radius: 4px; }
 
 /* Utskrift (kvittering og angreskjema): bare selve innholdet, ikke topplinje, bunntekst og snarveier */
 @media print {
@@ -1120,7 +1131,7 @@ html .kun-mobil .tl .tl-h { isolation: isolate; font-size: calc(var(--u) * 10.2)
 .tl-h > span { display: block; white-space: nowrap; }
 .tl-tekst p { margin-top: calc(var(--u) * 2.4); font-size: calc(var(--p) * 7 + var(--u) * 1.5); font-weight: 500; line-height: 1.5; color: var(--text-secondary); text-wrap: balance; }
 .tl-knapper { display: flex; gap: calc(var(--p) * 10); margin-top: calc(var(--u) * 3.4); }
-.tl-knapper a { display: inline-flex; align-items: center; gap: calc(var(--p) * 8); height: calc(var(--p) * 20 + var(--u) * 3.1); padding-inline: calc(var(--p) * 10 + var(--u) * 1.55); border-radius: 999px; font-size: calc(var(--p) * 6 + var(--u) * 1.05); font-weight: 600; white-space: nowrap; color: var(--neutral-900); box-shadow: inset 0 0 0 max(0.5px, var(--p)) rgb(19 21 27 / 0.3); }
+.tl-knapper a { display: inline-flex; align-items: center; gap: calc(var(--p) * 8); height: calc(var(--p) * 20 + var(--u) * 3.1); padding-inline: calc(var(--p) * 10 + var(--u) * 1.55); border-radius: 999px; font-size: calc(var(--p) * 6 + var(--u) * 1.05); font-weight: 500; white-space: nowrap; color: var(--neutral-900); box-shadow: inset 0 0 0 max(0.5px, var(--p)) rgb(19 21 27 / 0.3); }
 .tl-knapper a:first-child { background: var(--knapp-primar); color: var(--knapp-pa-primar); box-shadow: none; }
 .tl-knapper svg { width: 1.15em; height: 1.15em; }
 .tl-scene { min-width: 0; overflow: hidden; padding-bottom: calc(var(--u) * 1.5); -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 95%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 95%, transparent 100%); }
@@ -1234,7 +1245,7 @@ html main :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type
 /* Knapper med fast høyde og avrundede hjørner: 8 px (kort og flater uten fast høyde beholder 12 px). */
 html main :is(a, button):is(.rounded-md, .rounded-lg, .rounded-xl, .rounded-2xl):is(.h-9, .h-10, .h-11, .h-12, .h-14):not(.hero-fan *) { border-radius: 8px; }
 /* Telefonforsiden holder knapper og faner helt runde; handlingsknappene følger knappereglen (8 px), fanene forblir runde (chips). */
-html[data-stil="pro"] .kun-mobil :is(a, button).rounded-full:is(.bg-primary, .bg-brand, .bg-knapp):is(.h-9, .h-10, .h-11, .h-12, .h-14) { border-radius: 8px; }
+html[data-stil="pro"] .kun-mobil :is(a, button).rounded-full:is(.bg-primary, .bg-brand, .bg-knapp, [class*="stroke-control"]):is(.h-9, .h-10, .h-11, .h-12, .h-14) { border-radius: 8px; }
 /* Pris på kort: semibold (price-m) */
 html[data-stil="pro"] .card-pris .font-heading { font-weight: 600; }
 /* Knappene øverst på telefonforsiden */
@@ -1249,7 +1260,10 @@ html main :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type
 /* Søkefeltet i toppmenyen: kontrollkant (stroke-control), ikke dekorkant */
 html[data-tone][data-meny="c"] header.sticky input:not(:focus) { border-color: var(--stroke-control); }
 /* Fokusring på mørke flater: designerens fokusfarge for mørk flate (blue-300) */
-footer.bg-ink :focus-visible, .forside-midnight :focus-visible { outline-color: var(--blue-300); }
+footer :focus-visible, .forside-midnight :focus-visible { outline-color: var(--blue-300); }
+/* Deaktivert hovedknapp: ingen hover, trykk eller glansskygge (opasiteten 0,5 står) */
+:is(a, button).bg-knapp:disabled { background: var(--knapp-primar) !important; }
+:is(a, button).bg-knapp:not(.knapp-pa-mork):disabled { box-shadow: none !important; }
 /* Mørke nøytrale knapper: hover og trykk */
 html[data-glans] :is(a, button).bg-primary:hover { background: var(--neutral-800); }
 html[data-glans] :is(a, button).bg-primary:active { background: var(--neutral-700); }

@@ -6,7 +6,7 @@ import { TYPES, typeLabel, activeCount, facet, type Filters } from "@/lib/filter
 import type { Listing } from "@/lib/types";
 
 const RUNS = [1, 5, 10, 25, 50, 99];
-const label = "mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-slate-500";
+const label = "mb-2 block text-xs font-medium uppercase tracking-normal text-slate-500";
 const chip =
   "rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-[13px] font-medium text-slate-700 transition hover:border-slate-400 aria-pressed:border-primary aria-pressed:bg-primary/5 aria-pressed:text-primary aria-pressed:ring-1 aria-pressed:ring-primary";
 const select =
@@ -131,7 +131,7 @@ export function FilterPanel({
                 placeholder="Fra"
                 value={f.min ?? ""}
                 onChange={price("min")}
-                className={`${select} bg-none font-mono-data`}
+                className={`${select} bg-none font-mono-data placeholder:text-muted-foreground`}
               />
               <input
                 aria-label="Pris til"
@@ -139,7 +139,7 @@ export function FilterPanel({
                 placeholder="Til"
                 value={f.max ?? ""}
                 onChange={price("max")}
-                className={`${select} bg-none font-mono-data`}
+                className={`${select} bg-none font-mono-data placeholder:text-muted-foreground`}
               />
             </div>
           </div>
@@ -193,11 +193,11 @@ export function FilterPanel({
             type="button"
             onClick={reset}
             disabled={activeCount(f) === 0}
-            className="h-12 rounded-full border border-slate-300 bg-white px-5 text-sm font-semibold text-slate-800 transition hover:border-slate-400 disabled:opacity-40"
+            className="h-12 rounded-full border border-slate-300 bg-white px-5 text-sm font-medium tracking-[-0.01em] text-slate-800 transition hover:border-slate-400 disabled:opacity-40"
           >
             Nullstill
           </button>
-          <button type="button" onClick={onClose} className="h-12 flex-1 rounded-full bg-knapp text-sm font-semibold text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk">
+          <button type="button" onClick={onClose} className="h-12 flex-1 rounded-full bg-knapp text-sm font-medium tracking-[-0.01em] text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk">
             Vis {resultCount} {resultCount === 1 ? "annonse" : "annonser"}
           </button>
         </div>

@@ -72,7 +72,7 @@ export function EditListing({ id, price, location, condition, description, image
             setError("");
             setOpen(true);
           }}
-          className="inline-flex h-9 items-center gap-1.5 rounded-full bg-slate-100 px-4 text-xs font-semibold text-slate-800 transition hover:bg-slate-200"
+          className="inline-flex h-9 items-center gap-1.5 rounded-full bg-slate-100 px-4 text-xs font-medium tracking-[-0.01em] text-slate-800 transition hover:bg-slate-200"
         >
           <PencilIcon className="h-3.5 w-3.5" aria-hidden="true" />
           Endre
@@ -243,7 +243,7 @@ export function EditListing({ id, price, location, condition, description, image
         <button
           type="submit"
           disabled={busy}
-          className="inline-flex h-10 items-center rounded-full bg-knapp px-5 text-sm font-semibold text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk disabled:opacity-50"
+          className="inline-flex h-10 items-center rounded-full bg-knapp px-5 text-sm font-medium tracking-[-0.01em] text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk disabled:opacity-50"
         >
           {busy ? "Lagrer …" : "Lagre endringer"}
         </button>

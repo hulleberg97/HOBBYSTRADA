@@ -19,7 +19,7 @@ export function FanSlotSelect({ id, on }: { id: string; on: boolean }) {
       onClick={toggle}
       disabled={busy}
       aria-pressed={on}
-      className="inline-flex h-9 items-center gap-2 rounded-full px-3 text-xs font-semibold text-slate-700 ring-1 ring-inset ring-[var(--stroke-control)] transition hover:bg-slate-50 aria-pressed:bg-slate-900 aria-pressed:text-white aria-pressed:ring-slate-900 disabled:opacity-50"
+      className="inline-flex h-9 items-center gap-2 rounded-full px-3 text-xs font-medium tracking-[-0.01em] text-slate-700 ring-1 ring-inset ring-[var(--stroke-control)] transition hover:bg-slate-50 aria-pressed:bg-slate-900 aria-pressed:text-white aria-pressed:ring-slate-900 disabled:opacity-50"
     >
       {on ? "På forsiden" : "Legg på forsiden"}
     </button>

@@ -6,7 +6,7 @@ Eieren ba om at alle gamle farger og skrifttyper byttes til designsystemet før 
 - Marine, gull, krem og varmgrå er erstattet med tokens fra `tokens.css` (nøytrale, blå og statusfarger) i `globals.css` og i komponentene.
 - «Annonseløft» er mørk (neutral-900) med krone (valg 1), også «Aktivt løft» på Min side. Gull er fjernet.
 - «Eksempelannonse» er lys grå.
-- Kortholderen er nøytral. E-post, Instagram-bilde og PDF bruker samme farger og Suisse Intl.
+- Kortholderen er nøytral. E-post, Instagram-bilde og PDF bruker samme farger. E-posten bruker Suisse-stakken (e-postprogrammer viser Helvetica eller Arial). Instagram-bildet bruker Inter og PDF-en Helvetica, fordi Suisse ikke kan bygges inn der uten nytt skriftformat eller ny avhengighet (åpent spørsmål).
 
 ## Forsiden: gradienten «Midnight»
 - Toppen på PC og telefon har `--gradient-midnight` med hvit tekst (`--text-inverse`). Bryter: `src/lib/forside-bakgrunn.ts`.
@@ -57,3 +57,12 @@ Eieren ba om at alle gamle farger og skrifttyper byttes til designsystemet før 
 - Blue-900 ligger nær den mørke nøytralfargen (#13151B) som brukes på valgte filterknapper, så de to skilles mest på fargetone.
 - På den mørke forsiden skilles hovedknappen fra konturknappen bare ved kantens styrke.
 - Aktivt punkt i bunnmenyen vises bare med farge (slik det også var før).
+
+## Full gjennomgang av tekst, farger og komponenter (16.12.2026)
+Tre uavhengige kontroller gikk over 26 sider på PC og telefon (7 430 tekstelementer, 32 946 fargeprøver, om lag 2 900 komponenter) og i koden for innloggede sider. Hvert funn ble etterprøvd før retting, og rettelsene ble kontrollert på nytt.
+- Tekst: knappetekst Medium 500 med -0,01em (var 600), overskrifter uten `.font-heading` 500, skjemaetiketter 500, små etiketter («eyebrow») 500 uten sperring, navigasjon 500, `.font-mono-data` 500 uten sperring (feltinnhold 400), plassholdertekst i text-secondary, korttitler og tekstlenker 500. Priser og forsideoverskriften er 600.
+- Farger: ingen rester av gull, marine eller krem. Ikon i «Trygg handel» nøytral (var suksessgrønn), admin-bryter blå når den er på (var grønn).
+- Komponenter: fokusring i bunnteksten blue-300, fokusringen beholder elementets egne hjørner, søkefeltene har kontrollkant, kort 12 px, menypanel 16 px, merker 4 px, deaktivert hovedknapp uten hover, felt uten løfteskygge, passordsiden med vanlig felt og knapp, «Løft annonsen» som hovedknapp.
+- E-post: vekt 700 → 600, knappen i blue-900 med 8 px hjørner.
+
+Ikke rettet (trenger beslutning): Instagram-bildet (Inter, vekt 800) og PDF-en (Helvetica Bold) kan ikke bruke Suisse uten nytt skriftformat eller ny avhengighet; «ANNONSELØFT»-pillen på kortholderen er hvit og rund; sekundærknapper har ingen egen trykket tilstand; gamle Fraunces-filer og døde serif-regler ligger igjen (ingen synlig effekt).

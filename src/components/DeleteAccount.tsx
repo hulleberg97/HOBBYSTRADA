@@ -25,13 +25,13 @@ export function DeleteAccount() {
 
   return (
     <div className="rounded-3xl bg-white p-5 ring-1 ring-slate-200">
-      <h3 className="font-semibold text-slate-950">Slett konto</h3>
+      <h3 className="font-medium text-slate-950">Slett konto</h3>
       <p className="mt-1 text-sm text-slate-600">Kontoen, annonsene, bildene, varslene og de lagrede søkene dine slettes for godt. Meldinger du har sendt, blir stående hos den du har skrevet med, merket «Slettet bruker», til samtalen slettes etter 12 måneder. Kvitteringer for annonseløft beholdes så lenge bokføringsloven krever.</p>
       {step === "idle" ? (
         <button
           type="button"
           onClick={() => setStep("confirm")}
-          className="mt-4 inline-flex h-10 items-center rounded-full px-4 text-sm font-semibold text-destructive ring-1 ring-inset ring-destructive/30 transition hover:bg-destructive/5"
+          className="mt-4 inline-flex h-10 items-center rounded-full px-4 text-sm font-medium tracking-[-0.01em] text-destructive ring-1 ring-inset ring-destructive/30 transition hover:bg-destructive/5"
         >
           Slett kontoen min
         </button>
@@ -44,7 +44,7 @@ export function DeleteAccount() {
               type="button"
               disabled={step === "busy"}
               onClick={remove}
-              className="inline-flex h-10 items-center rounded-full bg-destructive px-4 text-sm font-semibold text-white transition hover:opacity-90 disabled:opacity-50"
+              className="inline-flex h-10 items-center rounded-full bg-destructive px-4 text-sm font-medium tracking-[-0.01em] text-white transition hover:opacity-90 disabled:opacity-50"
             >
               {step === "busy" ? "Sletter …" : "Ja, slett alt"}
             </button>

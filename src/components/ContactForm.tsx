@@ -7,7 +7,7 @@ import { ReportForm } from "./ReportForm";
 import { useUser } from "./useUser";
 
 const field =
-  "h-12 w-full rounded-2xl border border-slate-300 bg-white px-4 text-[15px] text-slate-950 outline-none transition placeholder:text-slate-400 hover:border-slate-400 focus:border-brand focus:ring-2 focus:ring-brand/10";
+  "h-12 w-full rounded-2xl border border-slate-300 px-4 text-[15px] text-slate-950 outline-none transition placeholder:text-muted-foreground hover:border-slate-400 focus:border-brand focus:ring-2 focus:ring-brand/10";
 const label = "mb-1.5 block text-sm font-medium text-slate-800";
 
 export function ContactForm() {
@@ -126,7 +126,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={state === "sending"}
-        className="mt-6 inline-flex h-12 w-full items-center justify-center rounded-full bg-knapp px-8 text-sm font-semibold text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk disabled:opacity-60 sm:w-auto"
+        className="mt-6 inline-flex h-12 w-full items-center justify-center rounded-full bg-knapp px-8 text-sm font-medium tracking-[-0.01em] text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk disabled:opacity-60 sm:w-auto"
       >
         {state === "sending" ? "Sender …" : "Send melding"}
       </button>

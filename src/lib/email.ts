@@ -74,7 +74,7 @@ export function brandedEmail({
           ${image ? `<td width="76" style="padding:12px 0 12px 12px;vertical-align:middle"><a href="${esc(item.url)}"><img src="${esc(image!)}" width="64" height="88" alt="" style="display:block;width:64px;height:88px;object-fit:cover;border-radius:8px;border:0;background:#EEF0F6"></a></td>` : ""}
           <td style="padding:14px 16px;vertical-align:middle;font-family:${font}">
             <a href="${esc(item.url)}" style="color:#13151B;text-decoration:none;font-size:15px;font-weight:600;line-height:1.4">${esc(item.title)}</a>
-            ${item.price ? `<div style="margin-top:4px;font-size:15px;font-weight:700;color:#13151B">${esc(kr(item.price))}</div>` : ""}
+            ${item.price ? `<div style="margin-top:4px;font-size:15px;font-weight:600;color:#13151B">${esc(kr(item.price))}</div>` : ""}
           </td>
         </tr>
       </table>`
@@ -86,24 +86,24 @@ export function brandedEmail({
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F7F8FB">
   <tr><td align="center" style="padding:28px 12px">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px">
-      <tr><td><a href="${site}" style="text-decoration:none"><img src="${site}/email/header.png" width="600" alt="HOBBYSTRADA" style="display:block;width:100%;max-width:600px;height:auto;border:0;border-radius:16px 16px 0 0;background:#13151B;color:#FFFFFF;font-family:${font};font-size:22px;font-weight:bold"></a></td></tr>
+      <tr><td><a href="${site}" style="text-decoration:none"><img src="${site}/email/header.png" width="600" alt="HOBBYSTRADA" style="display:block;width:100%;max-width:600px;height:auto;border:0;border-radius:16px 16px 0 0;background:#13151B;color:#FFFFFF;font-family:${font};font-size:22px;font-weight:600"></a></td></tr>
       <tr><td style="background:#ffffff;border-radius:0 0 16px 16px;padding:32px 32px 36px;font-family:${font};color:#13151B">
-        <h1 style="margin:0 0 10px;font-size:24px;line-height:1.25;font-weight:700;color:#13151B">${esc(title)}</h1>
+        <h1 style="margin:0 0 10px;font-size:24px;line-height:1.25;font-weight:600;color:#13151B">${esc(title)}</h1>
         <p style="margin:0 0 24px;font-size:16px;line-height:1.55;color:#525769">${esc(intro)}</p>
         ${card}
         ${quote ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 28px"><tr><td style="border-left:3px solid #C2C6D7;background:#F7F8FB;border-radius:0 12px 12px 0;padding:14px 18px;font-size:15px;line-height:1.55;color:#13151B;white-space:pre-line">${esc(quote)}</td></tr></table>` : ""}
-        ${code ? `<p style="margin:0 0 28px;padding:16px;background:#F7F8FB;border:1px solid #DDDFEA;border-radius:12px;text-align:center;font-size:30px;font-weight:700;letter-spacing:8px;color:#13151B">${esc(code)}</p>` : ""}
+        ${code ? `<p style="margin:0 0 28px;padding:16px;background:#F7F8FB;border:1px solid #DDDFEA;border-radius:12px;text-align:center;font-size:30px;font-weight:600;letter-spacing:8px;color:#13151B">${esc(code)}</p>` : ""}
         ${
           button && url
-            ? `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 28px"><tr><td style="border-radius:999px;background:#263CFF">
-          <a href="${esc(url)}" style="display:inline-block;padding:15px 30px;font-family:${font};font-size:16px;font-weight:700;color:#FFFFFF;text-decoration:none;border-radius:999px">${esc(button)}&nbsp;&rarr;</a>
+            ? `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 28px"><tr><td style="border-radius:8px;background:#101754">
+          <a href="${esc(url)}" style="display:inline-block;padding:15px 30px;font-family:${font};font-size:16px;font-weight:600;color:#FFFFFF;text-decoration:none;border-radius:8px">${esc(button)}&nbsp;&rarr;</a>
         </td></tr></table>`
             : ""
         }
         <p style="margin:0;font-size:14px;line-height:1.55;color:#525769;white-space:pre-line">${esc(outro)}</p>
       </td></tr>
       <tr><td align="center" style="padding:22px 16px 0;font-family:${font};font-size:12px;line-height:1.6;color:#525769">
-        <a href="${site}" style="color:#13151B;font-weight:700;text-decoration:none;letter-spacing:.06em">HOBBYSTRADA</a><br>
+        <a href="${site}" style="color:#13151B;font-weight:600;text-decoration:none;letter-spacing:.06em">HOBBYSTRADA</a><br>
         Fotballkort fra samlere<br>
         ${esc(reason)}
       </td></tr>

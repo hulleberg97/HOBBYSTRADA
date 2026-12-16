@@ -12,7 +12,7 @@ import { useUser } from "./useUser";
 import type { Listing } from "@/lib/types";
 
 const input =
-  "w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm outline-none transition placeholder:text-slate-400 focus:border-brand focus:ring-2 focus:ring-brand/15";
+  "w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm outline-none transition placeholder:text-muted-foreground focus:border-brand focus:ring-2 focus:ring-brand/15";
 
 export function ContactCard({ listing: l }: { listing: Listing }) {
   const [open, setOpen] = useState(false);
@@ -144,7 +144,7 @@ export function ContactCard({ listing: l }: { listing: Listing }) {
           <div className="mt-5">
             <p
               aria-disabled="true"
-              className="flex h-12 items-center justify-center gap-2 rounded-full bg-slate-100 px-5 text-sm font-semibold text-slate-500 ring-1 ring-inset ring-slate-200"
+              className="flex h-12 items-center justify-center gap-2 rounded-full bg-slate-100 px-5 text-sm font-medium tracking-[-0.01em] text-slate-500 ring-1 ring-inset ring-slate-200"
             >
               Ikke til salgs – eksempelannonse
             </p>
@@ -156,7 +156,7 @@ export function ContactCard({ listing: l }: { listing: Listing }) {
               {own ? (
                 <Link
                   href="/meldinger"
-                  className="flex h-12 items-center justify-center gap-2 rounded-full bg-slate-100 px-5 text-sm font-semibold text-slate-800 transition hover:bg-slate-200"
+                  className="flex h-12 items-center justify-center gap-2 rounded-full bg-slate-100 px-5 text-sm font-medium tracking-[-0.01em] text-slate-800 transition hover:bg-slate-200"
                 >
                   <MessageSquareIcon className="h-4 w-4" aria-hidden="true" />
                   Dette er din annonse – se meldinger
@@ -164,7 +164,7 @@ export function ContactCard({ listing: l }: { listing: Listing }) {
               ) : user === null ? (
                 <Link
                   href={loginHref}
-                  className="flex h-12 items-center justify-center gap-2 rounded-full bg-knapp px-5 text-sm font-semibold text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk"
+                  className="flex h-12 items-center justify-center gap-2 rounded-full bg-knapp px-5 text-sm font-medium tracking-[-0.01em] text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk"
                 >
                   <MessageSquareIcon className="h-4 w-4" aria-hidden="true" />
                   Logg inn for å kontakte selgeren
@@ -175,7 +175,7 @@ export function ContactCard({ listing: l }: { listing: Listing }) {
                   aria-expanded={open}
                   disabled={user === undefined}
                   onClick={() => setOpen(!open)}
-                  className="flex h-12 items-center justify-center gap-2 rounded-full bg-knapp px-5 text-sm font-semibold text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk disabled:opacity-60"
+                  className="flex h-12 items-center justify-center gap-2 rounded-full bg-knapp px-5 text-sm font-medium tracking-[-0.01em] text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk disabled:opacity-60"
                 >
                   <MessageSquareIcon className="h-4 w-4" aria-hidden="true" />
                   Send melding til selger
@@ -185,7 +185,7 @@ export function ContactCard({ listing: l }: { listing: Listing }) {
             {open && user && !own && (
               <div className="mt-4 border-t border-slate-100 pt-4">
                 <form className="grid gap-3" onSubmit={send}>
-                  <div role="tablist" aria-label="Type melding" className="grid grid-cols-2 gap-1 rounded-full bg-slate-100 p-1 text-sm font-semibold">
+                  <div role="tablist" aria-label="Type melding" className="grid grid-cols-2 gap-1 rounded-full bg-slate-100 p-1 text-sm font-medium tracking-[-0.01em]">
                     {(
                       [
                         ["question", "Still et spørsmål"],
@@ -237,7 +237,7 @@ export function ContactCard({ listing: l }: { listing: Listing }) {
                   <button
                     type="submit"
                     disabled={state === "sending"}
-                    className="flex h-11 items-center justify-center gap-2 rounded-full bg-knapp text-sm font-semibold text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk disabled:opacity-60"
+                    className="flex h-11 items-center justify-center gap-2 rounded-full bg-knapp text-sm font-medium tracking-[-0.01em] text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk disabled:opacity-60"
                   >
                     {state === "sending" ? "Sender …" : mode === "offer" ? "Send bud" : "Send melding"}
                   </button>
@@ -251,13 +251,13 @@ export function ContactCard({ listing: l }: { listing: Listing }) {
           <button
             type="button"
             onClick={share}
-            className="tap-sm inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
+            className="tap-sm inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-medium tracking-[-0.01em] text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
           >
             <Share2Icon className="h-4 w-4" aria-hidden="true" />
             {shared ? "Lenke kopiert" : "Del"}
           </button>
           <Link
-            className="tap-sm inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
+            className="tap-sm inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-medium tracking-[-0.01em] text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
             href={`/kontakt?rapport=${l.slug}`}
           >
             <FlagIcon className="h-4 w-4" aria-hidden="true" />
@@ -279,7 +279,7 @@ export function ContactCard({ listing: l }: { listing: Listing }) {
             type="button"
             tabIndex={barOpen ? 0 : -1}
             onClick={openForm}
-            className="flex h-11 shrink-0 items-center gap-2 rounded-full bg-knapp px-5 text-sm font-semibold tracking-[-0.01em] text-pa-knapp hover:bg-knapp-hover active:bg-knapp-trykk"
+            className="flex h-11 shrink-0 items-center gap-2 rounded-full bg-knapp px-5 text-sm font-medium tracking-[-0.01em] text-pa-knapp hover:bg-knapp-hover active:bg-knapp-trykk"
           >
             <MessageSquareIcon className="h-4 w-4" aria-hidden="true" />
             {user === null ? "Logg inn for å kontakte" : "Send melding"}

@@ -6,19 +6,19 @@ import { ArrowRightIcon } from "lucide-react";
  * lys bakgrunn, blå runde hovedknapper, runde knapper med ramme som andrevalg, og gull bare for betalt plassering.
  */
 export const btnPrimary =
-  "inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-knapp px-5 text-sm font-semibold text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk disabled:opacity-50 sm:h-12 sm:px-6";
+  "inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-knapp px-5 text-sm font-medium tracking-[-0.01em] text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk disabled:opacity-50 sm:h-12 sm:px-6";
 export const btnSecondary =
-  "inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-white px-5 text-sm font-semibold text-slate-900 ring-1 ring-inset ring-slate-300 transition hover:ring-slate-500 sm:h-12 sm:px-6";
+  "inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-white px-5 text-sm font-medium tracking-[-0.01em] text-slate-900 ring-1 ring-inset ring-slate-300 transition hover:ring-slate-500 sm:h-12 sm:px-6";
 export const field =
-  "h-12 w-full rounded-lg border border-[color:var(--stroke-control)] bg-[color:var(--fill-subtle)] px-4 text-[15px] text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-brand focus:ring-2 focus:ring-brand/15";
-export const fieldLabel = "mb-1.5 block text-sm font-semibold text-slate-900";
+  "h-12 w-full rounded-lg border border-[color:var(--stroke-control)] bg-[color:var(--fill-subtle)] px-4 text-[15px] text-slate-900 outline-none transition placeholder:text-muted-foreground focus:border-brand focus:ring-2 focus:ring-brand/15";
+export const fieldLabel = "mb-1.5 block text-sm font-medium text-slate-900";
 
 /** Liten grå etikett med strek foran, brukt over overskrifter. */
 export function Eyebrow({ children, center = false }: { children: React.ReactNode; center?: boolean }) {
   return (
     <p
       data-center={center ? "true" : undefined}
-      className="eyebrow flex items-center data-[center=true]:justify-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-600"
+      className="eyebrow flex items-center data-[center=true]:justify-center gap-2.5 text-[11px] font-medium uppercase tracking-normal text-slate-600"
     >
       <span className="h-px w-6 bg-slate-950" aria-hidden="true"></span>
       {children}

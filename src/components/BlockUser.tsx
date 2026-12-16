@@ -27,7 +27,7 @@ export function BlockUser({ listingId, seller }: { listingId: string; seller: st
 
   if (!open)
     return (
-      <button type="button" onClick={() => setOpen(true)} className="rounded-full px-3 py-1.5 text-xs font-semibold text-destructive ring-1 ring-inset ring-destructive/30 hover:bg-destructive/5">
+      <button type="button" onClick={() => setOpen(true)} className="rounded-full px-3 py-1.5 text-xs font-medium tracking-[-0.01em] text-destructive ring-1 ring-inset ring-destructive/30 hover:bg-destructive/5">
         Steng ute selger
       </button>
     );
@@ -46,7 +46,7 @@ export function BlockUser({ listingId, seller }: { listingId: string; seller: st
         placeholder="Begrunnelse (obligatorisk): hva brukeren har gjort, og hvilken annonse eller samtale det gjelder"
         className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs"
       />
-      <button type="button" disabled={busy} onClick={run} className="rounded-full bg-destructive px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-50">
+      <button type="button" disabled={busy} onClick={run} className="rounded-full bg-destructive px-3 py-1.5 text-xs font-medium tracking-[-0.01em] text-white disabled:opacity-50">
         {busy ? "Stenger…" : "Bekreft"}
       </button>
       <button type="button" onClick={() => setOpen(false)} className="text-xs text-slate-500 underline">

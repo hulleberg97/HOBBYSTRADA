@@ -93,7 +93,7 @@ export default async function SellerPage({ params }: Props) {
         {sold.length > 0 && (
           <section>
             <h2 className="font-heading text-xl font-bold tracking-tight text-slate-950">Solgt ({sold.length})</h2>
-            <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 opacity-80 sm:gap-x-5 md:grid-cols-3 lg:grid-cols-4">
+            <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 [&_.card-frame_img]:opacity-80 sm:gap-x-5 md:grid-cols-3 lg:grid-cols-4">
               {sold.map((l) => (
                 <ListingCard key={l.slug} listing={l} variant="market" />
               ))}

@@ -32,10 +32,10 @@ export default async function SellPage() {
               Med en konto får du alle meldinger fra kjøpere på ett sted, og du kan enkelt endre annonsene dine.
             </p>
             <div className="mt-6 grid gap-2">
-              <Link href="/auth/login?next=/selg" className="flex h-12 items-center justify-center rounded-full bg-knapp text-sm font-semibold text-pa-knapp hover:bg-knapp-hover active:bg-knapp-trykk">
+              <Link href="/auth/login?next=/selg" className="flex h-12 items-center justify-center rounded-full bg-knapp text-sm font-medium tracking-[-0.01em] text-pa-knapp hover:bg-knapp-hover active:bg-knapp-trykk">
                 Logg inn
               </Link>
-              <Link href="/auth/register" className="flex h-12 items-center justify-center rounded-full border border-border text-sm font-semibold">
+              <Link href="/auth/register" className="flex h-12 items-center justify-center rounded-full border border-border text-sm font-medium tracking-[-0.01em]">
                 Opprett gratis konto
               </Link>
             </div>

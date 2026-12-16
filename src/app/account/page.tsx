@@ -63,19 +63,19 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
           </div>
           <div className="flex flex-wrap gap-2">
             {isAdmin(user) && (
-              <Link href="/admin" className="inline-flex h-11 items-center rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground">
+              <Link href="/admin" className="inline-flex h-11 items-center rounded-full bg-primary px-5 text-sm font-medium tracking-[-0.01em] text-primary-foreground">
                 Administrasjon
               </Link>
             )}
             <Link
               href="/selg"
-              className={`${listings.length === 0 ? "hidden" : "inline-flex"} h-11 md:hidden items-center gap-2 rounded-full bg-knapp px-5 text-sm font-semibold text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk`}
+              className={`${listings.length === 0 ? "hidden" : "inline-flex"} h-11 md:hidden items-center gap-2 rounded-full bg-knapp px-5 text-sm font-medium tracking-[-0.01em] text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk`}
             >
               <PlusIcon className="h-4 w-4" aria-hidden="true" />
               Legg ut kort
             </Link>
             <form action="/auth/logout" method="post">
-              <button className="inline-flex h-11 items-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-slate-800 ring-1 ring-inset ring-slate-300 transition hover:ring-slate-500">
+              <button className="inline-flex h-11 items-center gap-2 rounded-full bg-white px-5 text-sm font-medium tracking-[-0.01em] text-slate-800 ring-1 ring-inset ring-slate-300 transition hover:ring-slate-500">
                 <LogOutIcon className="h-4 w-4" aria-hidden="true" />
                 Logg ut
               </button>
@@ -88,7 +88,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
         <BoostNotice items={boosted} />
         {hasVippsLogin() && !verification && (
           <div className="mb-8 rounded-3xl bg-white p-5 ring-1 ring-slate-300/70">
-            <h2 className="font-semibold text-slate-950">Bekreft deg med Vipps</h2>
+            <h2 className="font-medium text-slate-950">Bekreft deg med Vipps</h2>
             <p className="mb-4 mt-1 text-sm text-slate-600">
               Bekreft deg med Vipps for å legge ut kort og chatte. Det tar noen sekunder, og du gjør det bare én gang.
             </p>
@@ -104,7 +104,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
                 <p className="mt-1 text-sm text-slate-600">Legg ut det første kortet ditt på et par minutter.</p>
                 <Link
                   href="/selg"
-                  className="mt-6 inline-flex h-11 items-center gap-2 rounded-full bg-knapp px-5 text-sm font-semibold text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk"
+                  className="mt-6 inline-flex h-11 items-center gap-2 rounded-full bg-knapp px-5 text-sm font-medium tracking-[-0.01em] text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk"
                 >
                   <PlusIcon className="h-4 w-4" aria-hidden="true" />
                   Legg ut kort
@@ -156,7 +156,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
                     {l.status === "active" && !boostOf.get(l.slug) && (
                       <Link
                         href={`/annonseloft?annonse=${l.slug}`}
-                        className="inline-flex h-9 items-center gap-1 rounded-full bg-primary px-4 text-xs font-semibold text-primary-foreground"
+                        className="inline-flex h-9 items-center gap-1 rounded-full bg-knapp px-4 text-xs font-medium tracking-[-0.01em] text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk"
                       >
                         <ZapIcon className="h-3.5 w-3.5" aria-hidden="true" />
                         Løft annonsen

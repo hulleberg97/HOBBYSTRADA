@@ -9,7 +9,7 @@ export function CardArt({ listing, square = false, detail = false }: { listing: 
   const label = listing.types.filter((t) => t !== "Rookie").join(" / ");
   const corner = listing.cardNumber ?? listing.numbered ?? "RAW";
   return (
-    <div className={`relative flex h-full w-full flex-col rounded-[6px] bg-[#0d2238] p-[6%] text-white ${square ? "!rounded-none" : ""}`} aria-hidden="true">
+    <div className={`card-art relative flex h-full w-full flex-col rounded-[6px] bg-[#0d2238] p-[6%] text-white ${square ? "!rounded-none" : ""}`} aria-hidden="true">
       <div className="flex items-center justify-between rounded-[2px] bg-[#f4f3ee] px-2 py-1 text-[#0d2238]">
         <span className="font-mono-data text-[9px] font-semibold uppercase tracking-wider">{listing.producer}</span>
         <span className="font-mono-data text-[9px] font-semibold uppercase tracking-wider">{corner}</span>

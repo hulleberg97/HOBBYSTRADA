@@ -164,7 +164,7 @@ export function BoostPicker({ frontpage, demo }: { frontpage: FrontpageAvailabil
               aria-checked={plan === key}
               aria-disabled={soldOut || undefined}
               onClick={() => pick(key)}
-              className="plan-card relative flex flex-col rounded-3xl bg-white p-6 text-left ring-1 ring-slate-300/70 transition duration-200 hover:-translate-y-1 aria-checked:ring-2 aria-checked:ring-brand aria-disabled:cursor-not-allowed aria-disabled:opacity-60 aria-disabled:hover:translate-y-0"
+              className="plan-card relative flex flex-col rounded-[12px] bg-white p-6 text-left ring-1 ring-slate-300/70 transition duration-200 hover:-translate-y-1 aria-checked:ring-2 aria-checked:ring-brand aria-disabled:cursor-not-allowed aria-disabled:opacity-60 aria-disabled:hover:translate-y-0"
             >
               <span className="plan-icon flex h-11 w-11 items-center justify-center rounded-full bg-accent text-accent-foreground">
                 <Icon className="h-5 w-5" aria-hidden="true" />
@@ -181,7 +181,7 @@ export function BoostPicker({ frontpage, demo }: { frontpage: FrontpageAvailabil
                 ))}
               </ul>
               <span
-                className={`mt-auto flex h-12 items-center justify-center gap-2 rounded-full text-sm font-semibold ${
+                className={`mt-auto flex h-12 items-center justify-center gap-2 rounded-full text-sm font-medium tracking-[-0.01em] ${
                   soldOut ? "bg-slate-100 text-slate-600" : plan === key ? "bg-primary text-primary-foreground" : "bg-slate-100 text-slate-900"
                 }`}
               >
@@ -223,18 +223,18 @@ export function BoostPicker({ frontpage, demo }: { frontpage: FrontpageAvailabil
         </label>
         <dl className="mt-5 space-y-1.5 rounded-2xl bg-slate-50 p-4 text-sm text-slate-700">
           <div>
-            <dt className="inline font-semibold text-slate-900">Du bestiller: </dt>
+            <dt className="inline font-medium text-slate-900">Du bestiller: </dt>
             <dd className="inline">
               {chosen ? chosen.name : "velg pakke over"}
               {listing.trim() ? ` for «${chosenListing?.title ?? listing}».` : ", og velg annonse øverst."}
             </dd>
           </div>
           <div>
-            <dt className="inline font-semibold text-slate-900">Varighet: </dt>
+            <dt className="inline font-medium text-slate-900">Varighet: </dt>
             <dd className="inline">{chosen ? `${chosen.days} dager` : "– dager"} fra betalingen er gjennomført. Fornyes ikke automatisk.</dd>
           </div>
           <div>
-            <dt className="inline font-semibold text-slate-900">Totalpris: </dt>
+            <dt className="inline font-medium text-slate-900">Totalpris: </dt>
             <dd className="inline">{chosen ? `${chosen.price} kr.` : "– kr."}</dd>
           </div>
         </dl>
@@ -249,7 +249,7 @@ export function BoostPicker({ frontpage, demo }: { frontpage: FrontpageAvailabil
           type="button"
           disabled={!ready || busy}
           onClick={order}
-          className="mt-2 flex h-12 w-full items-center justify-center gap-2 rounded-full bg-knapp text-sm font-semibold text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk disabled:cursor-not-allowed disabled:opacity-50"
+          className="mt-2 flex h-12 w-full items-center justify-center gap-2 rounded-full bg-knapp text-sm font-medium tracking-[-0.01em] text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk disabled:cursor-not-allowed disabled:opacity-50"
         >
           {busy ? "Et øyeblikk …" : chosen ? `Bestill og betal ${chosen.price} kr med Vipps` : "Bestill og betal med Vipps"}
         </button>

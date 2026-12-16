@@ -116,10 +116,10 @@ export function MarketView({ listings, search }: { listings: Listing[]; search: 
               inputProps={{
                 id: "market-search",
                 placeholder: "Søk etter spiller, klubb eller sett",
-                className: "w-full bg-transparent text-[15px] text-slate-900 placeholder:text-slate-400 focus:outline-none",
+                className: "w-full bg-transparent text-[15px] text-slate-900 placeholder:text-muted-foreground focus:outline-none",
               }}
             />
-            <button type="submit" className="h-11 shrink-0 rounded-full bg-knapp px-5 text-sm font-semibold text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk">
+            <button type="submit" className="h-11 shrink-0 rounded-full bg-knapp px-5 text-sm font-medium tracking-[-0.01em] text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk">
               Søk
             </button>
           </form>

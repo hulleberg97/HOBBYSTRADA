@@ -47,7 +47,7 @@ export default function AboutPage() {
             <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white ring-1 ring-slate-200">
               <BadgeCheckIcon className="h-6 w-6 text-primary" strokeWidth={1.5} aria-hidden="true" />
             </span>
-            <h3 className="mt-5 text-lg font-bold tracking-tight text-slate-950">Bare fotballkort</h3>
+            <h3 className="mt-5 text-lg font-medium tracking-tight text-slate-950">Bare fotballkort</h3>
             <p className="mt-2 text-[15px] leading-relaxed text-slate-600">
               Ingen støy fra andre varer. Alt på siden handler om fotballkort – fra base og rookies til autografer, patch og 1/1.
             </p>
@@ -56,7 +56,7 @@ export default function AboutPage() {
             <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white ring-1 ring-slate-200">
               <HandshakeIcon className="h-6 w-6 text-primary" strokeWidth={1.5} aria-hidden="true" />
             </span>
-            <h3 className="mt-5 text-lg font-bold tracking-tight text-slate-950">Direkte mellom samlere</h3>
+            <h3 className="mt-5 text-lg font-medium tracking-tight text-slate-950">Direkte mellom samlere</h3>
             <p className="mt-2 text-[15px] leading-relaxed text-slate-600">
               Det er gratis å legge ut kort. Kjøper og selger avtaler pris, betaling og frakt i chatten, uten mellomledd.
             </p>
@@ -65,7 +65,7 @@ export default function AboutPage() {
             <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white ring-1 ring-slate-200">
               <ZapIcon className="h-6 w-6 text-primary" strokeWidth={1.5} aria-hidden="true" />
             </span>
-            <h3 className="mt-5 text-lg font-bold tracking-tight text-slate-950">Synlighet når du vil</h3>
+            <h3 className="mt-5 text-lg font-medium tracking-tight text-slate-950">Synlighet når du vil</h3>
             <p className="mt-2 text-[15px] leading-relaxed text-slate-600">
               Vil du selge raskere, kan du løfte annonsen til toppen, gi den gullmerke eller gi den plass på forsiden.
             </p>
@@ -120,7 +120,7 @@ export default function AboutPage() {
           </div>
           <div className="rounded-3xl bg-white p-6 ring-1 ring-slate-200 sm:p-8">
             <div className="flex items-center gap-3">
-              <ShieldCheckIcon className="h-6 w-6 text-emerald-600" strokeWidth={1.75} aria-hidden="true" />
+              <ShieldCheckIcon className="h-6 w-6 text-primary" strokeWidth={1.75} aria-hidden="true" />
               <h2 className="font-heading text-xl font-bold tracking-tight text-slate-950">Trygg handel</h2>
             </div>
             <p className="mt-2 text-[15px] text-slate-600">Fordi handelen skjer direkte, er det lurt å følge noen enkle regler.</p>

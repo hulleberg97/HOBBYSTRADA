@@ -121,7 +121,7 @@ export function GuideInnhold({ guide }: { guide: Guide }) {
             <li key={href}>
               <Link
                 href={href}
-                className="flex min-h-12 items-center justify-between gap-3 rounded-2xl px-4 py-3 text-[15px] font-semibold text-slate-900 ring-1 ring-inset ring-slate-300/70 transition hover:ring-primary"
+                className="flex min-h-12 items-center justify-between gap-3 rounded-2xl px-4 py-3 text-[15px] font-medium tracking-[-0.01em] text-slate-900 ring-1 ring-inset ring-slate-300/70 transition hover:ring-primary"
               >
                 {label}
                 <ArrowRightIcon className="h-4 w-4 shrink-0 text-slate-500" aria-hidden="true" />

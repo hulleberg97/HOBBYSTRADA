@@ -85,7 +85,7 @@ export default function FaqPage() {
             <Link
               key={title}
               href={`#del-${i + 1}`}
-              className="flex items-center gap-2.5 rounded-full bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 ring-1 ring-inset ring-slate-300 transition hover:ring-primary"
+              className="flex items-center gap-2.5 rounded-full bg-white px-4 py-2.5 text-sm font-medium tracking-[-0.01em] text-slate-800 ring-1 ring-inset ring-slate-300 transition hover:ring-primary"
             >
               <Icon className="h-[18px] w-[18px] text-primary" strokeWidth={1.75} aria-hidden="true" />
               {title}

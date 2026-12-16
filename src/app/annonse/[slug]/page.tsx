@@ -178,7 +178,7 @@ export default async function ListingPage({ params }: Props) {
           <div className="min-w-0">
             <div className="flex flex-wrap gap-1.5">
               {l.types.map((t) => (
-                <span key={t} className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700">
+                <span key={t} className="rounded-[4px] bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700">
                   {t}
                 </span>
               ))}

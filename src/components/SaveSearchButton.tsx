@@ -45,7 +45,7 @@ export function SaveSearchButton() {
         type="button"
         onClick={save}
         disabled={state === "busy" || saved}
-        className="inline-flex items-center gap-1.5 rounded-full bg-knapp px-3.5 py-1.5 text-[13px] font-semibold text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk disabled:opacity-80"
+        className="inline-flex items-center gap-1.5 rounded-full bg-knapp px-3.5 py-1.5 text-[13px] font-medium tracking-[-0.01em] text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk disabled:opacity-80"
       >
         {saved ? <CheckIcon className="h-3.5 w-3.5" aria-hidden="true" /> : <BellIcon className="h-3.5 w-3.5" aria-hidden="true" />}
         {saved ? "Du får varsel om nye kort" : "Varsle meg om nye kort"}

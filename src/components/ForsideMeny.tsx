@@ -89,7 +89,7 @@ export function ForsideMeny({ row, listings }: { row: ForsideKort[]; listings: F
                 aria-label={`På forsiden: ${l.title}`}
                 disabled={busy === l.id}
                 onClick={() => setOn(l.id, !l.fanSlot)}
-                className="relative h-7 w-12 shrink-0 rounded-full bg-slate-300 transition aria-checked:bg-emerald-600 disabled:opacity-50"
+                className="relative h-7 w-12 shrink-0 rounded-full bg-slate-300 transition aria-checked:bg-brand disabled:opacity-50"
               >
                 <span className="absolute left-0.5 top-0.5 h-6 w-6 rounded-full bg-white shadow transition [[aria-checked=true]_&]:translate-x-5" />
               </button>

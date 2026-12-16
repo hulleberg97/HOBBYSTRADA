@@ -23,7 +23,7 @@ function rich(text: string) {
       );
     }
     const bold = part.match(/^\*\*(.+)\*\*$/);
-    if (bold) return <strong key={i}>{bold[1]}</strong>;
+    if (bold) return <strong key={i} className="font-semibold">{bold[1]}</strong>;
     return <Fragment key={i}>{part}</Fragment>;
   });
 }

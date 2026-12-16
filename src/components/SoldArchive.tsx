@@ -28,7 +28,7 @@ export function SoldArchive({ listings }: { listings: Listing[] }) {
         <form
           role="search"
           onSubmit={(e) => e.preventDefault()}
-          className="mt-6 flex max-w-3xl items-center gap-2 rounded-full border border-slate-300 bg-white p-1.5 pl-5 shadow-sm transition focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/10"
+          className="mt-6 flex max-w-3xl items-center gap-2 rounded-full border border-[color:var(--stroke-control)] bg-white p-1.5 pl-5 shadow-sm transition focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/10"
         >
           <SearchIcon className="h-5 w-5 shrink-0 text-slate-500" aria-hidden="true" />
           <label htmlFor="sold-search" className="sr-only">
@@ -38,7 +38,7 @@ export function SoldArchive({ listings }: { listings: Listing[] }) {
             id="sold-search"
             type="search"
             placeholder="Spiller, sett eller kortnummer"
-            className="h-11 min-w-0 flex-1 bg-transparent text-base text-slate-950 outline-none placeholder:text-slate-500"
+            className="h-11 min-w-0 flex-1 bg-transparent text-base text-slate-950 outline-none placeholder:text-muted-foreground"
             value={q}
             onChange={(e) => setQ(e.target.value)}
           />
@@ -62,12 +62,12 @@ export function SoldArchive({ listings }: { listings: Listing[] }) {
         {hits.length > 0 ? (
           <div className="overflow-x-auto rounded-2xl ring-1 ring-slate-200">
             <table className="w-full min-w-[560px] text-left text-sm">
-              <thead className="bg-slate-50 text-xs uppercase tracking-wider text-slate-500">
+              <thead className="bg-slate-50 text-xs uppercase tracking-normal text-slate-500">
                 <tr>
-                  <th className="px-4 py-3 font-semibold">Kort</th>
-                  <th className="px-4 py-3 font-semibold">Gradering</th>
-                  <th className="px-4 py-3 text-right font-semibold">Pris i annonsen</th>
-                  <th className="px-4 py-3 text-right font-semibold">Dato</th>
+                  <th className="px-4 py-3 font-medium">Kort</th>
+                  <th className="px-4 py-3 font-medium">Gradering</th>
+                  <th className="px-4 py-3 text-right font-medium">Pris i annonsen</th>
+                  <th className="px-4 py-3 text-right font-medium">Dato</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">

@@ -188,7 +188,7 @@ export function MobilForside({ all }: { all: Listing[] }) {
         <div className={`relative overflow-hidden rounded-2xl bg-slate-100 p-5 ${bilder.length ? "min-h-[140px] pr-[158px]" : ""}`}>
           <h2 className="font-heading text-xl font-bold leading-tight tracking-[-0.02em] text-slate-950">Selg kortene dine</h2>
           <p className="mt-1 text-sm leading-snug text-slate-600">Gratis å legge ut. Kjøperne tar kontakt i chatten.</p>
-          <Link href="/selg" prefetch={false} className="mt-3 inline-flex h-10 items-center rounded-full bg-knapp px-4 text-sm font-semibold text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk">
+          <Link href="/selg" prefetch={false} className="mt-3 inline-flex h-10 items-center rounded-full bg-knapp px-4 text-sm font-medium tracking-[-0.01em] text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk">
             Legg ut kort
           </Link>
           {bilder.map((src, i) => (

@@ -23,7 +23,7 @@ export function SalesReport({ now }: { now: string }) {
       <div className="flex flex-wrap items-center gap-2">
         <span className="text-sm text-slate-600">Månedsrapport:</span>
         {months.map((m) => (
-          <a key={m.href} href={m.href} className="rounded-full bg-primary px-4 py-1.5 text-sm font-semibold text-white hover:bg-slate-800">
+          <a key={m.href} href={m.href} className="rounded-full bg-primary px-4 py-1.5 text-sm font-medium tracking-[-0.01em] text-white hover:bg-slate-800">
             {m.label}
           </a>
         ))}
@@ -32,7 +32,7 @@ export function SalesReport({ now }: { now: string }) {
         <span className="text-sm text-slate-600">Annen periode:</span>
         <input type="date" name="fra" value={from} onChange={(e) => setFrom(e.target.value)} className={input} aria-label="Fra" />
         <input type="date" name="til" value={to} onChange={(e) => setTo(e.target.value)} className={input} aria-label="Til" />
-        <button type="submit" className="rounded-full px-4 py-1.5 text-sm font-semibold text-primary ring-1 ring-inset ring-[var(--stroke-control)] hover:bg-slate-50">
+        <button type="submit" className="rounded-full px-4 py-1.5 text-sm font-medium tracking-[-0.01em] text-primary ring-1 ring-inset ring-[var(--stroke-control)] hover:bg-slate-50">
           Last ned CSV
         </button>
       </form>

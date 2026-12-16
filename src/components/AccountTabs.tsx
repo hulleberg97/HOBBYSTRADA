@@ -17,7 +17,7 @@ export function AccountTabs({ active, unread = 0, listings, alerts }: { active: 
             <Link
               href={href}
               aria-current={active === key ? "page" : undefined}
-              className="relative flex h-12 items-center gap-2 whitespace-nowrap px-3 text-sm font-semibold text-slate-500 transition after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:rounded-full hover:text-slate-900 aria-[current=page]:text-slate-950 aria-[current=page]:after:bg-primary"
+              className="relative flex h-12 items-center gap-2 whitespace-nowrap px-3 text-sm font-medium tracking-[-0.01em] text-slate-500 transition after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:rounded-full hover:text-slate-900 aria-[current=page]:text-slate-950 aria-[current=page]:after:bg-primary"
             >
               {label}
               {key === "annonser" && listings !== undefined && <span className="text-xs font-medium text-slate-400">{listings}</span>}
