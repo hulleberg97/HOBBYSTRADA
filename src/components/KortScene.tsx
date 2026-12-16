@@ -46,14 +46,17 @@ const OPPSETT = {
   pc: { steg: 88, steg2: 74, s1: 0.18, s2: 0.13, d1: 0.16, d2: 0.2 },
   /** PC-forsiden med tekst til venstre: sidekortene står 10 % lenger inn bak midtkortet, så hele venstre kort får plass uten å gå inn i teksten. */
   pcTett: { steg: 78, steg2: 74, s1: 0.18, s2: 0.13, d1: 0.16, d2: 0.2 },
+  /** Telefonforsiden med tekst til venstre: det er bare rundt 20 px på hver side av midtkortet. Sidekortene står derfor nesten helt
+   *  bak midtkortet og stikker frem med hele høyden, i stedet for å bli kuttet av kanten. Kortene lenger ut tones bort på stedet. */
+  telefonTett: { steg: 20, steg2: 0, s1: 0.18, s2: 0, d1: 0.16, d2: 0 },
 } as const;
 
 /**
  * Hvor et kort står når det er «d» plasser fra midten (d = 0 er kortet som er fremme).
  * Forskyvningen er i prosent av kortets egen bredde, så oppsettet følger kortstørrelsen på alle skjermer.
  */
-function plass(d: number, pc = false, tett = false) {
-  const L = pc ? (tett ? OPPSETT.pcTett : OPPSETT.pc) : OPPSETT.mobil;
+function plass(d: number, pc = false, tett: boolean | "telefon" = false) {
+  const L = pc ? (tett === "telefon" ? OPPSETT.telefonTett : tett ? OPPSETT.pcTett : OPPSETT.pc) : OPPSETT.mobil;
   const a = Math.abs(d);
   // Nabokortene står litt inn bak kortet i midten, så hele kortet med rammen synes. Kortene to plasser unna synes bare på brede skjermer.
   const x = Math.sign(d) * (Math.min(a, 1) * L.steg + Math.max(a - 1, 0) * L.steg2);
@@ -115,8 +118,8 @@ export function KortScene({
   /** Sett når det bare er plass til ett kort på hver side (PC-oppsettet på telefon). Kortene lenger ut ligger da utenfor
    *  det synlige, og tas ut av tastaturrekkefølgen og skjermleseren (inert) til de kommer inn. De er fortsatt tegnet. */
   ettSidekort?: boolean;
-  /** Sidekortene tettere inntil midtkortet (OPPSETT.pcTett). Brukes på PC-forsiden. */
-  tett?: boolean;
+  /** Sidekortene tettere inntil midtkortet. true = PC-forsiden (OPPSETT.pcTett). «telefon» = telefonforsiden (OPPSETT.telefonTett). */
+  tett?: boolean | "telefon";
 }) {
   const n = kort.length;
   // Raden går rundt uten ende. Med færre enn fire kort gjentas de, så det alltid står et kort på hver side.
@@ -133,7 +136,7 @@ export function KortScene({
   const igjen = useRef(0);
   const tone = useRef(0);
   const dim = useRef<(HTMLSpanElement | null)[]>([]);
-  const forrige = useRef<{ skjult: boolean | null; z: string; av: boolean | null; fjern: boolean | null; syn: string; dim: string }[]>([]);
+  const forrige = useRef<{ skjult: boolean | null; z: string; av: boolean | null; fjern: boolean | null; inert: boolean | null; syn: string; dim: string }[]>([]);
   const aktivNaa = useRef(0);
   const bredSkjerm = useRef(false);
   // Fjæra: farten (kort per sekund), kortet raden er på vei til, hvor stram den er, og om den går nå
@@ -171,7 +174,7 @@ export function KortScene({
       const k = el.current[i];
       if (!k) continue;
       const d = wrap(i - p, plasser);
-      const f = forrige.current[i] ?? (forrige.current[i] = { skjult: null, z: "", av: null, fjern: null, syn: "", dim: "" });
+      const f = forrige.current[i] ?? (forrige.current[i] = { skjult: null, z: "", av: null, fjern: null, inert: null, syn: "", dim: "" });
       // Kortene utenfor det synlige holdes klare (usynlige), så de er ferdig tegnet når de glir inn.
       // Bare i en lang rad skjules de som står lengst unna helt, for å spare minne.
       if (Math.abs(d) > 4.5) {
@@ -213,8 +216,14 @@ export function KortScene({
       const fjern = s.smal === "0.000";
       if (f.fjern !== fjern) {
         k.toggleAttribute("data-fjern", fjern);
-        if (ettSidekort) k.inert = fjern;
         f.fjern = fjern;
+      }
+      // Kort utenfor det synlige er ikke trykkbare eller i tastaturrekkefølgen. På telefonforsiden gjelder det også sidekortene:
+      // bare en smal stripe av dem synes, for smal til å være en trykkflate. Et trykk på stripa fanges av raden (se onPointerUp).
+      const inertNa = ettSidekort && (tett === "telefon" ? Math.abs(d) >= 0.5 : fjern);
+      if (f.inert !== inertNa) {
+        k.inert = inertNa;
+        f.inert = inertNa;
       }
       // Bare den eldre utgaven uten holder bruker denne (merket på kortet tones bort på sidekortene)
       if (!holder) k.style.setProperty("--dim", s.dim);
@@ -349,7 +358,7 @@ export function KortScene({
               aria-hidden={kopi ? "true" : undefined}
               tabIndex={kopi ? -1 : undefined}
               data-fjern={s.smal === "0.000" ? "" : undefined}
-              inert={ettSidekort && s.smal === "0.000" ? true : undefined}
+              inert={ettSidekort && (tett === "telefon" ? Math.abs(wrap(i, plasser)) >= 0.5 : s.smal === "0.000") ? true : undefined}
               style={{ transform: s.transform, zIndex: Number(s.zIndex), visibility: s.bred === "0.000" ? "hidden" : undefined, ["--dim" as string]: s.dim, ["--o" as string]: s.smal, ["--o2" as string]: s.bred }}
               onClick={(e) => {
                 // Et trykk på et sidekort henter det frem. Bare kortet i midten åpner annonsen.
@@ -537,6 +546,16 @@ export function KortScene({
           if (!d?.drar) {
             // Et trykk midt i en bevegelse stoppet raden: den faller på plass på nærmeste kort
             if (d && pos.current !== Math.round(pos.current)) gaTil(Math.round(pos.current));
+            else if (d && tett === "telefon") {
+              // Telefonforsiden: et trykk på stripa av et sidekort henter det kortet frem
+              const midt = el.current[mod(Math.round(pos.current), plasser)]?.getBoundingClientRect();
+              if (midt && (e.clientX < midt.left || e.clientX > midt.right)) {
+                merkBrukt();
+                gaTil(Math.round(pos.current) + (e.clientX < midt.left ? -1 : 1));
+                // Nettleseren kan flytte et fingertrykk til nærmeste lenke (kortet i midten). Klikket som følger, skal ikke åpne annonsen.
+                dratt.current = true;
+              }
+            }
             return;
           }
           cancelAnimationFrame(draRamme.current);

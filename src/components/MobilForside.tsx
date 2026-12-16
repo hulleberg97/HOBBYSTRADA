@@ -131,7 +131,7 @@ export function MobilForside({ all }: { all: Listing[] }) {
               </Link>
             </div>
           </div>
-          <div className="tl-scene">{karusell.length > 0 && <KortScene kort={karusell} apen holder pc ettSidekort info="kompakt" />}</div>
+          <div className="tl-scene">{karusell.length > 0 && <KortScene kort={karusell} apen holder pc ettSidekort tett="telefon" info="kompakt" />}</div>
         </div>
       ) : (
         <>

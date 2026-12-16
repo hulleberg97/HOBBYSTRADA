@@ -1332,3 +1332,8 @@ html .bg-primary { background-color: var(--knapp-primar); }
    Teksten er mørk som ellers på siden. Navneplaten på kortholderne bruker knappefargen, så det bare finnes én mørk blå. */
 .forside-lysgra { background: var(--neutral-100) !important; }
 .forside-lysgra .fan-navneplate { background: var(--knapp-primar) !important; }
+
+/* Kortholderne i vifta er tette, ikke gjennomsiktige: på telefon står sidekortene nesten helt bak midtkortet (OPPSETT.telefonTett i
+   KortScene.tsx), og uten tett bakside skinner navneplatene deres gjennom rammen på kortet foran. Fargen er den samme som den lyse
+   forsidetoppen, så holderen ser ut som før. */
+html[data-glans] .fs .fan-slab { background-color: var(--neutral-100); }
