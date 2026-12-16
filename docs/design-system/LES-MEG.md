@@ -1,0 +1,90 @@
+# Designsystem for HOBBYSTRADA
+
+Denne mappen inneholder det godkjente designsystemet fra designeren, og verktøyene som brukes for å innføre det uten å endre innhold, oppsett eller funksjoner.
+
+Reglene for hvordan designsystemet skal brukes, står i `CLAUDE.md` i roten av prosjektet.
+
+## Filene fra designeren
+
+Filene er lagt inn uendret 16.12.2026. Pakken er merket V1.0 i filene; eieren har bekreftet at dette er riktig pakke.
+
+| Fil | Hva den er | SHA-256 |
+|---|---|---|
+| `tokens.css` | De godkjente verdiene for farger, skrift, radius og avstander | `90f835b515e29eb9cfe87da106a5e56f8927cbfaa58d6c1bf764cf085f097e6b` |
+| `DESIGN_SYSTEM.md` | Regler for bruk og spesifikasjon av komponenter | `39e720a86600304db42ab42d46c8985897ca375b02e9b372eb957e303b347c77` |
+| `design-system.html` | Viser hvordan stilen er ment å se ut. Åpnes lokalt i en nettleser | `26f82dd11151e583d2a54369224e6a90650c4a3cc10a92c8b84e96ab90d049a9` |
+| `IMPLEMENTATION.md` | Designerens faseoppskrift | `f91bc843ee8fb54bd9436593d38aea404630bddd5f610c229679e99dd0353aab` |
+
+Ikke med i mappen:
+
+- **Skriftfilene (Suisse Int'l).** De er lisensiert og legges ikke i et offentlig prosjekt. `design-system.html` viser derfor reserveskrift (Helvetica eller Arial) når den åpnes herfra.
+- **`DESIGN_SYSTEM.pdf`.** Designerens manual sier at PDF-en er tatt ut av pakken.
+- **Pakkens `CLAUDE.md`.** Innholdet er flettet uendret inn i `CLAUDE.md` i roten av prosjektet.
+
+`tokens.css` er en verdireferanse. Den skal ikke lastes som stilark på nettsiden (se `CLAUDE.md`).
+
+## Faser og status
+
+Migreringen følger designerens manual «Hobbystrada — Visual Identity Migration». Manualen har forrang foran `IMPLEMENTATION.md` der de er uenige. Hver fase slutter med rapport og stopp til eieren godkjenner.
+
+| Fase | Innhold | Status |
+|---|---|---|
+| 1 | Teknisk gjennomgang, ingen endringer | Ferdig 16.12.2026. Rapport: https://claude.ai/artifact/JDE6gsg4WhjoWgCENohiKe |
+| 2 | Designpakken inn i prosjektet, før-bilder | Gjort 16.12.2026, venter på godkjenning |
+| 3 | Farger | Ikke startet |
+| 4 | Skrift (Suisse Int'l) | Ikke startet |
+| 5 | Komponenter | Ikke startet |
+| 6 | Gjennomgang og regresjonskontroll | Ikke startet |
+| 7 | Lansering til den ekte nettsiden | Ikke startet |
+
+Arbeidet skjer på grenen `testside`, som vises på testadressen. Den ekte nettsiden publiseres bare fra `main`, og ingenting flettes dit før fase 7 og «sett live» fra eieren.
+
+## Eierens svar før fase 2 (16.12.2026)
+
+1. Designerens filer kan ligge i det offentlige prosjektet: ja. Skriftfilene legges ikke inn.
+2. `CLAUDE.md` opprettes, siden prosjektet ikke hadde en: ja.
+3. Pakken merket V1.0 er riktig pakke: ja.
+4. Utkastet med lik kortholder på PC og telefon (grenen `utkast-holder-lik`) settes ikke live. Før-bildene viser derfor nettsiden slik den er på `main`.
+5. Innloggede sider holdes utenfor før-bildene.
+
+## Avvik mellom manualen, pakken og nettsiden
+
+Meldt i rapporten fra fase 1. De viktigste:
+
+- `tokens.css` har et mørkt tema og tre gradienter. Manualen sier ingen temabryter og ingen gradienter. Nettsiden har ingen mørk modus.
+- Pakken har ingen farge for betalt plassering. Nettsiden merker «Annonseløft» med gull, og salgsvilkårene omtaler «gullmerke og gullramme».
+- Pakken har ingen skyggetokens. Nettsiden har 59 skygger i stilarket.
+- Suisse Int'l i pakken har vektene 400, 500 og 600 og ingen kursiv. Nettsiden bruker 700 og 800, og forsideoverskriften står i en serifskrift med kursiv.
+- Fem radiusnavn i `tokens.css` er de samme som Tailwinds egne, med andre verdier.
+- Hvit tekst på `status-error` (#F43F5E) gir 3,67:1, og `text-tertiary` (#777D90) gir 4,10:1. Begge er under 4,5:1.
+
+## Spørsmål som må besvares før senere faser
+
+Før fase 3 (farger):
+
+- Skal «Annonseløft» fortsatt være gull, som et godkjent unntak?
+- Hvilke knapper er primærhandling og skal bli blå?
+- Hva erstatter gull som prisutheving, i overskriftsstreken og i små etiketter?
+- Skal Vipps-verifisert beholde oransje, og hvilken farge skal favoritthjertet ha?
+- Skal glansen på knapper og skyggene på kort fjernes?
+- Skal kortholderens navneplate og logoen regnes som bilder og stå urørt?
+
+Før fase 4 (skrift):
+
+- Står lisensen for Suisse Int'l på HOBBYSTRADA ULLEBERG, og dekker den nettsiden og testadressen?
+- Hvordan skal skriftfilene komme til bygget når prosjektet er offentlig?
+- Skal forsideoverskriften bli Suisse 500, eller beholde serif med kursiv «neste»?
+- Hva skal dagens vekt 700 og 800 bli?
+- Skal priser og tall bruke tabellsifre?
+
+Før fase 5 (komponenter):
+
+- Skal knappene ned fra 10 til 8 px, og store flater fra 24 til 12 eller 16 px?
+- Skal de lokale knappene samles i felles oppskrifter, eller bare få nye farger?
+- Skal knappehøydene stå som i dag?
+
+Utenfor stilarket: skal e-postmaler, Instagram-bildet, delingsbildet, ikoner og logo med?
+
+## Før-bilder og måleskript
+
+Se `baseline/LES-MEG.md`.
