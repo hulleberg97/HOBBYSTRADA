@@ -37,7 +37,7 @@ const COLS = [
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-ink text-white">
+    <footer className="border-t border-white/10 bg-[var(--neutral-900)] text-white">
       <div className="mx-auto max-w-[1320px] px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_2fr]">
           <div>

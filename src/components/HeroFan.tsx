@@ -118,16 +118,16 @@ export function Slab({
     <div
       data-top={l.frontpage ? "true" : undefined}
       style={speil ? ({ WebkitBoxReflect: "below 8px linear-gradient(transparent 72%, rgba(255,255,255,0.16))" } as React.CSSProperties) : undefined}
-      className="fan-slab relative w-full rounded-[12px] border border-white/60 bg-[linear-gradient(160deg,rgba(255,255,255,0.96),rgba(226,232,240,0.82)_45%,rgba(255,255,255,0.94))] p-[5%] shadow-[0_30px_60px_-25px_rgba(2,6,23,0.8)] data-[top=true]:border-accent data-[top=true]:ring-2 data-[top=true]:ring-accent/70"
+      className="fan-slab relative w-full rounded-[12px] border border-white/60 bg-[var(--neutral-100)] p-[5%] shadow-[0_30px_60px_-25px_rgb(19_21_27/0.8)] data-[top=true]:border-accent data-[top=true]:ring-2 data-[top=true]:ring-accent/70"
     >
-      <div className="flex items-center gap-[6%] rounded-[6px] bg-[linear-gradient(180deg,#1a2d52,#0c1730)] px-[6%] py-[5%] ring-1 ring-inset ring-[#cfa653]/70">
+      <div className="fan-navneplate flex items-center gap-[6%] rounded-[6px] bg-[var(--neutral-900)] px-[6%] py-[5%] ring-1 ring-inset ring-[rgb(159_165_186/0.7)]">
         <Mark className="h-[20px] w-auto shrink-0 sm:h-[26px]" cards="#f7f3ea" bar="#cfa653" />
         <div className="min-w-0">
-          <p style={{ "--tegn": (l.player ?? "").length || 16 } as React.CSSProperties} className="truncate text-[9px] font-extrabold uppercase leading-tight text-[#f7f3ea] sm:text-[11px]">{l.player}</p>
-          <p style={{ "--tegn": (l.set ?? "").length || 20 } as React.CSSProperties} className="truncate text-[8px] font-semibold leading-tight text-[#e2c27a] sm:text-[10px]">{l.set}</p>
+          <p style={{ "--tegn": (l.player ?? "").length || 16 } as React.CSSProperties} className="truncate text-[9px] font-extrabold uppercase leading-tight text-white sm:text-[11px]">{l.player}</p>
+          <p style={{ "--tegn": (l.set ?? "").length || 20 } as React.CSSProperties} className="fan-navneplate-sett truncate text-[8px] font-semibold leading-tight text-[var(--neutral-400)] sm:text-[10px]">{l.set}</p>
         </div>
       </div>
-      <div className="fan-window mt-[5%] aspect-[5/7] overflow-hidden rounded-[4px] bg-[#0d2238] ring-1 ring-black/10">
+      <div className="fan-window mt-[5%] aspect-[5/7] overflow-hidden rounded-[4px] bg-[var(--neutral-900)] ring-1 ring-[rgb(19_21_27/0.1)]">
         {l.image ? (
           <Image
             alt=""
@@ -179,7 +179,7 @@ export function Slab({
       {boosted && mark === "header" && (
         <span
           title={markTitle}
-          className="absolute bottom-[3%] left-1/2 inline-flex -translate-x-1/2 items-center gap-1 whitespace-nowrap rounded-full bg-white/90 px-2 py-[2px] text-[7px] font-bold uppercase tracking-[0.16em] text-[#8a6a1e] ring-1 ring-accent/60 sm:text-[8px]"
+          className="absolute bottom-[3%] left-1/2 inline-flex -translate-x-1/2 items-center gap-1 whitespace-nowrap rounded-full bg-white/90 px-2 py-[2px] text-[7px] font-bold uppercase tracking-[0.16em] text-accent ring-1 ring-accent/60 sm:text-[8px]"
         >
           {l.frontpage && <CrownIcon className="h-2 w-2" aria-hidden="true" />}
           Annonseløft
@@ -322,17 +322,17 @@ export function HeroFan({ cards: list }: { cards: Listing[] }) {
   const c = cards[center];
   return (
     <div ref={box} className="hero-fan relative mx-auto h-[380px] w-full max-w-[900px] [--w:44%] sm:h-[500px] sm:[--w:31%] lg:h-[540px]">
-      {/* Gyllent lys på gulvet under kortene */}
+      {/* Mykt lys på gulvet under kortene */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-[9%] left-1/2 h-[60px] w-[70%] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(closest-side,rgba(214,178,95,0.45),rgba(214,178,95,0.12)_60%,transparent)]"
+        className="pointer-events-none absolute bottom-[9%] left-1/2 h-[60px] w-[70%] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(closest-side,rgb(159_165_186/0.45),rgb(159_165_186/0.12)_60%,transparent)]"
       />
       {/* Scenen kortene står i. Med ekte 3D regner nettleseren ut hvilke kort som ligger foran. */}
       <div ref={packRef} hidden aria-hidden="true" className="pakke pointer-events-none absolute left-1/2 top-[8%] z-[150] w-[min(46%,230px)]">
-          <div className="aspect-[3/4] rounded-[10px] bg-[linear-gradient(160deg,#1a2d52,#0b1426)] p-[8%] shadow-[0_30px_60px_-20px_rgba(2,6,23,0.7)] ring-1 ring-inset ring-[#cfa653]/70">
-            <div className="flex h-full flex-col items-center justify-center gap-2 rounded-[6px] border border-[#cfa653]/50">
+          <div className="aspect-[3/4] rounded-[10px] bg-[var(--neutral-900)] p-[8%] shadow-[0_30px_60px_-20px_rgb(19_21_27/0.7)] ring-1 ring-inset ring-[rgb(159_165_186/0.7)]">
+            <div className="flex h-full flex-col items-center justify-center gap-2 rounded-[6px] border border-[rgb(159_165_186/0.5)]">
               <Mark className="h-[28%] w-auto" cards="#f7f3ea" bar="#cfa653" />
-              <span className="text-[10px] font-extrabold uppercase tracking-[0.3em] text-[#f7f3ea]">Hobbystrada</span>
+              <span className="text-[10px] font-extrabold uppercase tracking-[0.3em] text-white">Hobbystrada</span>
             </div>
           </div>
         </div>
@@ -376,7 +376,7 @@ export function HeroFan({ cards: list }: { cards: Listing[] }) {
                     dims.current[i] = node;
                   }}
                   data-dim
-                  className="pointer-events-none absolute inset-0 rounded-[12px] bg-[#0b1426] will-change-[opacity]"
+                  className="pointer-events-none absolute inset-0 rounded-[12px] bg-[var(--neutral-900)] will-change-[opacity]"
                   style={{ opacity: s.dim }}
                 />
               </div>
@@ -389,14 +389,14 @@ export function HeroFan({ cards: list }: { cards: Listing[] }) {
           <Link
             key={`${c.slug}-${center}`}
             href={`/annonse/${c.slug}`}
-            className="fan-pill pointer-events-auto flex animate-[stage-in_.5s_ease-out] items-center gap-4 rounded-full bg-[#f7f5f0] py-2 pl-5 pr-2 text-left text-[#0b1426] shadow-[0_8px_24px_-14px_rgb(11_20_38/0.35)] ring-1 ring-inset ring-[#ebe6da]"
+            className="fan-pill pointer-events-auto flex animate-[stage-in_.5s_ease-out] items-center gap-4 rounded-full bg-[var(--neutral-100)] py-2 pl-5 pr-2 text-left text-[var(--text-primary)] shadow-[0_8px_24px_-14px_rgb(19_21_27/0.35)] ring-1 ring-inset ring-[var(--stroke-default)]"
           >
             <span className="min-w-0">
               <span className="block truncate text-[13px] font-semibold leading-tight sm:text-sm">{c.player}</span>
-              <span className="block truncate text-[11px] text-[#6b6455] sm:text-xs">{c.set}</span>
+              <span className="block truncate text-[11px] text-[var(--text-secondary)] sm:text-xs">{c.set}</span>
             </span>
-            <span className="shrink-0 font-heading text-sm font-bold text-[#8a6a24] sm:text-base">{formatPrice(c.price)}</span>
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#cfa653] text-[#0b1426]">
+            <span className="pris-tall shrink-0 font-heading text-sm font-bold text-[var(--text-primary)] sm:text-base">{formatPrice(c.price)}</span>
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--action-neutral)] text-[var(--action-on-neutral)]">
               <ArrowRightIcon className="h-4 w-4" aria-label="Se kortet" />
             </span>
           </Link>

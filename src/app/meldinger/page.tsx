@@ -48,7 +48,7 @@ export default async function MessagesPage() {
                 <Link
                   href={`/meldinger/${c.id}`}
                   data-unread={c.unread ? "true" : undefined}
-                  className="group flex items-center gap-4 bg-white p-4 transition hover:bg-slate-50 data-[unread=true]:bg-brand-subtle/60 sm:p-5"
+                  className="group flex items-center gap-4 p-4 transition hover:bg-slate-50 data-[unread=true]:bg-brand-subtle/60 sm:p-5"
                 >
                   <ListingThumb image={c.listingImage} title={c.listingTitle} />
                   <div className="min-w-0 flex-1">

@@ -86,7 +86,7 @@ export function ContactCard({ listing: l }: { listing: Listing }) {
           <div>
             <p className="text-sm text-slate-500">Pris</p>
             <div className="mt-0.5">
-              <span className="font-heading text-3xl font-semibold tracking-tight">{formatPrice(l.price)}</span>
+              <span className="pris-tall font-heading text-3xl font-semibold tracking-tight">{formatPrice(l.price)}</span>
             </div>
           </div>
           {l.status === "sold" && (
@@ -273,7 +273,7 @@ export function ContactCard({ listing: l }: { listing: Listing }) {
         >
           <div className="min-w-0 flex-1">
             <p className="truncate text-xs text-slate-500">{l.player}</p>
-            <span className="font-heading text-lg font-semibold tracking-tight">{formatPrice(l.price)}</span>
+            <span className="pris-tall font-heading text-lg font-semibold tracking-tight">{formatPrice(l.price)}</span>
           </div>
           <button
             type="button"

@@ -77,7 +77,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
             <tfoot>
               <tr>
                 <td className={`${row} font-semibold text-slate-950`}>Totalt betalt</td>
-                <td className="py-2 text-right font-heading text-lg font-bold text-slate-950">{formatPrice(inv.amount)}</td>
+                <td className="pris-tall py-2 text-right font-heading text-lg font-bold text-slate-950">{formatPrice(inv.amount)}</td>
               </tr>
             </tfoot>
           </table>

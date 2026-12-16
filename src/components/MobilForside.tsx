@@ -7,6 +7,7 @@ import { KortKarusell } from "./KortKarusell";
 import { KortScene } from "./KortScene";
 import { ListingCard } from "./ListingCard";
 import { EKS_I_KARUSELL, EKS_PA_ANNONSEKORT } from "@/lib/eksempel";
+import { FORSIDE_BAKGRUNN } from "@/lib/forside-bakgrunn";
 import { TYPES, hasType } from "@/lib/filters";
 import { karusellKort } from "@/lib/karusell";
 import { marketOrder } from "@/lib/listings";
@@ -111,7 +112,7 @@ export function MobilForside({ all }: { all: Listing[] }) {
     <section className="kun-mobil pb-2">
       {TOPP === "pc" ? (
         // Helt lik toppen på PC, skalert ned til skjermbredden: overskrift og knapper til venstre, karusellen med piler til høyre
-        <div className={TL_STORRELSE === "tilpasset" ? "tl tl-tilpasset" : "tl"}>
+        <div className={`${TL_STORRELSE === "tilpasset" ? "tl tl-tilpasset" : "tl"}${FORSIDE_BAKGRUNN === "midnight" ? " forside-midnight" : ""}`}>
           <div className="tl-tekst">
             <h1 className="tl-h mt-h">
               <span>Finn ditt</span>{" "}

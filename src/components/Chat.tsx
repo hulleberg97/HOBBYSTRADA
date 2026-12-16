@@ -519,7 +519,7 @@ export function Chat({ conversation: c, initial }: { conversation: Conversation;
           aria-modal="true"
           aria-label="Bilde"
           onClick={() => setZoom(null)}
-          className="fixed inset-0 z-[300] flex items-center justify-center bg-black/90 p-4"
+          className="fixed inset-0 z-[300] flex items-center justify-center bg-[rgb(19_21_27/0.9)] p-4"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={zoom} alt="Bilde i meldingen" className="max-h-full max-w-full rounded-lg object-contain" />

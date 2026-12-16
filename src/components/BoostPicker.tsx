@@ -166,16 +166,16 @@ export function BoostPicker({ frontpage, demo }: { frontpage: FrontpageAvailabil
               onClick={() => pick(key)}
               className="plan-card relative flex flex-col rounded-3xl bg-white p-6 text-left ring-1 ring-slate-300/70 transition duration-200 hover:-translate-y-1 aria-checked:ring-2 aria-checked:ring-brand aria-disabled:cursor-not-allowed aria-disabled:opacity-60 aria-disabled:hover:translate-y-0"
             >
-              <span className="plan-icon flex h-11 w-11 items-center justify-center rounded-full bg-primary text-accent">
+              <span className="plan-icon flex h-11 w-11 items-center justify-center rounded-full bg-accent text-accent-foreground">
                 <Icon className="h-5 w-5" aria-hidden="true" />
               </span>
               <span className="plan-title mt-5 font-heading text-xl font-semibold tracking-tight">{b.name}</span>
               <span className="mt-1 font-mono-data text-xs uppercase tracking-wider text-muted-foreground">{b.days} dager</span>
-              <span className="plan-price mt-5 font-heading text-4xl font-semibold tracking-tight">{formatPrice(b.price)}</span>
+              <span className="pris-tall plan-price mt-5 font-heading text-4xl font-semibold tracking-tight">{formatPrice(b.price)}</span>
               <ul className="mb-8 mt-6 space-y-2.5 text-sm">
                 {BOOST_PERKS[key].map((p) => (
                   <li key={p} className="flex items-start gap-2">
-                    <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#9a7420]" aria-hidden="true" />
+                    <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
                     {p}
                   </li>
                 ))}

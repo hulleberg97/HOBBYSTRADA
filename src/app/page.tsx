@@ -19,6 +19,7 @@ import { KortScene } from "@/components/KortScene";
 import { karusellKort } from "@/lib/karusell";
 import { MobilForside } from "@/components/MobilForside";
 import { EKS_PA_ANNONSEKORT } from "@/lib/eksempel";
+import { FORSIDE_BAKGRUNN } from "@/lib/forside-bakgrunn";
 import { formatPrice } from "@/lib/format";
 import { Eyebrow, btnSecondary } from "@/components/ui";
 import { BOOSTS, BOOST_PERKS } from "@/lib/boosts";
@@ -68,7 +69,7 @@ export default async function Home() {
       {/* Telefon og nettbrett: søk, faner og annonser med en gang. PC: overskrift og annonserad som før. */}
       <MobilForside all={all} />
       {fanList[0] && (
-        <section className={`vis-magasin mag kun-pc flex flex-col justify-between bg-background${PC_TOPP === "scene" && PC_OPPSETT === "delt" ? " mag-delt" : ""}`}>
+        <section className={`vis-magasin mag kun-pc flex flex-col justify-between bg-background${PC_TOPP === "scene" && PC_OPPSETT === "delt" ? " mag-delt" : ""}${FORSIDE_BAKGRUNN === "midnight" ? " forside-midnight" : ""}`}>
           <div className="mag-topp mx-auto grid w-full max-w-[1320px] grid-cols-1 items-center gap-6 px-6 pt-6 sm:px-8 lg:grid-cols-[1fr_1.05fr] lg:gap-4 lg:pt-6">
             <div className="relative z-10">
               <div className="mt-d hidden">
@@ -403,25 +404,25 @@ export default async function Home() {
               <Link
                 key={key}
                 href="/annonseloft"
-                className="boost-card group relative flex flex-col rounded-3xl bg-white p-6 text-slate-950 ring-1 ring-slate-300/70 transition duration-200 hover:-translate-y-1 hover:shadow-[0_18px_40px_-20px_rgb(19_21_27/0.35)] hover:ring-2 hover:ring-[#cfa653] active:translate-y-0 active:scale-[0.99] sm:p-8"
+                className="boost-card group relative flex flex-col rounded-3xl bg-white p-6 text-slate-950 ring-1 ring-slate-300/70 transition duration-200 hover:-translate-y-1 hover:shadow-[0_18px_40px_-20px_rgb(19_21_27/0.35)] hover:ring-2 hover:ring-accent active:translate-y-0 active:scale-[0.99] sm:p-8"
               >
                 <div className="flex items-center justify-between gap-3">
                   <h3 className="text-lg font-semibold tracking-tight">{BOOSTS[key].name}</h3>
                   <span className="rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-800 ring-1 ring-slate-300">{BOOSTS[key].days} dager</span>
                 </div>
                 <p className="mt-6 flex items-baseline gap-1.5">
-                  <span className="font-heading text-5xl font-bold tracking-[-0.05em]">{BOOSTS[key].price}</span>
+                  <span className="pris-tall font-heading text-5xl font-bold tracking-[-0.05em]">{BOOSTS[key].price}</span>
                   <span className="text-sm font-medium text-slate-700">kr</span>
                 </p>
                 <ul className="mt-6 space-y-2.5">
                   {BOOST_PERKS[key].map((perk) => (
                     <li key={perk} className="flex items-start gap-2.5 text-sm text-slate-800">
-                      <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-gold-deep" aria-hidden="true" />
+                      <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
                       {perk}
                     </li>
                   ))}
                 </ul>
-                <span className="mt-auto flex items-center gap-1.5 pt-6 text-sm font-semibold text-[#8a6a24]">
+                <span className="mt-auto flex items-center gap-1.5 pt-6 text-sm font-semibold text-[var(--text-primary)]">
                   Velg
                   <ArrowRightIcon className="h-4 w-4 transition group-hover:translate-x-1" aria-hidden="true" />
                 </span>

@@ -2,6 +2,9 @@ import "server-only";
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 import { COMPANY } from "./company";
 
+/** Tekstfarge: --neutral-900 (#13151B) fra designsystemet. */
+const INK = rgb(19 / 255, 21 / 255, 27 / 255);
+
 export type PdfBlock = { heading?: string; text?: string; items?: string[] };
 
 /** Tegn Helvetica ikke har i WinAnsi, byttes ut så PDF-en ikke feiler. */
@@ -42,7 +45,7 @@ export async function textPdf(title: string, subtitle: string, blocks: PdfBlock[
   const write = (text: string, f: typeof font, size: number, indent = 0, gap = LINE) => {
     for (const line of wrap(text, f, size, W - 2 * M - indent)) {
       ensure(gap);
-      page.drawText(line, { x: M + indent, y: y - size, size, font: f, color: rgb(0.06, 0.1, 0.17) });
+      page.drawText(line, { x: M + indent, y: y - size, size, font: f, color: INK });
       y -= gap;
     }
   };
@@ -62,7 +65,7 @@ export async function textPdf(title: string, subtitle: string, blocks: PdfBlock[
     if (b.items) {
       for (const item of b.items) {
         ensure(LINE);
-        page.drawText("•", { x: M + 4, y: y - SIZE, size: SIZE, font });
+        page.drawText("•", { x: M + 4, y: y - SIZE, size: SIZE, font, color: INK });
         write(item, font, SIZE, 16);
       }
       y -= 6;

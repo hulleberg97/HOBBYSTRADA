@@ -10,7 +10,7 @@ import type { Listing } from "@/lib/types";
 export function BoostSuccess({ plan, until, listing }: { plan: BoostKey; until: string | null; listing: Listing }) {
   return (
     <div className="mx-auto max-w-md rounded-3xl bg-white p-8 text-center ring-1 ring-slate-200 sm:p-10">
-      <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-600 text-white shadow-[0_10px_24px_-10px_rgb(5_150_105/0.9)]">
+      <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-600 text-white shadow-[0_10px_24px_-10px_rgb(4_120_87/0.9)]">
         <CheckIcon className="h-7 w-7" strokeWidth={2.5} aria-hidden="true" />
       </span>
       <h1 className="mt-5 font-heading text-2xl font-bold tracking-[-0.02em] text-slate-950 sm:text-[28px]">Hurra! Annonsen din er løftet!</h1>
