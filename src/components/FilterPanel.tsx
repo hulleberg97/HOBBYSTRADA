@@ -98,7 +98,7 @@ export function FilterPanel({
         aria-label="Filtre"
         aria-hidden={!open}
         inert={!open}
-        className={`fixed inset-x-0 bottom-0 z-50 flex max-h-[88vh] flex-col overflow-hidden rounded-t-3xl bg-white text-slate-900 transition-[transform,visibility] duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none sm:inset-x-auto sm:inset-y-3 sm:right-3 sm:max-h-none sm:w-[440px] sm:rounded-3xl ${open ? "visible translate-y-0 sm:translate-x-0" : "invisible translate-y-full sm:translate-x-[calc(100%+1rem)] sm:translate-y-0"}`}
+        className={`fixed inset-x-0 bottom-0 z-50 flex max-h-[88vh] flex-col overflow-hidden rounded-t-[16px] bg-white text-slate-900 transition-[transform,visibility] duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none sm:inset-x-auto sm:inset-y-3 sm:right-3 sm:max-h-none sm:w-[440px] sm:rounded-[16px] ${open ? "visible translate-y-0 sm:translate-x-0" : "invisible translate-y-full sm:translate-x-[calc(100%+1rem)] sm:translate-y-0"}`}
       >
         <div className="flex items-center justify-between px-5 pb-4 pt-5 sm:px-6">
           <h2 className="font-heading text-[22px] font-bold tracking-[-0.03em] text-primary">Filtre</h2>

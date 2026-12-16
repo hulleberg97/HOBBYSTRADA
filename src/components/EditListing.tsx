@@ -8,7 +8,7 @@ import { CLUBS, LEAGUES, clubOptions } from "@/lib/clubs";
 import { CONDITIONS, conditionLabel } from "@/lib/conditions";
 
 const field =
-  "h-11 w-full rounded-lg border border-border bg-white px-3 text-sm text-foreground outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/15";
+  "h-11 w-full rounded-lg border border-[color:var(--stroke-control)] bg-[color:var(--fill-subtle)] px-3 text-sm text-foreground outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/15";
 const label = "mb-1.5 block font-mono-data text-[11px] uppercase tracking-[0.14em] text-muted-foreground";
 
 const MAX_IMAGES = 6;

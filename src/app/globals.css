@@ -311,8 +311,9 @@ html[data-stil="pro"] body { color: var(--text-primary); }
 html[data-stil="pro"] .font-heading { letter-spacing: -0.02em !important; font-weight: 500; }
 html[data-stil="pro"] .font-mono-data { letter-spacing: 0.04em !important; font-weight: 600; }
 /* Knapper og felt: mindre runde, som på etablerte markedsplasser */
-html[data-stil="pro"] :is(a, button, input, select, form).rounded-full:is(.h-9, .h-10, .h-11, .h-12, .h-14) { border-radius: 10px; }
-html[data-stil="pro"] form.rounded-full { border-radius: 10px; }
+/* Fase 5: knapper og felt har 8 px hjørner (radius-sm). Høyder og bredder er uendret. */
+html[data-stil="pro"] :is(a, button, input, select, form).rounded-full:is(.h-9, .h-10, .h-11, .h-12, .h-14) { border-radius: 8px; }
+html[data-stil="pro"] form.rounded-full { border-radius: 8px; }
 html[data-stil="pro"] .rounded-3xl { border-radius: 14px; }
 html[data-stil="pro"] .rounded-2xl { border-radius: 12px; }
 html[data-stil="pro"] .rounded-xl { border-radius: 8px; }
@@ -332,7 +333,7 @@ html[data-stil="pro"] .hero-bg[data-tekst="5"] .hero-sub { letter-spacing: 0.12e
 :where(html[data-stil="pro"]) :is(.border-slate-300\/60, .border-slate-200, .border-slate-300) { border-color: var(--stroke-default); }
 html[data-stil="pro"] .card-frame { border-radius: 8px; background: var(--neutral-100); --tw-ring-color: transparent; }
 html[data-stil="pro"] [data-featured="true"] .card-frame { --tw-ring-color: #cfa653; --tw-ring-shadow: inset 0 0 0 1.5px #cfa653; }
-html[data-stil="pro"] .card-title { font-size: 14px; font-weight: 400; color: var(--neutral-800); }
+html[data-stil="pro"] .card-title { font-size: 14px; font-weight: 500; color: var(--neutral-800); }
 html[data-stil="pro"] .card-frame img { border-radius: 4px; }
 html[data-stil="pro"] .rounded-3xl { border-radius: 10px; }
 html[data-stil="pro"] .shadow-xl { box-shadow: 0 8px 30px rgb(0 0 0 / 0.08); }
@@ -1179,3 +1180,20 @@ html .kun-mobil .tl.tl-tilpasset .tl-h { font-size: calc(var(--m) * var(--h1)); 
 html[data-stil="pro"] .kun-mobil :is(a, button).rounded-full { border-radius: 999px; }
 /* De aller smaleste telefonene: søkefeltet og knappene på forsiden får litt mindre tekst, så den får plass. Står sist for å vinne over reglene over. */
 @media (max-width: 359px) { .fb-ut { font-size: 13.5px; } .fb-to { gap: 8px; } .fb-to a { gap: 5px; font-size: 13px; } .fb-sok { padding-left: 13px; gap: 8px; } .fb-sok input::placeholder { font-size: 13.5px; } }
+
+/* Fase 5: komponenter (docs/design-system/fase-5-komponenter.md).
+   Felt: 8 px hjørner også inne i <main>, der den generelle regelen gir 12 px til kort. */
+html main :is(input, select, textarea):is(.rounded-md, .rounded-lg, .rounded-xl, .rounded-2xl):not(.hero-fan *) { border-radius: 8px; }
+/* Felt: dempet fylt flate og kontrollkant (stroke-control), blå kant ved fokus. Gjelder ikke runde nedtrekk (filterpiller). */
+html main :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="hidden"]), textarea, select:not(.rounded-full)).border:not(.hero-fan *) { background-color: var(--fill-subtle); border-color: var(--stroke-control); }
+html main :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="hidden"]), textarea, select:not(.rounded-full)).border:not(.hero-fan *):focus { border-color: var(--stroke-focus); }
+/* Knapper med fast høyde og avrundede hjørner: 8 px (kort og flater uten fast høyde beholder 12 px). */
+html main :is(a, button):is(.rounded-md, .rounded-lg, .rounded-xl, .rounded-2xl):is(.h-9, .h-10, .h-11, .h-12, .h-14):not(.hero-fan *) { border-radius: 8px; }
+/* Telefonforsiden holder knapper og faner helt runde; handlingsknappene følger knappereglen (8 px), fanene forblir runde (chips). */
+html[data-stil="pro"] .kun-mobil :is(a, button).rounded-full:is(.bg-primary, .bg-brand):is(.h-9, .h-10, .h-11, .h-12, .h-14) { border-radius: 8px; }
+/* Pris på kort: semibold (price-m) */
+html[data-stil="pro"] .card-pris .font-heading { font-weight: 600; }
+/* Knappene øverst på telefonforsiden */
+.tl-knapper a { border-radius: 8px; }
+/* Merket for betalt plassering i karusellens infolinje */
+.fs-k-loft { border-radius: 4px; }

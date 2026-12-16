@@ -10,7 +10,7 @@ export const btnPrimary =
 export const btnSecondary =
   "inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-white px-5 text-sm font-semibold text-slate-900 ring-1 ring-inset ring-slate-300 transition hover:ring-slate-500 sm:h-12 sm:px-6";
 export const field =
-  "h-12 w-full rounded-xl border border-slate-300 bg-white px-4 text-[15px] text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-brand focus:ring-2 focus:ring-brand/15";
+  "h-12 w-full rounded-lg border border-[color:var(--stroke-control)] bg-[color:var(--fill-subtle)] px-4 text-[15px] text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-brand focus:ring-2 focus:ring-brand/15";
 export const fieldLabel = "mb-1.5 block text-sm font-semibold text-slate-900";
 
 /** Liten grå etikett med strek foran, brukt over overskrifter. */

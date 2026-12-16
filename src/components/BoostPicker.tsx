@@ -130,7 +130,7 @@ export function BoostPicker({ frontpage, demo }: { frontpage: FrontpageAvailabil
                       </span>
                     )}
                     {l.boost && (
-                      <span className="absolute bottom-1.5 left-1.5 rounded-full bg-accent px-1.5 py-0.5 text-[10px] font-semibold text-accent-foreground">
+                      <span className="absolute bottom-1.5 left-1.5 rounded-[4px] bg-accent px-1.5 py-0.5 text-[10px] font-semibold text-accent-foreground">
                         {l.boost}
                       </span>
                     )}
