@@ -25,15 +25,15 @@ Ikke med i mappen:
 
 ## Faser og status
 
-Migreringen følger designerens manual «Hobbystrada — Visual Identity Migration». Manualen har forrang foran `IMPLEMENTATION.md` der de er uenige. Hver fase slutter med rapport og stopp til eieren godkjenner.
+Migreringen følger designerens manual «Hobbystrada — Visual Identity Migration». Manualen har forrang foran `IMPLEMENTATION.md` der de er uenige. Eieren bestemte 16.12.2026: «nei vi skal bygge alt, så skal designeren vurdere». Fasene 3–6 bygges derfor etter hverandre på testgrenen uten stopp mellom dem. Åpne spørsmål avgjøres med anbefalt valg, og hvert valg står i fasenotatet, så designeren kan endre det. Fase 7 (lansering) krever fortsatt «sett live».
 
 | Fase | Innhold | Status |
 |---|---|---|
 | 1 | Teknisk gjennomgang, ingen endringer | Ferdig 16.12.2026. Rapport: https://claude.ai/artifact/JDE6gsg4WhjoWgCENohiKe |
-| 2 | Designpakken inn i prosjektet, før-bilder | Gjort 16.12.2026, venter på godkjenning |
-| 3 | Farger | Ikke startet |
-| 4 | Skrift (Suisse Int'l) | Ikke startet |
-| 5 | Komponenter | Ikke startet |
+| 2 | Designpakken inn i prosjektet, før-bilder | Skript ferdige 16.12.2026; før-bildene tas lokalt |
+| 3 | Farger | Bygget 16.12.2026, se `fase-3-farger.md` |
+| 4 | Skrift (Suisse Int'l) | Bygget 16.12.2026 med reserveskrift på testadressen, se `fase-4-skrift.md` |
+| 5 | Komponenter | Bygget 16.12.2026, se `fase-5-komponenter.md` |
 | 6 | Gjennomgang og regresjonskontroll | Ikke startet |
 | 7 | Lansering til den ekte nettsiden | Ikke startet |
 

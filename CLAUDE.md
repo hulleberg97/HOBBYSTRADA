@@ -50,7 +50,7 @@ Teksten under er designpakkens `CLAUDE.md` (V1.0), uendret.
 
 ### Slik gjelder instruksjonene i dette prosjektet
 
-- **Én fase om gangen.** Migreringen har sju faser. Hver fase slutter med rapport og stopp til eieren godkjenner. Status står i `docs/design-system/LES-MEG.md`.
+- **Faser.** Migreringen har sju faser. Eieren bestemte 16.12.2026 at fasene 3–6 bygges etter hverandre uten stopp, og at designeren vurderer helheten etterpå. Valg som er tatt uten designerens svar, står i fasenotatene. Fase 7 krever «sett live». Status står i `docs/design-system/LES-MEG.md`.
 - **Egen gren.** Alt migreringsarbeid skjer på grenen `testside`, som vises på testadressen. Ingenting flettes til `main` før fase 7 og «sett live» fra eieren.
 - **Én stilkilde.** All stil ligger i `src/app/globals.css` og i Tailwind-klasser. `docs/design-system/tokens.css` er verdireferanse og skal ikke lastes som eget stilark. Fem av navnene i filen (`--radius-xs` til `--radius-xl`) er de samme som Tailwinds egne, med andre verdier.
 - **Globale regler styrer mer enn klassene.** `globals.css` overstyrer farge og radius på mange Tailwind-klasser. Sjekk beregnet stil i nettleser før og etter en endring; ikke stol på klassenavnet.
