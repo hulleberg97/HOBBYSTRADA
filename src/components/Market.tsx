@@ -81,7 +81,7 @@ export function MarketView({ listings, search }: { listings: Listing[]; search: 
     ).filter(([l]) => l),
   ];
   const pagerBtn =
-    "flex h-10 min-w-10 items-center justify-center rounded-lg border border-border bg-white px-3 font-mono-data text-sm transition hover:border-foreground/40 disabled:cursor-not-allowed disabled:opacity-40 data-[current=true]:border-primary data-[current=true]:bg-primary data-[current=true]:text-primary-foreground";
+    "flex h-10 min-w-10 items-center justify-center rounded-lg border border-[var(--stroke-control)] bg-white px-3 font-mono-data text-sm transition hover:border-foreground disabled:cursor-not-allowed disabled:opacity-40 data-[current=true]:border-primary data-[current=true]:bg-primary data-[current=true]:text-primary-foreground";
 
   return (
     <div>
@@ -119,7 +119,7 @@ export function MarketView({ listings, search }: { listings: Listing[]; search: 
                 className: "w-full bg-transparent text-[15px] text-slate-900 placeholder:text-slate-400 focus:outline-none",
               }}
             />
-            <button type="submit" className="h-11 shrink-0 rounded-full bg-brand px-5 text-sm font-semibold text-white transition hover:bg-brand-hover active:bg-brand-pressed">
+            <button type="submit" className="h-11 shrink-0 rounded-full bg-knapp px-5 text-sm font-semibold text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk">
               Søk
             </button>
           </form>

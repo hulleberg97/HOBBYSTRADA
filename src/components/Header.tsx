@@ -192,7 +192,7 @@ export function Header() {
               <FavoriteCount />
             </Link>
             <Link
-              className="selg-topp hidden h-10 items-center whitespace-nowrap rounded-full bg-primary px-5 text-sm font-semibold text-white transition hover:bg-slate-800 sm:flex"
+              className="selg-topp hidden h-10 items-center whitespace-nowrap rounded-full bg-knapp px-5 text-sm font-semibold text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk sm:flex"
               href="/selg"
             >
               Legg ut kort
@@ -274,7 +274,7 @@ export function Header() {
             </Link>
             <Link
               onClick={() => setMenu(false)}
-              className="flex h-12 items-center justify-center rounded-full bg-primary text-sm font-semibold text-white"
+              className="flex h-12 items-center justify-center rounded-full bg-knapp text-sm font-semibold text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk"
               href="/selg"
             >
               Legg ut kort
@@ -282,7 +282,7 @@ export function Header() {
           </div>
           {user && (
             <form action="/auth/logout" method="post" className="pt-2 sm:mt-auto sm:pt-6">
-              <button className="h-12 w-full rounded-full text-sm font-semibold text-slate-700 ring-1 ring-inset ring-slate-300 transition hover:bg-slate-50">Logg ut</button>
+              <button className="h-12 w-full rounded-full text-sm font-semibold text-slate-700 ring-1 ring-inset ring-[var(--stroke-control)] transition hover:bg-slate-50">Logg ut</button>
             </form>
           )}
         </div>

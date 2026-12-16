@@ -10,7 +10,7 @@ export function RyddTestdata({ kontoer }: { kontoer: Konto[] }) {
   const router = useRouter();
   const [msg, setMsg] = useState("");
   const [busy, setBusy] = useState(false);
-  const btn = "rounded-full px-4 py-1.5 text-sm font-semibold ring-1 ring-inset ring-slate-300 hover:bg-slate-50 disabled:opacity-50";
+  const btn = "rounded-full px-4 py-1.5 text-sm font-semibold ring-1 ring-inset ring-[var(--stroke-control)] hover:bg-slate-50 disabled:opacity-50";
 
   async function data() {
     if (!confirm("Slette alle bestillinger, samtaler, varsler, lagrede søk, rapporter, sperringer og bilder fra testingen? Aktive annonser og kontoer beholdes. Dette kan ikke angres.")) return;

@@ -308,7 +308,7 @@ export function Chat({ conversation: c, initial }: { conversation: Conversation;
                       type="button"
                       disabled={deciding !== null}
                       onClick={() => decide(m.id, true)}
-                      className="inline-flex h-9 items-center gap-1.5 rounded-full bg-brand px-4 text-sm font-semibold text-white transition hover:bg-brand-hover active:bg-brand-pressed disabled:opacity-50"
+                      className="inline-flex h-9 items-center gap-1.5 rounded-full bg-knapp px-4 text-sm font-semibold text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk disabled:opacity-50"
                     >
                       <CheckIcon className="h-4 w-4" aria-hidden="true" />
                       Godta budet
@@ -340,7 +340,7 @@ export function Chat({ conversation: c, initial }: { conversation: Conversation;
                 href={payLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-3 inline-flex h-11 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-white transition hover:bg-slate-800"
+                className="mt-3 inline-flex h-11 items-center justify-center gap-2 rounded-full bg-knapp px-6 text-sm font-semibold text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk"
               >
                 Åpne Vipps og betal selgeren
               </a>
@@ -359,7 +359,7 @@ export function Chat({ conversation: c, initial }: { conversation: Conversation;
                     <input value={adresse.sted} onChange={(e) => setAdresse({ ...adresse, sted: e.target.value })} placeholder="Poststed" autoComplete="address-level2" className={`${field} min-w-0 flex-1`} required />
                   </div>
                   <div className="flex gap-2 pt-1">
-                    <button type="submit" disabled={sending} className="inline-flex h-10 flex-1 items-center justify-center rounded-full bg-brand text-sm font-semibold text-white transition hover:bg-brand-hover active:bg-brand-pressed disabled:opacity-50">
+                    <button type="submit" disabled={sending} className="inline-flex h-10 flex-1 items-center justify-center rounded-full bg-knapp text-sm font-semibold text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk disabled:opacity-50">
                       Send adressen
                     </button>
                     <button type="button" onClick={() => setPanel(null)} className="inline-flex h-10 items-center justify-center rounded-full border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50">
@@ -396,7 +396,7 @@ export function Chat({ conversation: c, initial }: { conversation: Conversation;
                 <form onSubmit={sendSporing} className="mt-2 space-y-2 text-left">
                   <input value={sporingNr} onChange={(e) => setSporingNr(e.target.value)} placeholder="Sendingsnummer fra Posten" autoComplete="off" className={`${field} w-full`} required />
                   <div className="flex gap-2 pt-1">
-                    <button type="submit" disabled={sending} className="inline-flex h-10 flex-1 items-center justify-center rounded-full bg-brand text-sm font-semibold text-white transition hover:bg-brand-hover active:bg-brand-pressed disabled:opacity-50">
+                    <button type="submit" disabled={sending} className="inline-flex h-10 flex-1 items-center justify-center rounded-full bg-knapp text-sm font-semibold text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk disabled:opacity-50">
                       Send til kjøperen
                     </button>
                     <button type="button" onClick={() => setPanel(null)} className="inline-flex h-10 items-center justify-center rounded-full border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50">
@@ -506,7 +506,7 @@ export function Chat({ conversation: c, initial }: { conversation: Conversation;
             type="submit"
             disabled={sending || (!text.trim() && !image)}
             aria-label="Send"
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand text-white transition hover:bg-brand-hover active:bg-brand-pressed disabled:opacity-40"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-knapp text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk disabled:opacity-40"
           >
             <SendIcon className="h-4 w-4" aria-hidden="true" />
           </button>

@@ -41,7 +41,7 @@ export function WithdrawBoost({ orderId, days, amount, paidAt }: { orderId: stri
             type="button"
             disabled={state.busy}
             onClick={run}
-            className="mt-3 inline-flex h-11 items-center justify-center rounded-full border-2 border-slate-900 px-6 text-sm font-semibold text-slate-900 transition hover:bg-slate-900 hover:text-white disabled:opacity-50"
+            className="mt-3 inline-flex h-11 items-center justify-center rounded-full px-6 text-sm font-semibold text-slate-900 ring-1 ring-inset ring-[var(--stroke-control)] transition hover:bg-slate-50 disabled:opacity-50"
           >
             {state.busy ? "Sender…" : "Angre avtalen"}
           </button>

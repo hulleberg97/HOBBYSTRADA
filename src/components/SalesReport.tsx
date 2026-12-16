@@ -32,7 +32,7 @@ export function SalesReport({ now }: { now: string }) {
         <span className="text-sm text-slate-600">Annen periode:</span>
         <input type="date" name="fra" value={from} onChange={(e) => setFrom(e.target.value)} className={input} aria-label="Fra" />
         <input type="date" name="til" value={to} onChange={(e) => setTo(e.target.value)} className={input} aria-label="Til" />
-        <button type="submit" className="rounded-full px-4 py-1.5 text-sm font-semibold text-primary ring-1 ring-inset ring-slate-300 hover:bg-slate-50">
+        <button type="submit" className="rounded-full px-4 py-1.5 text-sm font-semibold text-primary ring-1 ring-inset ring-[var(--stroke-control)] hover:bg-slate-50">
           Last ned CSV
         </button>
       </form>

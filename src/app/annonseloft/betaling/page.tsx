@@ -62,7 +62,7 @@ export default async function PaymentPage({ searchParams }: { searchParams: Prom
         <h1 className="mt-5 font-heading text-2xl font-semibold tracking-tight">{c.title}</h1>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{c.text}</p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
-          <Link href="/account" className="inline-flex h-11 items-center rounded-full bg-brand px-5 text-sm font-semibold text-white hover:bg-brand-hover active:bg-brand-pressed">
+          <Link href="/account" className="inline-flex h-11 items-center rounded-full bg-knapp px-5 text-sm font-semibold text-pa-knapp hover:bg-knapp-hover active:bg-knapp-trykk">
             Til Min side
           </Link>
           {result === "cancelled" && (

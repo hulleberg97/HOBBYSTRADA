@@ -330,7 +330,7 @@ export function BildeBeskjaering({ file, aspect = 5 / 7, title = "Beskjær bilde
             type="button"
             onClick={toggleLock}
             aria-pressed={locked}
-            className="inline-flex h-9 shrink-0 items-center rounded-full border border-white/30 px-3 text-xs font-semibold transition aria-pressed:bg-white aria-pressed:text-slate-950"
+            className="uten-valgt-fyll inline-flex h-9 shrink-0 items-center rounded-full px-3 text-xs font-semibold ring-1 ring-inset ring-white/75 transition aria-pressed:bg-white aria-pressed:text-slate-950"
           >
             {locked ? "Kortformat 5:7" : "Fritt utsnitt"}
           </button>
@@ -339,7 +339,7 @@ export function BildeBeskjaering({ file, aspect = 5 / 7, title = "Beskjær bilde
           <button
             type="button"
             onClick={onSkip}
-            className="inline-flex h-12 flex-1 items-center justify-center rounded-full border border-white/30 text-sm font-semibold transition hover:bg-white/10"
+            className="inline-flex h-12 flex-1 items-center justify-center rounded-full text-sm font-semibold ring-1 ring-inset ring-white/75 transition hover:bg-white/10"
           >
             Bruk hele bildet
           </button>
@@ -347,7 +347,7 @@ export function BildeBeskjaering({ file, aspect = 5 / 7, title = "Beskjær bilde
             type="button"
             onClick={finish}
             disabled={!src || busy}
-            className="inline-flex h-12 flex-[1.4] items-center justify-center gap-2 rounded-full bg-white text-sm font-semibold text-slate-950 transition hover:bg-slate-200 disabled:opacity-50"
+            className="knapp-pa-mork inline-flex h-12 flex-[1.4] items-center justify-center gap-2 rounded-full bg-knapp text-sm font-semibold text-pa-knapp shadow-[inset_0_0_0_1.5px_rgb(255_255_255/0.85)] transition hover:bg-knapp-hover active:bg-knapp-trykk disabled:opacity-50"
           >
             <CheckIcon className="h-4 w-4" aria-hidden="true" />
             {busy ? "Lagrer …" : "Bruk utsnittet"}

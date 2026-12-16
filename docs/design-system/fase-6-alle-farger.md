@@ -42,3 +42,18 @@ Eieren ba om at alle gamle farger og skrifttyper byttes til designsystemet før 
 ## Åpent til designeren og eieren
 - Reserveskriften (Arial på Windows) har ikke vekt 500, så Medium vises som Regular uten skriftfilene. Skriftfilene må være på plass før lansering.
 - Infolinjen på telefon kutter settnavnet når «Annonseløft» står ved siden av. Det gjør den også på den ekte siden i dag.
+
+## Knappene (16.12.2026)
+- Eieren valgte designerens mørkere blå **blue-900 (#101754)** for hovedknapper og bunnmenyen, etter utkast med blue-500, 700, 800 og 900.
+- Nye tokens i `globals.css` (`:root`): `--knapp-primar` (blue-900), `--knapp-primar-hover` (blue-800), `--knapp-primar-trykk` (blue-950), `--knapp-pa-primar` (hvit). Tailwind-klasser: `bg-knapp`, `text-pa-knapp`, `hover:bg-knapp-hover`, `active:bg-knapp-trykk`.
+- Sett `--knapp-primar: var(--blue-500)` for designerens standard (#263CFF). Lenker, fokus og valgt tilstand bruker fortsatt `--action-primary` (#263CFF).
+- Hovedknapper: «Legg ut kort» i toppmenyen, «Se alle annonser», «Send melding», «Logg inn for å kontakte», lagre/publiser/betal, «Gå til markedet» m.fl. Bunnmenyen: «Selg» og punktet du står på.
+- På den mørke forsiden har «Se alle annonser» en tydelig hvit kant, og «Legg ut kort» en svakere hvit kontur.
+- Beholdt: Vipps-knappene, logoen, valgte filterknapper (mørke), slettknapper (røde), sekundærknapper (lys grå), ikonknapper og lenker.
+- Rettet underveis: lagret favoritt-hjerte og «vis passord» ble svarte runder på grunn av en global regel; kanten på formatknappen i bildebeskjæringen var for svak.
+- Kartlagt og kontrollert av uavhengige agenter i nettleser (PC og telefon, 14 sider) og i kode.
+
+## Åpent til designeren
+- Blue-900 ligger nær den mørke nøytralfargen (#13151B) som brukes på valgte filterknapper, så de to skilles mest på fargetone.
+- På den mørke forsiden skilles hovedknappen fra konturknappen bare ved kantens styrke.
+- Aktivt punkt i bunnmenyen vises bare med farge (slik det også var før).

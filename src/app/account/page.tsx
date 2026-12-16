@@ -69,7 +69,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
             )}
             <Link
               href="/selg"
-              className={`${listings.length === 0 ? "hidden" : "inline-flex"} h-11 md:hidden items-center gap-2 rounded-full bg-brand px-5 text-sm font-semibold text-white transition hover:bg-brand-hover active:bg-brand-pressed`}
+              className={`${listings.length === 0 ? "hidden" : "inline-flex"} h-11 md:hidden items-center gap-2 rounded-full bg-knapp px-5 text-sm font-semibold text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk`}
             >
               <PlusIcon className="h-4 w-4" aria-hidden="true" />
               Legg ut kort
@@ -104,7 +104,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
                 <p className="mt-1 text-sm text-slate-600">Legg ut det første kortet ditt på et par minutter.</p>
                 <Link
                   href="/selg"
-                  className="mt-6 inline-flex h-11 items-center gap-2 rounded-full bg-brand px-5 text-sm font-semibold text-white transition hover:bg-brand-hover active:bg-brand-pressed"
+                  className="mt-6 inline-flex h-11 items-center gap-2 rounded-full bg-knapp px-5 text-sm font-semibold text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk"
                 >
                   <PlusIcon className="h-4 w-4" aria-hidden="true" />
                   Legg ut kort

@@ -73,7 +73,7 @@ export function Search({ listings }: { listings: Listing[] }) {
                 <XIcon className="h-4 w-4" aria-hidden="true" />
               </button>
             )}
-            <button type="submit" className="h-11 shrink-0 rounded-full bg-brand px-6 text-sm font-semibold text-white transition hover:bg-brand-hover active:bg-brand-pressed">
+            <button type="submit" className="h-11 shrink-0 rounded-full bg-knapp px-6 text-sm font-semibold text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk">
               Søk
             </button>
           </form>

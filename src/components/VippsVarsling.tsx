@@ -26,7 +26,7 @@ export function VippsVarsling({ registered, createdAt }: { registered: boolean; 
         type="button"
         disabled={state.busy}
         onClick={() => run(state.registered ? "DELETE" : "POST")}
-        className={`inline-flex h-9 items-center rounded-full px-4 text-xs font-semibold transition disabled:opacity-50 ${state.registered ? "bg-slate-100 text-slate-800 hover:bg-slate-200" : "bg-primary text-white hover:bg-slate-800"}`}
+        className={`inline-flex h-9 items-center rounded-full px-4 text-xs font-semibold transition disabled:opacity-50 ${state.registered ? "bg-slate-100 text-slate-800 hover:bg-slate-200" : "bg-knapp text-pa-knapp hover:bg-knapp-hover active:bg-knapp-trykk"}`}
       >
         {state.busy ? "Et øyeblikk …" : state.registered ? "Slå av" : "Slå på varsling fra Vipps"}
       </button>

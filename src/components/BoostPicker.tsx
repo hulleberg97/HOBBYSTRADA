@@ -249,7 +249,7 @@ export function BoostPicker({ frontpage, demo }: { frontpage: FrontpageAvailabil
           type="button"
           disabled={!ready || busy}
           onClick={order}
-          className="mt-2 flex h-12 w-full items-center justify-center gap-2 rounded-full bg-brand text-sm font-semibold text-white transition hover:bg-brand-hover active:bg-brand-pressed disabled:cursor-not-allowed disabled:opacity-50"
+          className="mt-2 flex h-12 w-full items-center justify-center gap-2 rounded-full bg-knapp text-sm font-semibold text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk disabled:cursor-not-allowed disabled:opacity-50"
         >
           {busy ? "Et øyeblikk …" : chosen ? `Bestill og betal ${chosen.price} kr med Vipps` : "Bestill og betal med Vipps"}
         </button>

@@ -44,7 +44,7 @@ export function CookieConsent() {
       <button
         type="button"
         onClick={close}
-        className="mt-4 inline-flex h-11 items-center rounded-full bg-primary px-5 text-sm font-semibold text-white transition hover:bg-slate-800"
+        className="mt-4 inline-flex h-11 items-center rounded-full bg-knapp px-5 text-sm font-semibold text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk"
       >
         Lukk
       </button>

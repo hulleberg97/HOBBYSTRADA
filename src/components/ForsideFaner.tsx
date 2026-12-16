@@ -37,7 +37,7 @@ export function ForsideFaner({ faner, kort }: { faner: Fane[]; kort: { id: strin
           ))}
       </div>
       <div className="mt-7 px-4 sm:px-6">
-        <Link href={fane.href} className="flex h-12 items-center justify-center gap-2 rounded-full bg-[#fff] text-sm font-semibold text-slate-950 shadow-[inset_0_0_0_1px_var(--neutral-400)]">
+        <Link href={fane.href} className="flex h-12 items-center justify-center gap-2 rounded-full bg-[#fff] text-sm font-semibold text-slate-950 shadow-[inset_0_0_0_1px_var(--stroke-control)]">
           {fane.alle}
           <ArrowRightIcon className="h-4 w-4" aria-hidden="true" />
         </Link>

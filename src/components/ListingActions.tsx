@@ -55,7 +55,7 @@ export function ListingActions({ id, actions }: { id: string; actions: Action[] 
   };
 
   const tone = {
-    primary: "bg-primary text-white hover:bg-slate-800",
+    primary: "bg-knapp text-pa-knapp hover:bg-knapp-hover active:bg-knapp-trykk",
     danger: "text-destructive ring-1 ring-inset ring-destructive/30 hover:bg-destructive/5",
     default: "bg-slate-100 text-slate-800 hover:bg-slate-200",
   };

@@ -164,7 +164,7 @@ export function ContactCard({ listing: l }: { listing: Listing }) {
               ) : user === null ? (
                 <Link
                   href={loginHref}
-                  className="flex h-12 items-center justify-center gap-2 rounded-full bg-brand px-5 text-sm font-semibold text-white transition hover:bg-brand-hover active:bg-brand-pressed"
+                  className="flex h-12 items-center justify-center gap-2 rounded-full bg-knapp px-5 text-sm font-semibold text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk"
                 >
                   <MessageSquareIcon className="h-4 w-4" aria-hidden="true" />
                   Logg inn for å kontakte selgeren
@@ -175,7 +175,7 @@ export function ContactCard({ listing: l }: { listing: Listing }) {
                   aria-expanded={open}
                   disabled={user === undefined}
                   onClick={() => setOpen(!open)}
-                  className="flex h-12 items-center justify-center gap-2 rounded-full bg-brand px-5 text-sm font-semibold text-white transition hover:bg-brand-hover active:bg-brand-pressed disabled:opacity-60"
+                  className="flex h-12 items-center justify-center gap-2 rounded-full bg-knapp px-5 text-sm font-semibold text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk disabled:opacity-60"
                 >
                   <MessageSquareIcon className="h-4 w-4" aria-hidden="true" />
                   Send melding til selger
@@ -237,7 +237,7 @@ export function ContactCard({ listing: l }: { listing: Listing }) {
                   <button
                     type="submit"
                     disabled={state === "sending"}
-                    className="flex h-11 items-center justify-center gap-2 rounded-full bg-brand text-sm font-semibold text-white transition hover:bg-brand-hover active:bg-brand-pressed disabled:opacity-60"
+                    className="flex h-11 items-center justify-center gap-2 rounded-full bg-knapp text-sm font-semibold text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk disabled:opacity-60"
                   >
                     {state === "sending" ? "Sender …" : mode === "offer" ? "Send bud" : "Send melding"}
                   </button>
@@ -279,7 +279,7 @@ export function ContactCard({ listing: l }: { listing: Listing }) {
             type="button"
             tabIndex={barOpen ? 0 : -1}
             onClick={openForm}
-            className="flex h-11 shrink-0 items-center gap-2 rounded-full bg-brand px-5 text-sm font-semibold tracking-[-0.01em] text-white hover:bg-brand-hover active:bg-brand-pressed"
+            className="flex h-11 shrink-0 items-center gap-2 rounded-full bg-knapp px-5 text-sm font-semibold tracking-[-0.01em] text-pa-knapp hover:bg-knapp-hover active:bg-knapp-trykk"
           >
             <MessageSquareIcon className="h-4 w-4" aria-hidden="true" />
             {user === null ? "Logg inn for å kontakte" : "Send melding"}

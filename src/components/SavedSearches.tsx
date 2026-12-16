@@ -16,7 +16,7 @@ export function SavedSearches({ items }: { items: { id: string; label: string; q
         <p>Søk eller filtrer i markedet og trykk «Varsle meg om nye kort», så får du e-post når et nytt kort passer.</p>
         <Link
           href="/marked"
-          className="mt-5 inline-flex h-11 items-center rounded-full bg-brand px-5 text-sm font-semibold text-white transition hover:bg-brand-hover active:bg-brand-pressed"
+          className="mt-5 inline-flex h-11 items-center rounded-full bg-knapp px-5 text-sm font-semibold text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk"
         >
           Gå til markedet
         </Link>

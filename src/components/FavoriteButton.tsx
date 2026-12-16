@@ -17,7 +17,7 @@ export function FavoriteButton({ slug, title, variant = "card" }: { slug: string
         type="button"
         onClick={click}
         aria-pressed={on}
-        className="tap-sm inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 aria-pressed:text-rose-600"
+        className="uten-valgt-fyll tap-sm inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 aria-pressed:text-rose-600"
       >
         <HeartIcon className={`h-4 w-4 ${on ? "fill-current" : ""}`} aria-hidden="true" />
         {on ? "Lagret" : "Lagre"}
@@ -30,7 +30,7 @@ export function FavoriteButton({ slug, title, variant = "card" }: { slug: string
       onClick={click}
       aria-pressed={on}
       aria-label={on ? `Fjern ${title} fra favoritter` : `Lagre ${title} som favoritt`}
-      className="absolute right-2 top-2.5 z-10 flex h-7 w-7 items-center sm:right-2.5 sm:h-8 sm:w-8 justify-center rounded-full bg-white/90 before:absolute before:-inset-1.5 before:content-[''] text-slate-700 shadow-sm ring-1 ring-slate-200 backdrop-blur transition hover:scale-105 hover:text-rose-600 aria-pressed:text-rose-600 sm:right-3 sm:top-3"
+      className="uten-valgt-fyll absolute right-2 top-2.5 z-10 flex h-7 w-7 items-center sm:right-2.5 sm:h-8 sm:w-8 justify-center rounded-full bg-white/90 before:absolute before:-inset-1.5 before:content-[''] text-slate-700 shadow-sm ring-1 ring-slate-200 backdrop-blur transition hover:scale-105 hover:text-rose-600 aria-pressed:text-rose-600 sm:right-3 sm:top-3"
     >
       <HeartIcon className={`h-4 w-4 ${on ? "fill-current" : ""}`} aria-hidden="true" />
     </button>

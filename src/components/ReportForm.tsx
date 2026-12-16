@@ -94,7 +94,7 @@ export function ReportForm({ slug }: { slug: string }) {
       <button
         type="submit"
         disabled={state === "sending"}
-        className="mt-6 inline-flex h-12 w-full items-center justify-center rounded-full bg-brand px-8 text-sm font-semibold text-white transition hover:bg-brand-hover active:bg-brand-pressed disabled:opacity-60 sm:w-auto"
+        className="mt-6 inline-flex h-12 w-full items-center justify-center rounded-full bg-knapp px-8 text-sm font-semibold text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk disabled:opacity-60 sm:w-auto"
       >
         {state === "sending" ? "Sender …" : "Send rapport"}
       </button>

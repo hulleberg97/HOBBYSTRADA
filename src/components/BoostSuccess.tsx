@@ -31,7 +31,7 @@ export function BoostSuccess({ plan, until, listing }: { plan: BoostKey; until: 
         </div>
       </Link>
       <div className="mt-6 flex flex-wrap justify-center gap-2">
-        <Link href={`/annonse/${listing.slug}`} className="inline-flex h-11 items-center gap-2 rounded-full bg-brand px-5 text-sm font-semibold text-white transition hover:bg-brand-hover active:bg-brand-pressed">
+        <Link href={`/annonse/${listing.slug}`} className="inline-flex h-11 items-center gap-2 rounded-full bg-knapp px-5 text-sm font-semibold text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk">
           Se annonsen
           <ArrowRightIcon className="h-4 w-4" aria-hidden="true" />
         </Link>

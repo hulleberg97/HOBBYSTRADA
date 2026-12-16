@@ -6,7 +6,7 @@ import { ArrowRightIcon } from "lucide-react";
  * lys bakgrunn, blå runde hovedknapper, runde knapper med ramme som andrevalg, og gull bare for betalt plassering.
  */
 export const btnPrimary =
-  "inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-brand px-5 text-sm font-semibold text-white transition hover:bg-brand-hover active:bg-brand-pressed disabled:opacity-50 sm:h-12 sm:px-6";
+  "inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-knapp px-5 text-sm font-semibold text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk disabled:opacity-50 sm:h-12 sm:px-6";
 export const btnSecondary =
   "inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-white px-5 text-sm font-semibold text-slate-900 ring-1 ring-inset ring-slate-300 transition hover:ring-slate-500 sm:h-12 sm:px-6";
 export const field =

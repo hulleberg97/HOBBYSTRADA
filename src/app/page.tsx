@@ -82,7 +82,7 @@ export default async function Home() {
                 <p className="mt-3 text-[13px] font-medium text-slate-600 sm:text-[15px] lg:text-base">Markedsplass for kjøp og salg av fotballkort.</p>
               </div>
               <div className="mag-knapper mt-7 flex flex-wrap gap-2.5">
-                <Link className="inline-flex h-12 items-center gap-2 rounded-full bg-brand px-6 text-sm font-semibold text-white transition hover:bg-brand-hover active:bg-brand-pressed" href="/marked">
+                <Link className="inline-flex h-12 items-center gap-2 rounded-full bg-knapp px-6 text-sm font-semibold text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk" href="/marked">
                   Se alle annonser
                   <ArrowRightIcon className="h-4 w-4" aria-hidden="true" />
                 </Link>
@@ -338,7 +338,7 @@ export default async function Home() {
                 </li>
               </ol>
               <Link
-                className="mt-8 inline-flex h-11 w-max items-center gap-2 rounded-full px-5 text-sm font-semibold transition bg-primary text-white hover:bg-slate-800"
+                className="mt-8 inline-flex h-11 w-max items-center gap-2 rounded-full px-5 text-sm font-semibold transition bg-knapp text-pa-knapp hover:bg-knapp-hover active:bg-knapp-trykk"
                 href="/selg"
               >
                 Legg ut kort
@@ -392,7 +392,7 @@ export default async function Home() {
               </p>
             </div>
             <Link
-              className="inline-flex h-11 items-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-white transition hover:bg-slate-800"
+              className="inline-flex h-11 items-center gap-2 rounded-full bg-knapp px-5 text-sm font-semibold text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk"
               href="/annonseloft"
             >
               Løft annonsen din

@@ -197,7 +197,7 @@ export function FilterPanel({
           >
             Nullstill
           </button>
-          <button type="button" onClick={onClose} className="h-12 flex-1 rounded-full bg-brand text-sm font-semibold text-white transition hover:bg-brand-hover active:bg-brand-pressed">
+          <button type="button" onClick={onClose} className="h-12 flex-1 rounded-full bg-knapp text-sm font-semibold text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk">
             Vis {resultCount} {resultCount === 1 ? "annonse" : "annonser"}
           </button>
         </div>

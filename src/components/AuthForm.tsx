@@ -205,7 +205,7 @@ export function AuthForm({ mode, vipps = false }: { mode: Mode; vipps?: boolean 
                           onClick={() => setShowPw(!showPw)}
                           aria-label={showPw ? "Skjul passordet" : "Vis passordet"}
                           aria-pressed={showPw}
-                          className="absolute right-1.5 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full text-slate-500 transition hover:bg-slate-100 hover:text-slate-900"
+                          className="uten-valgt-fyll absolute right-1.5 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full text-slate-500 transition hover:bg-slate-100 hover:text-slate-900"
                         >
                           {showPw ? (
                             <EyeOffIcon className="h-[18px] w-[18px]" aria-hidden="true" />

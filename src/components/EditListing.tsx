@@ -243,7 +243,7 @@ export function EditListing({ id, price, location, condition, description, image
         <button
           type="submit"
           disabled={busy}
-          className="inline-flex h-10 items-center rounded-full bg-brand px-5 text-sm font-semibold text-white transition hover:bg-brand-hover active:bg-brand-pressed disabled:opacity-50"
+          className="inline-flex h-10 items-center rounded-full bg-knapp px-5 text-sm font-semibold text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk disabled:opacity-50"
         >
           {busy ? "Lagrer …" : "Lagre endringer"}
         </button>

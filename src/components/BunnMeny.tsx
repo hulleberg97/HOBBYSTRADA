@@ -15,7 +15,7 @@ const UnreadBadge = dynamic(() => import("./UnreadBadge").then((m) => m.UnreadBa
  */
 const UTEN = [/^\/annonse\//, /^\/meldinger\/.+/, /^\/auth\//, /^\/annonseloft\/betaling/, /^\/kvittering/, /^\/admin/, /^\/privat/];
 
-const punkt = "relative flex flex-col items-center justify-end gap-0.5 pb-1.5 pt-2 text-[11px] font-semibold text-slate-500 aria-[current=page]:text-primary";
+const punkt = "relative flex flex-col items-center justify-end gap-0.5 pb-1.5 pt-2 text-[11px] font-semibold text-slate-500 aria-[current=page]:text-knapp";
 const ikon = "h-[22px] w-[22px]";
 
 /**
@@ -95,7 +95,7 @@ export function BunnMeny() {
         Søk
       </Link>
       <Link href="/selg" prefetch={false} aria-current={her("/selg")} className={punkt}>
-        <span className="-mt-5 flex h-12 w-12 items-center justify-center rounded-full bg-primary text-white shadow-[0_8px_18px_-8px_rgb(19_21_27/0.7)] ring-4 ring-white">
+        <span className="-mt-5 flex h-12 w-12 items-center justify-center rounded-full bg-knapp text-pa-knapp shadow-[0_8px_18px_-8px_rgb(19_21_27/0.7)] ring-4 ring-white">
           <PlusIcon className="h-6 w-6" strokeWidth={2} aria-hidden="true" />
         </span>
         Selg

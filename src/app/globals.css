@@ -29,6 +29,10 @@ html { font-synthesis-weight: none; }
   --color-brand: var(--action-primary);
   --color-brand-hover: var(--action-primary-hover);
   --color-brand-pressed: var(--action-primary-pressed);
+  --color-knapp: var(--knapp-primar);
+  --color-knapp-hover: var(--knapp-primar-hover);
+  --color-knapp-trykk: var(--knapp-primar-trykk);
+  --color-pa-knapp: var(--knapp-pa-primar);
   --color-brand-subtle: var(--fill-brand-subtle);
   --color-brand-muted: var(--action-selected);
   --color-brand-strong: var(--action-on-selected);
@@ -168,6 +172,11 @@ html { font-synthesis-weight: none; }
   --action-primary-hover: var(--blue-600);
   --action-primary-pressed: var(--blue-700);
   --action-on-primary: #FFFFFF;
+  /* Knapper: eierens valg 16.12.2026 = designerens mørkere blå blue-900. Sett --knapp-primar: var(--blue-500) for designerens standard (#263CFF). Lenker, fokus og valgt tilstand bruker fortsatt --action-primary. */
+  --knapp-primar: var(--blue-900);
+  --knapp-primar-hover: var(--blue-800);
+  --knapp-primar-trykk: var(--blue-950);
+  --knapp-pa-primar: #FFFFFF;
   --action-secondary: var(--neutral-200);
   --action-secondary-hover: var(--neutral-300);
   --action-secondary-pressed: var(--neutral-400);
@@ -397,7 +406,7 @@ html[data-tone="1"] { --background: var(--fill-base); }
 html[data-tone="1"] body { background: var(--background); }
 html[data-tone="1"] header.sticky { background: var(--neutral-900); border-color: var(--neutral-900); }
 html[data-tone="1"] header.sticky img[alt="HOBBYSTRADA"] { content: url("/brand/logo-hvit.svg"); }
-html[data-tone="1"] header.sticky :is(a, button):not(.bg-primary) { color: var(--neutral-100); }
+html[data-tone="1"] header.sticky :is(a, button):not(.bg-primary, .bg-knapp) { color: var(--neutral-100); }
 html[data-tone="1"] header.sticky .bg-slate-100 { background: rgb(255 255 255 / 0.1); }
 html[data-tone="1"] header.sticky a.bg-primary { background: var(--neutral-0); color: var(--neutral-900); }
 html[data-tone="1"] header.sticky input { background: rgb(255 255 255 / 0.08); border-color: rgb(255 255 255 / 0.15); color: #fff; }
@@ -410,7 +419,7 @@ html[data-tone="1"] header.sticky [data-current="true"], html[data-tone="1"] hea
 /* Menylinje: hvit med gull-linje under (fast, data-meny="c" på <html>) */
 html[data-tone][data-meny="c"] header.sticky { background: #fff; border-bottom: 2px solid var(--stroke-default); }
 html[data-tone][data-meny="c"] header.sticky img[alt="HOBBYSTRADA"] { content: url("/brand/logo.svg"); }
-html[data-tone][data-meny="c"] header.sticky :is(a, button):not(.bg-primary) { color: var(--neutral-900); }
+html[data-tone][data-meny="c"] header.sticky :is(a, button):not(.bg-primary, .bg-knapp) { color: var(--neutral-900); }
 html[data-tone][data-meny="c"] header.sticky .bg-slate-100, html[data-tone][data-meny="c"] header.sticky [data-current="true"], html[data-tone][data-meny="c"] header.sticky [aria-expanded="true"] { background: var(--neutral-200); color: var(--neutral-900); }
 html[data-tone][data-meny="c"] header.sticky a.bg-primary { background: var(--neutral-900); color: #fff; }
 html[data-tone][data-meny="c"] header.sticky input { background: var(--neutral-100); border-color: var(--stroke-default); color: var(--neutral-900); }
@@ -431,7 +440,7 @@ html[data-glans] :is(.bg-white, .card-frame):not(select, [aria-current="true"], 
 }
 html[data-glans] .card-frame { background: var(--fill-subtle); }
 html[data-glans] :is(a, button).bg-primary { background: var(--action-neutral); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 6px 16px -8px rgb(19 21 27 / 0.6); }
-html[data-glans] :is(a, button).bg-brand { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 6px 16px -8px rgb(19 21 27 / 0.6); }
+html[data-glans] :is(a, button):is(.bg-brand, .bg-knapp):not(.knapp-pa-mork) { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 6px 16px -8px rgb(19 21 27 / 0.6); }
 html[data-glans] :is(.bg-background, .bg-background\/95) { background: transparent; }
 html[data-glans] [data-featured="true"] .card-frame { box-shadow: inset 0 0 0 1.5px var(--accent), 0 10px 30px -18px color-mix(in srgb, var(--accent) 60%, transparent); }
 html[data-glans] :is(.boost-card[data-highlight="true"], .plan-card[data-popular="true"]) { box-shadow: inset 0 0 0 2px var(--accent), 0 10px 30px -18px color-mix(in srgb, var(--accent) 60%, transparent); }
@@ -641,7 +650,7 @@ html main select.rounded-full { background-color: var(--nb-boble) !important; bo
 html[data-glans] :is(a, button).rounded-full:is(.bg-white, .bg-slate-100, .bg-slate-200):not([aria-current="true"], [aria-current="page"], [aria-pressed="true"], [aria-checked="true"]):hover,
 html main :is(button, a).rounded-full.border:not(.bg-primary):not([aria-pressed="true"]):not([aria-current="true"]):hover,
 html main select.rounded-full:hover { background-color: var(--nb-boble-hover) !important; }
-html main button[aria-pressed="true"].rounded-full { background: var(--neutral-900) !important; color: #fff !important; border-color: var(--neutral-900) !important; box-shadow: none !important; }
+html main button[aria-pressed="true"].rounded-full:not(.uten-valgt-fyll) { background: var(--neutral-900) !important; color: #fff !important; border-color: var(--neutral-900) !important; box-shadow: none !important; }
 html header.sticky a[href="/auth/login"], html header.sticky a[href="/account"] { background: var(--nb-boble) !important; box-shadow: none !important; }
 html[data-glans] span.rounded-full.bg-white, html main span.rounded-full.bg-slate-100 { background: var(--nb-boble); color: var(--text-secondary); }
 /* Flater: hvite med tydeligere, myk skygge, så bokser skilles fra bakgrunnen */
@@ -1112,7 +1121,7 @@ html .kun-mobil .tl .tl-h { isolation: isolate; font-size: calc(var(--u) * 10.2)
 .tl-tekst p { margin-top: calc(var(--u) * 2.4); font-size: calc(var(--p) * 7 + var(--u) * 1.5); font-weight: 500; line-height: 1.5; color: var(--text-secondary); text-wrap: balance; }
 .tl-knapper { display: flex; gap: calc(var(--p) * 10); margin-top: calc(var(--u) * 3.4); }
 .tl-knapper a { display: inline-flex; align-items: center; gap: calc(var(--p) * 8); height: calc(var(--p) * 20 + var(--u) * 3.1); padding-inline: calc(var(--p) * 10 + var(--u) * 1.55); border-radius: 999px; font-size: calc(var(--p) * 6 + var(--u) * 1.05); font-weight: 600; white-space: nowrap; color: var(--neutral-900); box-shadow: inset 0 0 0 max(0.5px, var(--p)) rgb(19 21 27 / 0.3); }
-.tl-knapper a:first-child { background: var(--action-primary); color: #fff; box-shadow: none; }
+.tl-knapper a:first-child { background: var(--knapp-primar); color: var(--knapp-pa-primar); box-shadow: none; }
 .tl-knapper svg { width: 1.15em; height: 1.15em; }
 .tl-scene { min-width: 0; overflow: hidden; padding-bottom: calc(var(--u) * 1.5); -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 95%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 95%, transparent 100%); }
 .tl .fs[data-pc] { --kw: calc(var(--p) * 388.8); max-width: none; margin: 0; padding-bottom: 0; }
@@ -1199,7 +1208,7 @@ html .kun-mobil .tl.tl-tilpasset .tl-h { font-size: calc(var(--m) * var(--h1)); 
 .fb-sok button { flex: none; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: var(--neutral-900); color: #fff; }
 .fb-to { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
 .fb-to a { display: flex; align-items: center; justify-content: center; gap: 8px; height: 46px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px var(--neutral-400); font-size: 14.5px; font-weight: 600; color: var(--neutral-900); white-space: nowrap; }
-.fb-to a:first-child { background: var(--action-primary); box-shadow: none; color: #fff; }
+.fb-to a:first-child { background: var(--knapp-primar); box-shadow: none; color: var(--knapp-pa-primar); }
 /* Ingen uskarphet-effekter her: Safari på iPhone kan la uskarpe rester henge igjen under teksten */
 @keyframes fb-ord { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @keyframes fb-gli { from { transform: translateY(16px); } to { transform: none; } }
@@ -1225,7 +1234,7 @@ html main :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type
 /* Knapper med fast høyde og avrundede hjørner: 8 px (kort og flater uten fast høyde beholder 12 px). */
 html main :is(a, button):is(.rounded-md, .rounded-lg, .rounded-xl, .rounded-2xl):is(.h-9, .h-10, .h-11, .h-12, .h-14):not(.hero-fan *) { border-radius: 8px; }
 /* Telefonforsiden holder knapper og faner helt runde; handlingsknappene følger knappereglen (8 px), fanene forblir runde (chips). */
-html[data-stil="pro"] .kun-mobil :is(a, button).rounded-full:is(.bg-primary, .bg-brand):is(.h-9, .h-10, .h-11, .h-12, .h-14) { border-radius: 8px; }
+html[data-stil="pro"] .kun-mobil :is(a, button).rounded-full:is(.bg-primary, .bg-brand, .bg-knapp):is(.h-9, .h-10, .h-11, .h-12, .h-14) { border-radius: 8px; }
 /* Pris på kort: semibold (price-m) */
 html[data-stil="pro"] .card-pris .font-heading { font-weight: 600; }
 /* Knappene øverst på telefonforsiden */
@@ -1250,8 +1259,8 @@ html[data-glans] body [role="dialog"].bg-white.bg-white { box-shadow: 0 0 0 1px 
 html[data-stil="pro"] .font-heading.pris-tall { font-weight: 600; }
 /* Telefonforsiden: konturknappen får kontrollkant; hovedknappen hover og trykk */
 .tl-knapper a:not(:first-child) { box-shadow: inset 0 0 0 1px var(--stroke-control); }
-.tl-knapper a:first-child:hover { background: var(--action-primary-hover); }
-.tl-knapper a:first-child:active { background: var(--action-primary-pressed); }
+.tl-knapper a:first-child:hover { background: var(--knapp-primar-hover); }
+.tl-knapper a:first-child:active { background: var(--knapp-primar-trykk); }
 
 /* ---- Forsidetoppen: designerens gradient «Midnight» med hvit tekst (bryter: src/lib/forside-bakgrunn.ts) ---- */
 /* Mørkere enn designerens Midnight etter eierens ønske 16.12.2026: blue-950 → blue-900 → blue-800 (alle fra tokens.css). */
@@ -1260,10 +1269,11 @@ html[data-stil="pro"] .font-heading.pris-tall { font-weight: 600; }
 .forside-midnight::before, .forside-midnight::after { display: none !important; }
 .forside-midnight :is(.mt-h, .tl-h), .forside-midnight :is(.mt-h, .tl-h) * { color: var(--text-inverse) !important; -webkit-text-fill-color: var(--text-inverse) !important; background-image: none !important; }
 .forside-midnight :is(.mag-topp p, .tl-tekst p) { color: var(--text-inverse) !important; -webkit-text-fill-color: var(--text-inverse) !important; }
-/* Knapper på mørk flate: hovedknappen nøytral invers (hvit), den andre kontur i hvitt */
-.forside-midnight .mag-knapper a:first-child, .forside-midnight .tl-knapper a:first-child { background: var(--neutral-0) !important; color: var(--neutral-900) !important; box-shadow: none !important; }
-.forside-midnight .mag-knapper a:first-child:hover, .forside-midnight .tl-knapper a:first-child:hover { background: var(--neutral-200) !important; }
-.forside-midnight .mag-knapper a:not(:first-child), .forside-midnight .tl-knapper a:not(:first-child) { background: transparent !important; color: var(--text-inverse) !important; border-color: rgb(255 255 255 / 0.75) !important; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.75) !important; }
+/* Knapper på mørk flate: hovedknappen i knappefargen (eierens valg) med hvit kant så den synes mot gradienten; den andre kontur i hvitt */
+.forside-midnight .mag-knapper a:first-child, .forside-midnight .tl-knapper a:first-child { background: var(--knapp-primar) !important; color: var(--knapp-pa-primar) !important; box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.85) !important; }
+.forside-midnight .mag-knapper a:first-child:hover, .forside-midnight .tl-knapper a:first-child:hover { background: var(--knapp-primar-hover) !important; }
+.forside-midnight .mag-knapper a:first-child:active, .forside-midnight .tl-knapper a:first-child:active { background: var(--knapp-primar-trykk) !important; }
+.forside-midnight .mag-knapper a:not(:first-child), .forside-midnight .tl-knapper a:not(:first-child) { background: transparent !important; color: var(--text-inverse) !important; border-color: rgb(255 255 255 / 0.4) !important; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.4) !important; }
 .forside-midnight .mag-knapper a:not(:first-child):hover, .forside-midnight .tl-knapper a:not(:first-child):hover { background: rgb(255 255 255 / 0.1) !important; }
 .forside-midnight :is(.mag-knapper, .tl-knapper) a svg { color: currentColor !important; }
 /* Kortvifta: navneplate og infolinje i Midnight med hvit tekst */

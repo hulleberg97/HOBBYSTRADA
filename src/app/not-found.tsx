@@ -11,7 +11,7 @@ export default function NotFound() {
       <p className="mx-auto mt-3 max-w-md text-slate-600">Adressen kan være feil, eller annonsen er solgt eller slettet.</p>
       <Link
         href="/marked"
-        className="mt-8 inline-flex h-12 items-center rounded-full bg-brand px-6 text-sm font-semibold text-white transition hover:bg-brand-hover active:bg-brand-pressed"
+        className="mt-8 inline-flex h-12 items-center rounded-full bg-knapp px-6 text-sm font-semibold text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk"
       >
         Gå til markedet
       </Link>

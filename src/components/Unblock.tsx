@@ -15,7 +15,7 @@ export function Unblock({ vippsSub }: { vippsSub: string }) {
     router.refresh();
   }
   return (
-    <button type="button" disabled={busy} onClick={run} className="rounded-full px-3 py-1.5 text-xs font-semibold text-primary ring-1 ring-inset ring-slate-300 hover:bg-slate-50 disabled:opacity-50">
+    <button type="button" disabled={busy} onClick={run} className="rounded-full px-3 py-1.5 text-xs font-semibold text-primary ring-1 ring-inset ring-[var(--stroke-control)] hover:bg-slate-50 disabled:opacity-50">
       {busy ? "Åpner…" : "Åpne kontoen igjen"}
     </button>
   );
