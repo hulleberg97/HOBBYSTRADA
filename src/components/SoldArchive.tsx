@@ -28,7 +28,7 @@ export function SoldArchive({ listings }: { listings: Listing[] }) {
         <form
           role="search"
           onSubmit={(e) => e.preventDefault()}
-          className="mt-6 flex max-w-3xl items-center gap-2 rounded-full border border-slate-300 bg-white p-1.5 pl-5 shadow-sm transition focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/10"
+          className="mt-6 flex max-w-3xl items-center gap-2 rounded-full border border-slate-300 bg-white p-1.5 pl-5 shadow-sm transition focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/10"
         >
           <SearchIcon className="h-5 w-5 shrink-0 text-slate-500" aria-hidden="true" />
           <label htmlFor="sold-search" className="sr-only">

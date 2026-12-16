@@ -32,19 +32,19 @@ export function CookieConsent() {
     <div
       role="dialog"
       aria-label="Informasjonskapsler"
-      className="kake fixed inset-x-3 bottom-3 z-50 mx-auto max-w-lg rounded-3xl bg-white p-5 text-sm text-slate-700 shadow-[0_20px_60px_-20px_rgba(2,6,23,0.45)] ring-1 ring-slate-200 sm:p-6"
+      className="kake fixed inset-x-3 bottom-3 z-50 mx-auto max-w-lg rounded-[16px] bg-white p-5 text-sm text-slate-700 shadow-[0_12px_32px_-12px_rgb(19_21_27/0.28)] ring-1 ring-slate-200 sm:p-6"
     >
       <p className="font-heading text-lg font-bold tracking-[-0.02em] text-primary">Informasjonskapsler</p>
       <p className="mt-1.5 leading-relaxed">
         Vi bruker bare informasjonskapsler og lagring i nettleseren som trengs for at siden skal virke, som innlogging, eller som du selv ber om, som favoritter. Vi bruker ikke sporing, analyse eller annonser, og har derfor ingen innstillinger å velge.{" "}
-        <Link href="/personvern#informasjonskapsler" className="font-medium text-primary underline underline-offset-2">
+        <Link href="/personvern#informasjonskapsler" className="font-medium text-brand underline underline-offset-2">
           Les mer
         </Link>
       </p>
       <button
         type="button"
         onClick={close}
-        className="mt-4 inline-flex h-11 items-center rounded-full bg-primary px-5 text-sm font-semibold text-white transition hover:bg-black"
+        className="mt-4 inline-flex h-11 items-center rounded-full bg-primary px-5 text-sm font-semibold text-white transition hover:bg-slate-800"
       >
         Lukk
       </button>

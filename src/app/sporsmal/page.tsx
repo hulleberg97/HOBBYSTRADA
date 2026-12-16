@@ -110,7 +110,7 @@ export default function FaqPage() {
           <div className="flex flex-col items-start gap-5 rounded-3xl bg-white p-7 ring-1 ring-slate-300/70 sm:flex-row sm:items-center sm:justify-between sm:p-8">
             <div className="flex items-start gap-4">
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary">
-                <MessageCircleIcon className="h-5 w-5 text-accent" strokeWidth={1.75} aria-hidden="true" />
+                <MessageCircleIcon className="h-5 w-5 text-white" strokeWidth={1.75} aria-hidden="true" />
               </span>
               <div>
                 <h2 className="font-heading text-xl font-bold tracking-tight text-slate-950">Fant du ikke svaret?</h2>

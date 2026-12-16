@@ -31,7 +31,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
               <p>{COMPANY.street}</p>
               <p>{COMPANY.postal}</p>
               <p>
-                <a className="text-primary hover:underline" href={`mailto:${COMPANY.email}`}>
+                <a className="text-brand hover:underline" href={`mailto:${COMPANY.email}`}>
                   {COMPANY.email}
                 </a>
               </p>

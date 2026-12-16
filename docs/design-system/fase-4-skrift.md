@@ -1,0 +1,24 @@
+# Fase 4 – skrift (Suisse Intl)
+
+Bygget 16.12.2026 på testgrenen, oppå fase 3. Alle valg under kan designeren endre.
+
+## Hva som er gjort
+
+- **Én skrift overalt:** `--font-primary` fra `tokens.css` («Suisse Intl», «Helvetica Neue», Arial) brukes til brødtekst, overskrifter og tall. Schibsted Grotesk, Sora og Fraunces (Google Fonts) er tatt ut av `layout.tsx`, så nettsiden henter ikke lenger skrift fra Google.
+- **Skriftfilene ligger ikke i repoet.** `@font-face` i `globals.css` peker på `/fonts/suisse/SuisseIntl-{Regular,Medium,Semibold}.woff2`. Mappen `public/fonts/suisse/` står i `.gitignore`. Uten filene (testadressen og bygg fra GitHub) vises reserveskriften. Filene legges inn først når lisensen står på HOBBYSTRADA ULLEBERG og det er bestemt hvor de skal ligge.
+- **Ingen falsk fet:** `font-synthesis-weight: none`. Tailwinds `font-bold`, `font-extrabold` og `font-black` er satt til 600, og alle `font-weight: 700/800/900` i `globals.css` er satt til 600 (Suisse Intl har bare 400, 500 og 600).
+- **Overskrifter:** `.font-heading` har vekt 500 (typeskalaen sier 500 for alle overskrifter).
+- **Forsideoverskriften «Finn ditt neste kort»:** Suisse Intl 500 i stedet for Fraunces 700 kursiv, sporing -0,045 em (display-L). «neste» er ikke lenger kursiv, siden Suisse Intl ikke har kursiv. Den blå streken under ordet er beholdt og festet til ordets egen linjeboks, så den sitter ved grunnlinjen både med Suisse Intl og med reserveskriften.
+- **Magasintittelen** (`.mag-tittel`) og de skjulte variantene som brukte Sora, Jakarta eller Fraunces, bruker nå `--font-primary`.
+
+## Kontrollert lokalt (med skriftfilene)
+
+- Alle tre vektene lastes, ingen feil på siden.
+- PC: overskrift, knapper, vifte og infolinje får plass uten å rulle i 15 vindusstørrelser fra 1024 × 700 til 3840 × 2000.
+- Telefon: navn og sett på navneplaten kuttes ikke på bredder fra 320 til 430. Konstantene for tegnbredde (0,68 og 0,56) er beholdt; de gir fortsatt plass med Suisse Intl.
+- Telefontesten med simulert berøring er bestått (samme ene `target-size`-merknad som før fasen).
+- Uten skriftfilene sitter streken under «neste» fortsatt ved grunnlinjen.
+
+## Ikke gjort her (fase 5)
+
+Vekt på korttitler (medium) og priser (semibold) i rutenettet, knappetekst 500 og størrelser på merker hører til komponentfasen.

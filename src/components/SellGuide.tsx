@@ -41,7 +41,7 @@ export function SellGuide() {
             <h3 className="font-heading text-lg font-semibold tracking-tight text-slate-950">Hva koster det å selge fotballkort?</h3>
             <p className="mt-1.5 text-[15px] leading-relaxed text-slate-700">
               Det er gratis å legge ut kort. Vil du at annonsen skal synes bedre, kan du kjøpe et{" "}
-              <Link href="/annonseloft" className="font-medium text-slate-950 underline underline-offset-2">
+              <Link href="/annonseloft" className="font-medium text-brand underline underline-offset-2">
                 annonseløft
               </Link>
               : {b.top.name} {b.top.price} kr ({b.top.days} dager), {b.featured.name} {b.featured.price} kr ({b.featured.days} dager) eller {b.frontpage.name}{" "}
@@ -52,11 +52,11 @@ export function SellGuide() {
             <h3 className="font-heading text-lg font-semibold tracking-tight text-slate-950">Hva er fotballkortet mitt verdt?</h3>
             <p className="mt-1.5 text-[15px] leading-relaxed text-slate-700">
               Se hva lignende kort ligger ute for i{" "}
-              <Link href="/marked" className="font-medium text-slate-950 underline underline-offset-2">
+              <Link href="/marked" className="font-medium text-brand underline underline-offset-2">
                 markedet
               </Link>
               , og sjekk{" "}
-              <Link href="/solgt" className="font-medium text-slate-950 underline underline-offset-2">
+              <Link href="/solgt" className="font-medium text-brand underline underline-offset-2">
                 prisarkivet
               </Link>{" "}
               for å se hva solgte kort var lagt ut for. Spiller, sett, opplag, autograf og tilstand betyr mest for prisen.
@@ -67,7 +67,7 @@ export function SellGuide() {
             <p className="mt-1.5 text-[15px] leading-relaxed text-slate-700">
               Siden er bare for fotballkort: autografkort, patch og relic, rookies, nummererte kort og vanlige kort, graderte og ugraderte. Du selger som
               privatperson. Flere svar finner du under{" "}
-              <Link href="/sporsmal" className="font-medium text-slate-950 underline underline-offset-2">
+              <Link href="/sporsmal" className="font-medium text-brand underline underline-offset-2">
                 spørsmål og svar
               </Link>
               .

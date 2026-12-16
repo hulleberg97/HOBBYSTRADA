@@ -45,7 +45,7 @@ export function Search({ listings }: { listings: Listing[] }) {
               e.preventDefault();
               go(input);
             }}
-            className="mt-6 flex max-w-3xl items-center gap-2 rounded-full border border-slate-300 bg-white p-1.5 pl-5 shadow-sm transition focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/10"
+            className="mt-6 flex max-w-3xl items-center gap-2 rounded-full border border-slate-300 bg-white p-1.5 pl-5 shadow-sm transition focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/10"
           >
             <SearchIcon className="h-5 w-5 shrink-0 text-slate-500" aria-hidden="true" />
             <label htmlFor="search-input" className="sr-only">
@@ -73,7 +73,7 @@ export function Search({ listings }: { listings: Listing[] }) {
                 <XIcon className="h-4 w-4" aria-hidden="true" />
               </button>
             )}
-            <button type="submit" className="h-11 shrink-0 rounded-full bg-primary px-6 text-sm font-semibold text-white transition hover:bg-black">
+            <button type="submit" className="h-11 shrink-0 rounded-full bg-brand px-6 text-sm font-semibold text-white transition hover:bg-brand-hover active:bg-brand-pressed">
               Søk
             </button>
           </form>
@@ -103,7 +103,7 @@ export function Search({ listings }: { listings: Listing[] }) {
           <p className="text-sm text-slate-600" aria-live="polite">
             <span className="font-semibold text-slate-950">{result.length}</span> {result.length === 1 ? "annonse" : "annonser"}
             {" · "}
-            <Link href="/vilkar#slik-sorteres-annonsene" className="text-xs text-slate-500 underline underline-offset-2 hover:text-slate-800">
+            <Link href="/vilkar#slik-sorteres-annonsene" className="text-xs text-brand underline underline-offset-2 hover:text-brand-hover">
               Slik sorteres annonsene
             </Link>
           </p>

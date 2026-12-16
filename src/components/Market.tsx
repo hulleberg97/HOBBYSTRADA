@@ -102,7 +102,7 @@ export function MarketView({ listings, search }: { listings: Listing[]; search: 
           <form
             role="search"
             onSubmit={submit}
-            className="markt-sok hidden h-14 w-full md:flex items-center gap-2 rounded-full bg-white pl-5 pr-1.5 ring-1 ring-slate-300 transition focus-within:ring-2 focus-within:ring-primary/30 lg:w-[420px]"
+            className="markt-sok hidden h-14 w-full md:flex items-center gap-2 rounded-full bg-white pl-5 pr-1.5 ring-1 ring-slate-300 transition focus-within:ring-2 focus-within:ring-brand/30 lg:w-[420px]"
           >
             <SearchIcon className="h-5 w-5 shrink-0 text-slate-400" aria-hidden="true" />
             <label htmlFor="market-search" className="sr-only">
@@ -119,7 +119,7 @@ export function MarketView({ listings, search }: { listings: Listing[]; search: 
                 className: "w-full bg-transparent text-[15px] text-slate-900 placeholder:text-slate-400 focus:outline-none",
               }}
             />
-            <button type="submit" className="h-11 shrink-0 rounded-full bg-primary px-5 text-sm font-semibold text-white transition hover:bg-primary/90">
+            <button type="submit" className="h-11 shrink-0 rounded-full bg-brand px-5 text-sm font-semibold text-white transition hover:bg-brand-hover active:bg-brand-pressed">
               Søk
             </button>
           </form>
@@ -167,7 +167,7 @@ export function MarketView({ listings, search }: { listings: Listing[]; search: 
                   const [min, max] = PRICES[e.target.value] ?? [null, null];
                   if (e.target.value !== "custom") update({ min, max });
                 }}
-                className="h-10 appearance-none rounded-full border border-slate-200 bg-white pl-4 pr-9 text-sm font-medium text-slate-800 hover:border-slate-400 focus:border-primary focus:outline-none data-[active=true]:border-primary data-[active=true]:text-primary"
+                className="h-10 appearance-none rounded-full border border-slate-200 bg-white pl-4 pr-9 text-sm font-medium text-slate-800 hover:border-slate-400 focus:border-brand focus:outline-none data-[active=true]:border-primary data-[active=true]:text-primary"
               >
                 <option value="">Alle priser</option>
                 <option value="0-500">Under 500 kr</option>
@@ -186,7 +186,7 @@ export function MarketView({ listings, search }: { listings: Listing[]; search: 
                 id="products-sort"
                 value={f.sort}
                 onChange={(e) => update({ sort: e.target.value, page: f.page })}
-                className="h-10 appearance-none rounded-full border border-slate-200 bg-white pl-4 pr-9 text-sm font-medium text-slate-800 hover:border-slate-400 focus:border-primary focus:outline-none"
+                className="h-10 appearance-none rounded-full border border-slate-200 bg-white pl-4 pr-9 text-sm font-medium text-slate-800 hover:border-slate-400 focus:border-brand focus:outline-none"
               >
                 <option value="newest">Nyeste først</option>
                 <option value="price-low">Pris: lav til høy</option>
@@ -195,7 +195,7 @@ export function MarketView({ listings, search }: { listings: Listing[]; search: 
               </select>
               <ChevronDownIcon className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" aria-hidden="true" />
             </div>
-            <Link href="/vilkar#slik-sorteres-annonsene" className="shrink-0 text-xs text-slate-500 underline underline-offset-2 hover:text-slate-800">
+            <Link href="/vilkar#slik-sorteres-annonsene" className="shrink-0 text-xs text-brand underline underline-offset-2 hover:text-brand-hover">
               Slik sorteres annonsene
             </Link>
           </div>

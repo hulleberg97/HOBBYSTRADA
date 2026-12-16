@@ -51,14 +51,14 @@ export function BoostNotice({ items }: { items: Notice[] }) {
   return (
     <div className="mb-8 space-y-2">
       {shown.map((n) => (
-        <div key={n.id} role="status" className="flex items-start gap-3 rounded-2xl bg-accent/15 py-4 pl-5 pr-3 ring-1 ring-inset ring-accent/50">
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent text-accent-foreground">
+        <div key={n.id} role="status" className="flex items-start gap-3 rounded-2xl bg-emerald-50 py-4 pl-5 pr-3 ring-1 ring-inset ring-emerald-200">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white">
             <ZapIcon className="h-4 w-4" aria-hidden="true" />
           </span>
           <div className="min-w-0 flex-1">
             <p className="text-sm font-semibold text-slate-950">Hurra! Annonsen din er løftet!</p>
             <p className="mt-0.5 text-sm text-slate-700">
-              <Link href={`/annonse/${n.slug}`} className="font-medium underline underline-offset-2">
+              <Link href={`/annonse/${n.slug}`} className="font-medium text-brand underline underline-offset-2">
                 {n.title}
               </Link>
               : {n.text}

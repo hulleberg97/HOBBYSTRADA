@@ -275,7 +275,7 @@ export function BildeBeskjaering({ file, aspect = 5 / 7, title = "Beskjær bilde
             <div
               className="pointer-events-none absolute inset-0"
               style={{
-                background: "rgba(2,6,23,0.65)",
+                background: "rgba(19,21,27,0.65)",
                 clipPath: `polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 0, ${frame.x}px ${frame.y}px, ${frame.x}px ${frame.y + frame.h}px, ${frame.x + frame.w}px ${frame.y + frame.h}px, ${frame.x + frame.w}px ${frame.y}px, ${frame.x}px ${frame.y}px)`,
               }}
             />

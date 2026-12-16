@@ -114,14 +114,14 @@ export function AuthForm({ mode, vipps = false }: { mode: Mode; vipps?: boolean 
                 <div className="mb-8">
                   {vippsError && <p className="mb-3 text-sm text-destructive">{vippsError}</p>}
                   <label className="mb-4 flex cursor-pointer items-start gap-3 text-sm text-slate-700">
-                    <input type="checkbox" checked={adult} onChange={(e) => setAdult(e.target.checked)} className="mt-0.5 h-4 w-4 shrink-0 accent-[hsl(var(--primary))]" />
+                    <input type="checkbox" checked={adult} onChange={(e) => setAdult(e.target.checked)} className="mt-0.5 h-4 w-4 shrink-0 accent-brand" />
                     <span>
                       Jeg bekrefter at jeg er minst 18 år og godtar{" "}
-                      <Link href="/vilkar" target="_blank" className="font-medium text-slate-900 underline underline-offset-2">
+                      <Link href="/vilkar" target="_blank" className="font-medium text-brand underline underline-offset-2">
                         vilkårene
                       </Link>
                       . Jeg har lest{" "}
-                      <Link href="/personvern" target="_blank" className="font-medium text-slate-900 underline underline-offset-2">
+                      <Link href="/personvern" target="_blank" className="font-medium text-brand underline underline-offset-2">
                         personvernerklæringen
                       </Link>
                       .
@@ -218,7 +218,7 @@ export function AuthForm({ mode, vipps = false }: { mode: Mode; vipps?: boolean 
                   )}
                   {mode === "login" && (
                     <div className="flex items-center justify-between">
-                      <Link className="ml-auto py-2 text-sm text-primary underline underline-offset-[3px] transition-colors hover:text-black" href="/auth/forgot-password">
+                      <Link className="ml-auto py-2 text-sm text-brand underline underline-offset-[3px] transition-colors hover:text-brand-hover" href="/auth/forgot-password">
                         Glemt passord?
                       </Link>
                     </div>
@@ -226,7 +226,7 @@ export function AuthForm({ mode, vipps = false }: { mode: Mode; vipps?: boolean 
                   {mode === "register" && (
                     <p className="text-xs leading-relaxed text-muted-foreground">
                       Ved å opprette konto godtar du{" "}
-                      <Link href="/vilkar" target="_blank" className="underline underline-offset-2">
+                      <Link href="/vilkar" target="_blank" className="text-brand underline underline-offset-2">
                         vilkårene
                       </Link>
                       . HOBBYSTRADA er en annonseplass og ikke part i handel mellom brukerne.
@@ -243,7 +243,7 @@ export function AuthForm({ mode, vipps = false }: { mode: Mode; vipps?: boolean 
           {mode === "login" && !vippsOnly && (
             <p className="mt-8 text-center text-sm text-muted-foreground">
               Har du ikke konto?{" "}
-              <Link className="font-semibold text-foreground underline underline-offset-4" href="/auth/register">
+              <Link className="font-semibold text-brand underline underline-offset-4" href="/auth/register">
                 Opprett konto
               </Link>
             </p>
@@ -251,14 +251,14 @@ export function AuthForm({ mode, vipps = false }: { mode: Mode; vipps?: boolean 
           {mode === "register" && !vippsOnly && (
             <p className="mt-8 text-center text-sm text-muted-foreground">
               Har du allerede konto?{" "}
-              <Link className="font-semibold text-foreground underline underline-offset-4" href="/auth/login">
+              <Link className="font-semibold text-brand underline underline-offset-4" href="/auth/login">
                 Logg inn
               </Link>
             </p>
           )}
           {mode === "forgot" && (
             <p className="mt-8 text-center text-sm text-muted-foreground">
-              <Link className="font-semibold text-foreground underline underline-offset-4" href="/auth/login">
+              <Link className="font-semibold text-brand underline underline-offset-4" href="/auth/login">
                 Tilbake til innlogging
               </Link>
             </p>

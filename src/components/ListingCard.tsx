@@ -47,10 +47,10 @@ export function ListingCard({
                 loading={eager ? "eager" : "lazy"}
                 fetchPriority={eager ? "high" : "auto"}
                 sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                className="h-full w-full rounded-md bg-slate-200 object-cover shadow-[0_18px_30px_-18px_rgba(15,23,42,0.6)]"
+                className="h-full w-full rounded-md bg-slate-200 object-cover shadow-[0_18px_30px_-18px_rgb(19_21_27/0.6)]"
               />
             ) : (
-              <div className="h-full w-full shadow-[0_18px_30px_-18px_rgba(15,23,42,0.6)]">
+              <div className="h-full w-full shadow-[0_18px_30px_-18px_rgb(19_21_27/0.6)]">
                 <CardArt listing={listing} />
               </div>
             )}
@@ -62,19 +62,19 @@ export function ListingCard({
             {(listing.featured || listing.bumpedAt) && (
               <span
                 title={listing.frontpage ? "Toppannonse" : listing.featured ? "Fremhevet" : "Topp av listen"}
-                className="inline-flex items-center gap-1 rounded-full bg-accent px-1.5 py-1 text-[11px] font-semibold tracking-[-0.01em] text-accent-foreground sm:px-2.5 sm:tracking-normal"
+                className="inline-flex items-center gap-1 rounded-[4px] bg-accent px-1.5 py-1 text-[11px] font-semibold tracking-[-0.01em] text-accent-foreground sm:px-2.5 sm:tracking-normal"
               >
                 {listing.frontpage && <CrownIcon className="h-3 w-3" aria-hidden="true" />}
                 Annonseløft
               </span>
             )}
             {/* Kjøperne ser bare aktive annonser, så bare «Solgt» trenger et merke */}
-            {listing.status === "sold" && <span className="rounded-full bg-slate-700 px-1.5 py-1 text-[11px] font-semibold tracking-[-0.01em] text-white sm:px-2.5 sm:tracking-normal">Solgt</span>}
+            {listing.status === "sold" && <span className="rounded-[4px] bg-slate-700 px-1.5 py-1 text-[11px] font-semibold tracking-[-0.01em] text-white sm:px-2.5 sm:tracking-normal">Solgt</span>}
           </div>
           {market && (
             <span
               title={listing.tag}
-              className="absolute bottom-2.5 right-2.5 z-10 max-w-[calc(100%-1.25rem)] truncate whitespace-nowrap rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-medium text-slate-700 ring-1 ring-slate-200 backdrop-blur sm:bottom-3 sm:right-3"
+              className="absolute bottom-2.5 right-2.5 z-10 max-w-[calc(100%-1.25rem)] truncate whitespace-nowrap rounded-[4px] bg-white/90 px-2.5 py-1 text-[11px] font-medium text-slate-700 ring-1 ring-slate-200 backdrop-blur sm:bottom-3 sm:right-3"
             >
               {shortTag(listing.tag)}
             </span>

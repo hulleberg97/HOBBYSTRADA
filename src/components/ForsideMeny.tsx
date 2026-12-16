@@ -71,7 +71,7 @@ export function ForsideMeny({ row, listings }: { row: ForsideKort[]; listings: F
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Søk i annonser"
-            className="h-9 w-56 rounded-full border border-slate-300 bg-white px-3 text-xs outline-none focus:border-slate-900"
+            className="h-9 w-56 rounded-full border border-slate-300 bg-white px-3 text-xs outline-none focus:border-brand"
           />
         </div>
         <ul className="mt-2 divide-y divide-slate-200 rounded-2xl ring-1 ring-slate-200">
@@ -98,7 +98,7 @@ export function ForsideMeny({ row, listings }: { row: ForsideKort[]; listings: F
           {!shown.length && <li className="px-3 py-3 text-sm text-slate-500">Ingen treff.</li>}
         </ul>
       </div>
-      {error && <p className="text-sm text-red-700">{error}</p>}
+      {error && <p className="text-sm text-destructive">{error}</p>}
     </div>
   );
 }

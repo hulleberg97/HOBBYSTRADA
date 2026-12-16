@@ -27,7 +27,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
       <UtkastLinje />
       <PageHeader eyebrow="Guide" title={g.tittel}>
         <p className="mt-4 text-sm">
-          <Link href="/guider" className="font-semibold text-slate-700 underline underline-offset-2">
+          <Link href="/guider" className="font-semibold text-brand underline underline-offset-2">
             Alle guider
           </Link>
         </p>

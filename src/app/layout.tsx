@@ -1,17 +1,10 @@
 import type { Metadata } from "next";
-import { Fraunces, Schibsted_Grotesk, Sora } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { CookieConsent } from "@/components/CookieConsent";
 import { BunnMeny } from "@/components/BunnMeny";
 import { hiddenFromSearch } from "@/lib/private";
-
-// Brødtekst og overskrifter (Schibsted), den store overskriften på forsiden (Fraunces) og tittelen i magasinvisningen (Sora)
-const schibsted = Schibsted_Grotesk({ variable: "--nf-schibsted", subsets: ["latin"] });
-const tSora = Sora({ variable: "--t-sora", subsets: ["latin"], weight: ["800"] });
-const fFraunces = Fraunces({ variable: "--f-fraunces", subsets: ["latin"], weight: ["700"], style: ["normal", "italic"] });
-const headlineFont = `${tSora.variable} ${fFraunces.variable}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.hobbystrada.no"),
@@ -24,7 +17,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="nb" data-stil="pro" data-tone="1" data-meny="c" data-glans="1" data-linje="s6" data-tittel="2" data-ot="u1" data-vis="magasin" data-stort="ren" data-tittel2="d" data-skrift="fraunces" className={`${schibsted.variable} ${headlineFont}`}>
+    <html lang="nb" data-stil="pro" data-tone="1" data-meny="c" data-glans="1" data-linje="s6" data-tittel="2" data-ot="u1" data-vis="magasin" data-stort="ren" data-tittel2="d" data-skrift="fraunces">
       <body>
         {/* Norske feilmeldinger i skjemaer, uansett språk i nettleseren */}
         <script

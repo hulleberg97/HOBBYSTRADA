@@ -55,7 +55,7 @@ export function ListingActions({ id, actions }: { id: string; actions: Action[] 
   };
 
   const tone = {
-    primary: "bg-primary text-white hover:bg-black",
+    primary: "bg-primary text-white hover:bg-slate-800",
     danger: "text-destructive ring-1 ring-inset ring-destructive/30 hover:bg-destructive/5",
     default: "bg-slate-100 text-slate-800 hover:bg-slate-200",
   };
@@ -89,7 +89,7 @@ export function ListingActions({ id, actions }: { id: string; actions: Action[] 
           </label>
           {asking.ask.warning && (
             <label className="flex items-center gap-2 text-xs text-slate-700">
-              <input type="checkbox" checked={warning} onChange={(e) => setWarning(e.target.checked)} />
+              <input type="checkbox" checked={warning} onChange={(e) => setWarning(e.target.checked)} className="accent-brand" />
               Dette er en advarsel (mindre alvorlig brudd). Setningen «Dette er en advarsel. Gjentatte brudd kan føre til at kontoen stenges.» tas med.
             </label>
           )}
@@ -97,10 +97,10 @@ export function ListingActions({ id, actions }: { id: string; actions: Action[] 
             <div className="flex flex-wrap items-center gap-3 text-xs text-slate-700">
               <span className="font-semibold">Annonsen har aktivt annonseløft:</span>
               <label className="flex items-center gap-1.5">
-                <input type="radio" name={`refund-${id}`} checked={refund === "ja"} onChange={() => setRefund("ja")} /> Refunder ubrukt del
+                <input type="radio" name={`refund-${id}`} checked={refund === "ja"} onChange={() => setRefund("ja")} className="accent-brand" /> Refunder ubrukt del
               </label>
               <label className="flex items-center gap-1.5">
-                <input type="radio" name={`refund-${id}`} checked={refund === "nei"} onChange={() => setRefund("nei")} /> Ingen refusjon (alvorlig eller gjentatt brudd)
+                <input type="radio" name={`refund-${id}`} checked={refund === "nei"} onChange={() => setRefund("nei")} className="accent-brand" /> Ingen refusjon (alvorlig eller gjentatt brudd)
               </label>
             </div>
           )}

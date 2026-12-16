@@ -22,7 +22,7 @@ export function AccountTabs({ active, unread = 0, listings, alerts }: { active: 
               {label}
               {key === "annonser" && listings !== undefined && <span className="text-xs font-medium text-slate-400">{listings}</span>}
               {key === "meldinger" && unread > 0 && (
-                <span className="flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-sky-600 px-1 text-[11px] font-bold text-white">
+                <span className="flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-brand px-1 text-[11px] font-bold text-white">
                   {unread}
                 </span>
               )}

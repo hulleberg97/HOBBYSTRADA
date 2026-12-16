@@ -114,7 +114,7 @@ export function KortKarusell({ kort }: { kort: KarusellKort[] }) {
               </span>
             )}
             {k.loft && (
-              <span title={k.loft} className="mt-1.5 inline-flex items-center gap-1 self-start rounded-full bg-accent px-2 py-1 text-[11px] font-semibold text-accent-foreground">
+              <span title={k.loft} className="mt-1.5 inline-flex items-center gap-1 self-start rounded-[4px] bg-accent px-2 py-1 text-[11px] font-semibold text-accent-foreground">
                 {k.loft === "Toppannonse" && <CrownIcon className="h-3 w-3" aria-hidden="true" />}
                 Annonseløft
               </span>
