@@ -37,7 +37,7 @@ const COLS = [
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-[var(--neutral-900)] text-white">
+    <footer className="border-t border-white/10 [background:var(--bunn-bakgrunn)] text-white">
       <div className="mx-auto max-w-[1320px] px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_2fr]">
           <div>
@@ -63,7 +63,7 @@ export function Footer() {
           <div className="fot-kol columns-2 gap-8 sm:grid sm:grid-cols-3 [&>div]:mb-8 [&>div]:break-inside-avoid sm:[&>div]:mb-0">
             {COLS.map((c) => (
               <div key={c.title}>
-                <p className="text-xs font-medium uppercase tracking-normal text-white/45">{c.title}</p>
+                <p className="text-xs font-medium uppercase tracking-normal text-white/55">{c.title}</p>
                 <ul className="mt-4 space-y-2.5">
                   {c.links.map(([href, label]) => (
                     <li key={href}>
@@ -78,7 +78,7 @@ export function Footer() {
             ))}
           </div>
         </div>
-        <div className="mt-14 flex flex-col gap-4 border-t border-white/10 pt-6 text-xs text-white/50 md:flex-row md:items-center md:justify-between">
+        <div className="mt-14 flex flex-col gap-4 border-t border-white/10 pt-6 text-xs text-white/60 md:flex-row md:items-center md:justify-between">
           <p>© {new Date().getFullYear()} HOBBYSTRADA</p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             {(

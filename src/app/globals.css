@@ -177,6 +177,8 @@ html { font-synthesis-weight: none; }
   --knapp-primar-hover: var(--blue-800);
   --knapp-primar-trykk: var(--blue-950);
   --knapp-pa-primar: #FFFFFF;
+  /* Bunnfeltet (footer): eierens valg 16.12.2026 = samme blå som forsidetoppen (designerens blue-950 → blue-900 → blue-800). Sett var(--neutral-900) for nøytral mørk. */
+  --bunn-bakgrunn: var(--gradient-midnight);
   --action-secondary: var(--neutral-200);
   --action-secondary-hover: var(--neutral-300);
   --action-secondary-pressed: var(--neutral-400);
