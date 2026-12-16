@@ -23,6 +23,8 @@ const STIV_HAND = 14;
 const MYK_START_AUTO = 0.11;
 /** Det samme for pilklikk og trykk på et sidekort, men kortere, så det fortsatt kjennes umiddelbart. Gjelder ikke når raden slippes i fart. */
 const MYK_START_HAND = 0.045;
+/** Telefonforsiden: fjæra er så mye slakkere (se gaTil). 0,78 gir omtrent 0,6 sekund for et pilklikk og 1 sekund når vifta går selv. */
+const ROLIGERE_TELEFON = 0.78;
 /** Et sveip som slippes i fart, bæres videre: så mange sekunder av farten legges til før raden velger kortet den lander på. */
 const BAER_FARTEN = 0.16;
 /**
@@ -51,6 +53,39 @@ const OPPSETT = {
   telefonTett: { steg: 20, steg2: 0, s1: 0.18, s2: 0, d1: 0.16, d2: 0 },
 } as const;
 
+const mykt = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
+/** Telefonforsiden: så langt på vei ut (0–1) ligger kortet som forlater midten øverst, og er helt tonet bort idet det legges bak. */
+const BYTT_VED = 0.6;
+/** Telefonforsiden: kortet som forlater midten står helt tydelig så langt, før det begynner å tones bort. */
+const TONE_FRA = 0.08;
+/**
+ * Telefonforsiden: sidekortene står nesten helt bak kortet i midten, så kortene kan ikke gli forbi hverandre slik de gjør på PC.
+ * Da ville det ene kortet plutselig hoppet foran det andre midt i bevegelsen. I stedet byttes det som i en kortstokk:
+ * kortet som forlater midten mot venstre ligger øverst og tones bort mens det glir ut, og kortet bak vokser frem.
+ * Først når det er helt borte legges det bak, og stripa av det tones inn til venstre. Ingen kort bytter plass i bunken mens de synes.
+ * Kortene to plasser unna står ferdig bak stripene (samme sted, samme størrelse) og kommer frem uten egen bevegelse.
+ */
+function plassTelefon(d: number) {
+  const L = OPPSETT.telefonTett;
+  const a = Math.abs(d);
+  const x = Math.sign(d) * Math.min(a, 1) * L.steg;
+  const skala = 1 - L.s1 * Math.min(a, 1);
+  const u = -d;
+  const paaVeiUt = u > 0 && u < 1;
+  const overst = d === 0 || (paaVeiUt && u < BYTT_VED);
+  let syn = a < 2 ? 1 : 0;
+  if (paaVeiUt) syn = u < BYTT_VED ? 1 - mykt((u - TONE_FRA) / (BYTT_VED - TONE_FRA)) : mykt((u - BYTT_VED) / (1 - BYTT_VED));
+  // Aldri helt null mens kortet er med i byttet: da slipper nettleseren å tegne det på nytt når det tones inn igjen
+  const o = (a < 2 ? Math.max(syn, 0.001) : 0).toFixed(3);
+  return {
+    transform: `translateX(${x.toFixed(2)}%) scale(${skala.toFixed(4)})`,
+    smal: o,
+    bred: o,
+    zIndex: overst ? "30" : d > 0 && d <= 1 ? "24" : a <= 1 ? "16" : a < 2 ? "12" : "8",
+    dim: "0.000",
+  };
+}
+
 /**
  * Hvor et kort står når det er «d» plasser fra midten (d = 0 er kortet som er fremme).
  * Forskyvningen er i prosent av kortets egen bredde, så oppsettet følger kortstørrelsen på alle skjermer.
@@ -58,6 +93,7 @@ const OPPSETT = {
 function plass(d: number, pc = false, tett: boolean | "telefon" = false) {
   const L = pc ? (tett === "telefon" ? OPPSETT.telefonTett : tett ? OPPSETT.pcTett : OPPSETT.pc) : OPPSETT.mobil;
   const a = Math.abs(d);
+  if (pc && tett === "telefon") return plassTelefon(d);
   // Nabokortene står litt inn bak kortet i midten, så hele kortet med rammen synes. Kortene to plasser unna synes bare på brede skjermer.
   const x = Math.sign(d) * (Math.min(a, 1) * L.steg + Math.max(a - 1, 0) * L.steg2);
   const skala = 1 - L.s1 * Math.min(a, 1) - L.s2 * Math.min(Math.max(a - 1, 0), 1);
@@ -126,7 +162,9 @@ export function KortScene({
   // På PC synes to kort på hver side, så der trengs minst seks plasser.
   const minst = pc ? 6 : 4;
   const plasser = n >= minst ? n : n * Math.ceil(minst / Math.max(n, 1));
-  const steg = pc ? OPPSETT.pc.steg : OPPSETT.mobil.steg;
+  // Hvor langt fingeren må dras for å bla ett kort, i prosent av kortets bredde. På telefonforsiden flytter kortene seg lite,
+  // så et kortere drag blar ett kort der.
+  const steg = tett === "telefon" ? 62 : pc ? OPPSETT.pc.steg : OPPSETT.mobil.steg;
   const [aktiv, setAktiv] = useState(0);
   const bane = useRef<HTMLDivElement>(null);
   const el = useRef<(HTMLAnchorElement | null)[]>([]);
@@ -257,8 +295,9 @@ export function KortScene({
   /** Sender raden til kort «mal». Går den allerede, bytter den bare mål og fortsetter med farten den har. */
   const gaTil = (mal: number, w = STIV_HAND, startfart?: number, mykStart = startfart === undefined ? MYK_START_HAND : 0) => {
     maal.current = mal;
-    stiv.current = w;
-    myk.current = mykStart;
+    // Telefonforsiden bytter kort ved å tone over. Det trenger litt lengre tid enn en glidning for å se rolig ut.
+    stiv.current = tett === "telefon" ? w * ROLIGERE_TELEFON : w;
+    myk.current = tett === "telefon" ? mykStart * 1.4 : mykStart;
     // Fra ro starter punktet fjæra følger der raden står. Midt i en bevegelse fortsetter det derfra det er.
     if (!gaar.current) folg.current = pos.current;
     if (startfart !== undefined) fart.current = startfart;
