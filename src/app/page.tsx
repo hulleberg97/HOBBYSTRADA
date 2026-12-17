@@ -1,3 +1,4 @@
+import { Apning } from "@/components/Apning";
 import Link from "next/link";
 import {
   ArrowRightIcon,
@@ -67,6 +68,7 @@ export default async function Home() {
     <div className="bg-background">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteLd).replace(/</g, "\\u003c") }} />
       {/* Telefon og nettbrett: søk, faner og annonser med en gang. PC: overskrift og annonserad som før. */}
+      <Apning />
       <MobilForside all={all} />
       {fanList[0] && (
         <section className={`vis-magasin mag kun-pc flex flex-col justify-between bg-background${PC_TOPP === "scene" && PC_OPPSETT === "delt" ? " mag-delt" : ""}${FORSIDE_KLASSE}`}>
