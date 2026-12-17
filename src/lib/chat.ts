@@ -173,7 +173,7 @@ export async function getConversation(id: string, userId: string, after?: string
     .eq("id", id);
   const conversation = toConversation(row, userId);
   // Kjøperen får Vipps-lenken til selgeren når et bud er godtatt
-  if (role === "buyer" && conversation.acceptedOffer && row.seller_id && !(await isExampleListing(row.listing_slug))) {
+  if (role === "buyer" && conversation.acceptedOffer && row.seller_id && !(await meldingerSperret(row.listing_slug))) {
     const { data: p } = await db.from("profiles").select("phone").eq("id", row.seller_id).maybeSingle();
     conversation.payLink = p?.phone ? vippsPayLink(p.phone) : null;
     conversation.sellerPhoneMissing = !p?.phone;
