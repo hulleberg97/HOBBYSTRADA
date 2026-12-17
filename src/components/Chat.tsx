@@ -452,7 +452,9 @@ export function Chat({ conversation: c, initial }: { conversation: Conversation;
           </div>
         )}
         {offer !== null && (
-          <div className="relative mb-2">
+          <div className="mb-2">
+            {/* Feltet og «kr» har egen ramme, så «kr» midtstilles i feltet og ikke i feltet pluss hjelpeteksten */}
+            <div className="relative">
             <input
               autoFocus
               inputMode="numeric"
@@ -464,6 +466,7 @@ export function Chat({ conversation: c, initial }: { conversation: Conversation;
               className="h-11 w-full rounded-xl border border-slate-200 px-3.5 pr-12 font-mono-data text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/15"
             />
             <span className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 font-mono-data text-xs text-slate-500">kr</span>
+            </div>
             <p className="mt-1.5 text-[11px] leading-relaxed text-slate-500">Budet er et uforpliktende prisforslag. Dere er ikke bundet før du har betalt.</p>
           </div>
         )}
