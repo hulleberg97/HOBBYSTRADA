@@ -1,4 +1,5 @@
 import { LOGO_HVIT_INNHOLD, LOGO_HVIT_VIEWBOX } from "@/lib/logo-hvit";
+import { LOGO_NY, LOGO_NY_STAENDE_HVIT } from "@/lib/logo-ny";
 
 /**
  * BRYTER: true = forsiden åpner med logoen på mørk blå bakgrunn, og to dører som glir til hver sin side.
@@ -25,7 +26,10 @@ const VARER_MS = 2500;
  */
 export function Apning() {
   if (!APNING) return null;
-  const logo = (
+  const logo = LOGO_NY ? (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={LOGO_NY_STAENDE_HVIT} alt="" width={862} height={439} fetchPriority="high" />
+  ) : (
     // Symbolet tegnes fra (0, 0) i dette bildet, så utsnittet her starter på null og har bare logoens bredde og høyde
     <svg viewBox={`0 0 ${LOGO_HVIT_VIEWBOX.split(" ").slice(2).join(" ")}`} role="presentation" focusable="false">
       <use href="#apning-logo" />
@@ -38,6 +42,7 @@ export function Apning() {
           __html: `(function(){try{if(sessionStorage.getItem("hs-apning-av"))return}catch(e){}try{var h=document.documentElement;h.setAttribute("data-apning",${ROLIG_VED_MINDRE_BEVEGELSE}&&matchMedia("(prefers-reduced-motion: reduce)").matches?"ton":"vis");setTimeout(function(){h.removeAttribute("data-apning")},${VARER_MS + 300})}catch(e){}})()`,
         }}
       />
+      {LOGO_NY && <link rel="preload" as="image" href={LOGO_NY_STAENDE_HVIT} fetchPriority="high" />}
       <div className="apning" aria-hidden="true">
         <svg width="0" height="0" className="absolute" focusable="false">
           <symbol id="apning-logo" viewBox={LOGO_HVIT_VIEWBOX} dangerouslySetInnerHTML={{ __html: LOGO_HVIT_INNHOLD }} />

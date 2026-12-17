@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LOGO_NY, LOGO_NY_LIGGENDE_HVIT, LOGO_NY_FORHOLD } from "@/lib/logo-ny";
 import { CookieButton } from "./CookieConsent";
 import { AccountLinks } from "./AccountLinks";
 import { GUIDER_LIVE } from "@/lib/guider";
@@ -42,8 +43,13 @@ export function Footer() {
         <div className="grid gap-12 lg:grid-cols-[1.4fr_2fr]">
           <div>
             <Link className="inline-block" aria-label="HOBBYSTRADA" href="/">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/brand/logo-hvit.svg" alt="HOBBYSTRADA" width={169} height={28} className="h-[28px] w-auto" />
+              {LOGO_NY ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={LOGO_NY_LIGGENDE_HVIT} alt="HOBBYSTRADA" width={Math.round(40 * LOGO_NY_FORHOLD)} height={40} className="h-[40px] w-auto" />
+              ) : (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src="/brand/logo-hvit.svg" alt="HOBBYSTRADA" width={169} height={28} className="h-[28px] w-auto" />
+              )}
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/60">Annonser for fotballkort i Norge. Kjøper og selger gjør avtalen direkte.</p>
             <a

@@ -435,6 +435,9 @@ html[data-tone][data-meny="c"] header.sticky { background: #fff; border-bottom: 
 html[data-tone][data-meny="c"] header.sticky img[alt="HOBBYSTRADA"] { content: url("/brand/logo.svg"); }
 /* Prøven 17.12.2026: logoen i International Blue når bryteren LOGO_BLA i Header.tsx er på (regelen over bytter ellers tilbake til den mørke) */
 html[data-tone][data-meny="c"] header.sticky img[alt="HOBBYSTRADA"][data-logo="bla"] { content: url("/brand/logo-bla.svg"); }
+/* Den nye logoen (src/lib/logo-ny.ts): reglene over skal ikke bytte den ut */
+html[data-tone] header.sticky img[alt="HOBBYSTRADA"][data-logo="ny"] { content: normal; }
+html[data-tone="1"]:not([data-meny="c"]) header.sticky img[alt="HOBBYSTRADA"][data-logo="ny"] { content: url("/brand/ny/logo-liggende-hvit-tekst.svg"); }
 html[data-tone][data-meny="c"] header.sticky :is(a, button):not(.bg-primary, .bg-knapp) { color: var(--neutral-900); }
 html[data-tone][data-meny="c"] header.sticky .bg-slate-100, html[data-tone][data-meny="c"] header.sticky [data-current="true"], html[data-tone][data-meny="c"] header.sticky [aria-expanded="true"] { background: var(--neutral-200); color: var(--neutral-900); }
 html[data-tone][data-meny="c"] header.sticky a.bg-primary { background: var(--neutral-900); color: #fff; }
@@ -688,6 +691,7 @@ html[data-linje="s6"][data-ot="u1"] .tittel-under { -webkit-text-fill-color: var
 @media (max-width: 359px) {
   header.sticky > div { gap: 0.5rem; padding-inline: 0.75rem; }
   header.sticky img[alt="HOBBYSTRADA"] { height: 19px; }
+  header.sticky img[alt="HOBBYSTRADA"][data-logo="ny"] { height: 26px; } /* den nye logoen er høyere og smalere: 26 px gir samme bredde som den gamle på 19 px */
   header.sticky .ml-auto { gap: 0; }
   header.sticky .ml-auto > a, header.sticky .ml-auto > button { width: 2.25rem; height: 2.25rem; }
 }
@@ -1380,7 +1384,7 @@ html[data-glans] .fs .fan-slab { background-color: var(--neutral-100); }
   body:not(:has(.bunnmeny)) header.sticky .hode-ikoner:has(a[aria-label="Varsler"]) { gap: 2px; }
   body:not(:has(.bunnmeny)) header.sticky .hode-ikoner:has(a[aria-label="Varsler"]) > :is(a, button) { width: 36px; }
 }
-@media (max-width: 374px) and (pointer: coarse) { body:not(:has(.bunnmeny)) header.sticky .hode-ikoner:has(a[aria-label="Varsler"]) { margin-left: auto; } body:not(:has(.bunnmeny)) header.sticky:has(a[aria-label="Varsler"]) img { height: 19px; } }
+@media (max-width: 374px) and (pointer: coarse) { body:not(:has(.bunnmeny)) header.sticky .hode-ikoner:has(a[aria-label="Varsler"]) { margin-left: auto; } body:not(:has(.bunnmeny)) header.sticky:has(a[aria-label="Varsler"]) img { height: 19px; } body:not(:has(.bunnmeny)) header.sticky:has(a[aria-label="Varsler"]) img[data-logo="ny"] { height: 26px; } }
 @media (max-width: 359px) and (pointer: coarse) { body:not(:has(.bunnmeny)) header.sticky .hode-logg-vis { width: 40px; height: 40px; padding: 0; justify-content: center; background: none; } body:not(:has(.bunnmeny)) header.sticky .hode-logg-vis .hode-logg-tekst { display: none; } body:not(:has(.bunnmeny)) header.sticky .hode-logg-vis svg { width: 20px; height: 20px; } }
 @media (max-width: 349px) and (pointer: coarse) { body:not(:has(.bunnmeny)) header.sticky .hode-hjerte { display: none; } }
 
@@ -1409,6 +1413,10 @@ html[data-apning] .apning { display: block; position: fixed; inset: 0; z-index: 
 .apning-dor > svg { position: absolute; top: 50%; width: min(80vw, 160vh); height: auto; opacity: 0; transform: translate(-50%, -50%) scale(0.965); animation: apning-logo 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s forwards; }
 .apning-v > svg { left: calc(100% - 1px); }
 .apning-h > svg { left: 0; }
+/* Den nye logoen (src/lib/logo-ny.ts) er stående, med symbolet over navnet */
+.apning-dor > img { position: absolute; top: 50%; width: min(80vw, 150vh); max-width: none; height: auto; opacity: 0; transform: translate(-50%, -50%) scale(0.965); animation: apning-logo 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s forwards; }
+.apning-v > img { left: calc(100% - 1px); }
+.apning-h > img { left: 0; }
 @keyframes apning-logo { to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
 /* Skyggen fra dørene kommer først når de beveger seg, så den ikke legger seg over logoen mens dørene er lukket */
 @keyframes apning-v { to { transform: translateX(-102%); box-shadow: inset -1px 0 0 rgb(255 255 255 / 0.07), 18px 0 60px -10px rgb(11 16 53 / 0.55); } }

@@ -42,3 +42,5 @@ next-env.d.ts
 
 # Lisensierte skriftfiler (Suisse Intl) skal aldri i repoet
 /public/fonts/suisse/
+# Ny logo med navnet tegnet fra Suisse Intl (lisensiert) – legges inn ved opplasting, se src/lib/logo-ny.ts
+/public/brand/ny/

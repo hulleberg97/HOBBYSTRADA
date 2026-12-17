@@ -103,3 +103,14 @@ Eieren ba om å prøve International Blue (blue-500, #263CFF) overalt der blue-9
 - Tilbake til forrige: sett `--hobbystrada-bla` til `var(--blue-950)`, hover og trykk til blue-900 og blue-800, og `LOGO_BLA` til `false`.
 - Andre runde samme dag: eieren ville ha en mørkere blå fra skalaen. `--hobbystrada-bla` er nå blue-700 (#1423B8), med blue-800 og blue-900 for musepeker over og trykk, og `logo-bla.svg` har samme farge. Lenker og fokus beholder blue-500. Kontrollert lokalt: 119 knapper har #1423B8, axe har 0 brudd på ti sider på PC og telefon.
 - Eieren valgte blue-700 (17.12.2026). App-ikonet (`public/brand/app-ikon.svg`, `src/app/icon.png`, `src/app/apple-icon.png`) og faviconet (`src/app/favicon.ico`) er tegnet på nytt med #1423B8 som bakgrunn, i samme størrelser som før. Symbolet og den gule streken er uendret. Delingsbildet (`src/app/opengraph-image.jpg`) er ikke endret. De opprinnelige filene ligger på `main`.
+
+## Ny logo på testadressen (17.12.2026)
+
+Eieren sendte et bilde av en logo (blå flis med to kort som danner en H, gullinje og gullbånd, navnet under eller ved siden av) og ba om den «identisk med 700-blå og Suisse», i vektorkvalitet, og så lagt på testsiden.
+
+- Logoen er tegnet opp som vektor og tilpasset bildet (98–99 % samsvar i formene). Blått er blue-700, gull og krem er beholdt. Navnet er satt i Suisse Intl Semibold og gjort om til former.
+- Bryter: `LOGO_NY` i `src/lib/logo-ny.ts`. Brukes i toppmenyen (liggende), bunnfeltet (liggende, hvitt navn) og åpningen (stående, hvitt navn). `false` gir den gamle logoen tilbake.
+- Logofilene ligger i `public/brand/ny/` og er **ikke i git**: navnet er tegnet med bokstavformene fra den lisensierte Suisse Intl, og prosjektet er offentlig. De legges inn ved opplasting til testadressen, slik skriftfilene.
+- App-ikon, Apple-ikon og favicon (`src/app/icon.png`, `apple-icon.png`, `favicon.ico`) er tegnet på nytt fra det nye app-ikonet. De har ingen bokstaver og ligger i git. Originalene ligger på `main`.
+- På de minste telefonene (under 360 px) er logoen 26 px høy, samme bredde som den gamle.
+- Til designeren: på blå flater (åpningen og bunnfeltet) forsvinner den blå flisen i symbolet mot bakgrunnen, så bare kortene, gullinjen og båndet synes. Navnet er tynnere enn i eierens bilde, fordi Semibold er den kraftigste vekten i pakken. Suisse-lisensen må dekke bruk i logo.

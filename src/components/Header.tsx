@@ -1,5 +1,6 @@
 "use client";
 
+import { LOGO_NY, LOGO_NY_LIGGENDE, LOGO_NY_FORHOLD } from "@/lib/logo-ny";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -116,8 +117,13 @@ export function Header() {
               }
             }}
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={LOGO_BLA ? "/brand/logo-bla.svg" : "/brand/logo.svg"} alt="HOBBYSTRADA" data-logo={LOGO_BLA ? "bla" : undefined} width={169} height={28} fetchPriority="high" className="h-[22px] w-auto sm:h-[28px]" />
+            {LOGO_NY ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={LOGO_NY_LIGGENDE} alt="HOBBYSTRADA" data-logo="ny" width={Math.round(40 * LOGO_NY_FORHOLD)} height={40} fetchPriority="high" className="h-[32px] w-auto sm:h-[40px]" />
+            ) : (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={LOGO_BLA ? "/brand/logo-bla.svg" : "/brand/logo.svg"} alt="HOBBYSTRADA" data-logo={LOGO_BLA ? "bla" : undefined} width={169} height={28} fetchPriority="high" className="h-[22px] w-auto sm:h-[28px]" />
+            )}
           </Link>
           <nav className="ml-auto hidden items-center gap-1 xl:flex" aria-label="Hovedmeny">
             <Link
