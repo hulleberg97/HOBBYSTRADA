@@ -184,7 +184,8 @@ export function Chat({ conversation: c, initial }: { conversation: Conversation;
 
   const send = async (e?: React.FormEvent) => {
     e?.preventDefault();
-    const body = text.trim();
+    // Et bud kan sendes uten egen tekst. Da får meldingen en kort standardtekst, siden serveren krever en melding.
+    const body = text.trim() || (offer && !image ? `Jeg byr ${formatPrice(Number(offer))}.` : "");
     if ((!body && !image) || sending) return;
     setSending(true);
     setError("");
@@ -498,13 +499,13 @@ export function Chat({ conversation: c, initial }: { conversation: Conversation;
             }}
             rows={1}
             maxLength={2000}
-            placeholder={image ? "Skriv noe til bildet (valgfritt)" : "Skriv en melding"}
+            placeholder={image ? "Skriv noe til bildet (valgfritt)" : offer !== null ? "Skriv noe til budet (valgfritt)" : "Skriv en melding"}
             aria-label="Melding"
             className="max-h-40 min-h-11 flex-1 resize-none rounded-2xl border border-slate-200 px-4 py-2.5 text-[15px] outline-none [field-sizing:content] focus:border-brand focus:ring-2 focus:ring-brand/15"
           />
           <button
             type="submit"
-            disabled={sending || (!text.trim() && !image)}
+            disabled={sending || (!text.trim() && !image && !offer)}
             aria-label="Send"
             className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-knapp text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk disabled:opacity-40"
           >
