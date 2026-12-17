@@ -6,6 +6,12 @@ import { LOGO_HVIT_INNHOLD, LOGO_HVIT_VIEWBOX } from "@/lib/logo-hvit";
  */
 export const APNING = true as boolean;
 
+/**
+ * BRYTER: false = dørene åpner seg likt hos alle, også når maskinen har «mindre bevegelse» slått på (eierens valg 17.12.2026,
+ * samme valg som for kortvifta 14.12.2026). true = med «mindre bevegelse» tones åpningen bare bort, uten at dørene beveger seg.
+ */
+const ROLIG_VED_MINDRE_BEVEGELSE = false as boolean;
+
 /** Så lenge varer åpningen (millisekunder). Må passe med tidene i globals.css (.apning). */
 const VARER_MS = 2500;
 
@@ -15,7 +21,7 @@ const VARER_MS = 2500;
  * blar tilbake til forsiden inne på nettsiden. Alt er skjult til det lille skriptet under slår det på, så besøkende uten
  * JavaScript og søkemotorer ser siden med en gang. Selve bevegelsen er ren CSS. Testskript slår den av med
  * sessionStorage "hs-apning-av".
- * Med «mindre bevegelse» slått på tones åpningen bort uten at dørene beveger seg.
+ * Bryteren ROLIG_VED_MINDRE_BEVEGELSE over styrer hva som skjer når maskinen har «mindre bevegelse» slått på.
  */
 export function Apning() {
   if (!APNING) return null;
@@ -29,7 +35,7 @@ export function Apning() {
     <>
       <script
         dangerouslySetInnerHTML={{
-          __html: `(function(){try{if(sessionStorage.getItem("hs-apning-av"))return}catch(e){}try{var h=document.documentElement;h.setAttribute("data-apning","vis");setTimeout(function(){h.removeAttribute("data-apning")},${VARER_MS + 300})}catch(e){}})()`,
+          __html: `(function(){try{if(sessionStorage.getItem("hs-apning-av"))return}catch(e){}try{var h=document.documentElement;h.setAttribute("data-apning",${ROLIG_VED_MINDRE_BEVEGELSE}&&matchMedia("(prefers-reduced-motion: reduce)").matches?"ton":"vis");setTimeout(function(){h.removeAttribute("data-apning")},${VARER_MS + 300})}catch(e){}})()`,
         }}
       />
       <div className="apning" aria-hidden="true">
