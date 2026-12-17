@@ -10,6 +10,7 @@ import { FavoriteButton } from "./FavoriteButton";
 import { VerifiedBadge, VippsButton } from "./VerifiedBadge";
 import { useUser } from "./useUser";
 import type { Listing } from "@/lib/types";
+import { EKS_MELDINGER } from "@/lib/eksempel";
 
 const input =
   "w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm outline-none transition placeholder:text-muted-foreground focus:border-brand focus:ring-2 focus:ring-brand/15";
@@ -140,7 +141,7 @@ export function ContactCard({ listing: l }: { listing: Listing }) {
           </div>
         </div>
         )}
-        {l.status === "active" && l.isExample && (
+        {l.status === "active" && l.isExample && !EKS_MELDINGER && (
           <div className="mt-5">
             <p
               aria-disabled="true"
@@ -150,7 +151,7 @@ export function ContactCard({ listing: l }: { listing: Listing }) {
             </p>
           </div>
         )}
-        {l.status === "active" && !l.isExample && (
+        {l.status === "active" && (!l.isExample || EKS_MELDINGER) && (
           <div className="mt-5">
             <div className="grid gap-2.5">
               {own ? (
@@ -265,7 +266,7 @@ export function ContactCard({ listing: l }: { listing: Listing }) {
           </Link>
         </div>
       </div>
-      {l.status === "active" && !own && !l.isExample && (
+      {l.status === "active" && !own && (!l.isExample || EKS_MELDINGER) && (
         <div
           data-open={barOpen ? "true" : undefined}
           aria-hidden={!barOpen}

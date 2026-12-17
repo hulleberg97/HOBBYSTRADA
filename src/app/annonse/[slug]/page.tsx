@@ -20,6 +20,7 @@ import { ListingCard } from "@/components/ListingCard";
 import { getListing, getListings, getSoldListings } from "@/lib/listings";
 import { formatPrice } from "@/lib/format";
 import type { Listing } from "@/lib/types";
+import { EKS_MELDINGER } from "@/lib/eksempel";
 
 export const revalidate = 60;
 
@@ -192,7 +193,7 @@ export default async function ListingPage({ params }: Props) {
               <div>
                 <ContactCard listing={l} />
                 {l.status === "active" && <TellVisning slug={l.slug} />}
-                {l.isExample ? (
+                {l.isExample && !EKS_MELDINGER ? (
                   <div className="mt-4 rounded-3xl bg-slate-900 p-5 text-white ring-1 ring-inset ring-slate-900">
                     <p className="text-sm font-semibold">Dette er en eksempelannonse</p>
                     <p className="mt-1.5 text-sm leading-relaxed text-white/80">

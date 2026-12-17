@@ -3,6 +3,7 @@ import { adminClient } from "./supabase-admin";
 import { brandedEmail, kr, sendEmail } from "./email";
 import { addNotification } from "./notifications";
 import { vippsPayLink } from "./vipps-betaling";
+import { EKS_MELDINGER } from "@/lib/eksempel";
 
 export type Conversation = {
   id: string;
@@ -136,6 +137,9 @@ async function isExampleListing(slug: string) {
   return Boolean(data?.owner_listing);
 }
 
+/** Er meldinger og bud sperret for annonsen? På testadressen kan sperren være slått av (EKS_MELDINGER). */
+const meldingerSperret = async (slug: string) => !EKS_MELDINGER && (await isExampleListing(slug));
+
 async function getRow(id: string, userId: string) {
   const db = adminClient();
   if (!db || !/^[0-9a-f-]{36}$/.test(id)) return null;
@@ -193,7 +197,7 @@ export async function openConversation(input: {
 }) {
   const db = adminClient();
   if (!db) return null;
-  if (await isExampleListing(input.listing.slug)) return null;
+  if (await meldingerSperret(input.listing.slug)) return null;
   const { data: existing } = await db.from("conversations").select("id").eq("listing_slug", input.listing.slug).eq("buyer_id", input.buyer.id).maybeSingle();
   if (existing) return existing.id as string;
   const { data, error } = await db
@@ -221,7 +225,7 @@ export async function addMessage(id: string, userId: string, body: string, offer
   const db = adminClient();
   const row = await getRow(id, userId);
   if (!db || !row) return null;
-  if (await isExampleListing(row.listing_slug)) return null;
+  if (await meldingerSperret(row.listing_slug)) return null;
   const imagePath = image ? await uploadChatImage(id, image) : null;
   if (image && !imagePath) return null;
   const { data, error } = await db
@@ -290,7 +294,7 @@ export async function decideOffer(conversationId: string, messageId: string, use
   const row = await getRow(conversationId, userId);
   if (!db || !row) return { error: "Fant ikke samtalen." };
   if (row.seller_id !== userId) return { error: "Bare selgeren kan svare på bud." };
-  if (await isExampleListing(row.listing_slug)) return { error: "Dette er en eksempelannonse. Kortet er ikke til salgs." };
+  if (await meldingerSperret(row.listing_slug)) return { error: "Dette er en eksempelannonse. Kortet er ikke til salgs." };
   const { data: m } = await db.from("chat_messages").select("id, sender_id, offer, offer_status").eq("id", messageId).eq("conversation_id", conversationId).maybeSingle();
   if (!m || !m.offer || m.sender_id !== row.buyer_id) return { error: "Fant ikke budet." };
   if (m.offer_status) return { error: "Budet er allerede besvart." };
