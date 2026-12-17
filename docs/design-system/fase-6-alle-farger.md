@@ -114,3 +114,8 @@ Eieren sendte et bilde av en logo (blå flis med to kort som danner en H, gullin
 - App-ikon, Apple-ikon og favicon (`src/app/icon.png`, `apple-icon.png`, `favicon.ico`) er tegnet på nytt fra det nye app-ikonet. De har ingen bokstaver og ligger i git. Originalene ligger på `main`.
 - På de minste telefonene (under 360 px) er logoen 26 px høy, samme bredde som den gamle.
 - Til designeren: på blå flater (åpningen og bunnfeltet) forsvinner den blå flisen i symbolet mot bakgrunnen, så bare kortene, gullinjen og båndet synes. Navnet er tynnere enn i eierens bilde, fordi Semibold er den kraftigste vekten i pakken. Suisse-lisensen må dekke bruk i logo.
+
+### Tilbake til blue-950 (17.12.2026)
+
+Eieren ville tilbake til den mørkeste blå. `--hobbystrada-bla` er nå blue-950 (#0B1035), med blue-900 og blue-800 for musepeker over og trykk. Logofilene i `public/brand/ny/`, app-ikon, Apple-ikon og favicon er tegnet på nytt i samme farge.
+Navneplaten på kortene i vifta har fått den nye logoens symbol (`public/brand/symbol-ny.svg`, uten bokstaver) i stedet for den gamle H-en, bak samme bryter (`LOGO_NY`). Symbolet tegnes som bakgrunn fordi reglene for kortbildene ellers strekker et `<img>` over hele holderen.

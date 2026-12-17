@@ -178,10 +178,12 @@ html { font-synthesis-weight: none; }
      Tilbake til forrige: sett de tre linjene under til blue-950, blue-900 og blue-800, og LOGO_BLA i Header.tsx til false. */
   /* 17.12.2026, andre runde: eieren ville ha en mørkere blå fra skalaen enn blue-500. Nå blue-700 (#1423B8), med blue-800 og
      blue-900 for musepeker over og trykk. Fargen i public/brand/logo-bla.svg må være den samme som her. */
-  --hobbystrada-bla: var(--blue-700);
+  /* 17.12.2026, tredje runde: eieren ville tilbake til den mørkeste blå, blue-950 (#0B1035). Musepeker over og trykk blir
+     lysere (blue-900 og blue-800), som før. Logoen i public/brand/ny/ og ikonene er tegnet i samme farge. */
+  --hobbystrada-bla: var(--blue-950);
   --knapp-primar: var(--hobbystrada-bla);
-  --knapp-primar-hover: var(--blue-800);
-  --knapp-primar-trykk: var(--blue-900);
+  --knapp-primar-hover: var(--blue-900);
+  --knapp-primar-trykk: var(--blue-800);
   --knapp-pa-primar: #FFFFFF;
   /* Bunnfeltet (footer): eierens valg 16.12.2026 = samme blå som forsidetoppen (designerens blue-950, jevn). Sett var(--neutral-900) for nøytral mørk. */
   --bunn-bakgrunn: var(--flate-midnight);

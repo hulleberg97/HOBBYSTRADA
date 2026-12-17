@@ -7,6 +7,7 @@ import { ArrowRightIcon, CrownIcon } from "lucide-react";
 import { CardArt } from "./CardArt";
 import { ExampleBadge } from "./ExampleBadge";
 import { formatPrice } from "@/lib/format";
+import { LOGO_NY } from "@/lib/logo-ny";
 import type { Listing } from "@/lib/types";
 
 const SPEED = 0.17; // kort per sekund: ett nytt kort i midten omtrent hvert 6. sekund
@@ -121,7 +122,13 @@ export function Slab({
       className="fan-slab relative w-full rounded-[12px] border border-white/60 bg-[var(--neutral-100)] p-[5%] shadow-[0_30px_60px_-25px_rgb(19_21_27/0.8)] data-[top=true]:border-accent data-[top=true]:ring-2 data-[top=true]:ring-accent/70"
     >
       <div className="fan-navneplate flex items-center gap-[6%] rounded-[6px] bg-[var(--neutral-900)] px-[6%] py-[5%] ring-1 ring-inset ring-[rgb(159_165_186/0.7)]">
-        <Mark className="h-[20px] w-auto shrink-0 sm:h-[26px]" cards="#f7f3ea" bar="#cfa653" />
+        {LOGO_NY ? (
+          // Den nye logoens symbol (src/lib/logo-ny.ts). Har ingen bokstaver, så filen ligger i git. Tegnes som bakgrunn,
+          // ikke <img>, fordi reglene for kortbildene i vifta ellers strekker det over hele holderen.
+          <span aria-hidden="true" className="block h-[22px] shrink-0 bg-[url('/brand/symbol-ny.svg')] bg-contain bg-center bg-no-repeat [aspect-ratio:575/661] sm:h-[28px]" />
+        ) : (
+          <Mark className="h-[20px] w-auto shrink-0 sm:h-[26px]" cards="#f7f3ea" bar="#cfa653" />
+        )}
         <div className="min-w-0">
           <p style={{ "--tegn": (l.player ?? "").length || 16 } as React.CSSProperties} className="truncate text-[9px] font-extrabold uppercase leading-tight text-white sm:text-[11px]">{l.player}</p>
           <p style={{ "--tegn": (l.set ?? "").length || 20 } as React.CSSProperties} className="fan-navneplate-sett truncate text-[8px] font-semibold leading-tight text-[var(--neutral-400)] sm:text-[10px]">{l.set}</p>
