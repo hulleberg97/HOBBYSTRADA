@@ -101,3 +101,4 @@ Eieren ba om å prøve International Blue (blue-500, #263CFF) overalt der blue-9
 - Ikke endret: app-ikonet og faviconet (PNG-filer), delingsbildet, «Annonseløft»-merket (nøytral mørk), Vipps-fargene og kortbildene.
 - Kontrollert lokalt: 119 fylte knapper på 18 sider har #263CFF, ingen rester av #0B1035 på ti sider, og axe har 0 brudd på ti sider på PC og telefon.
 - Tilbake til forrige: sett `--hobbystrada-bla` til `var(--blue-950)`, hover og trykk til blue-900 og blue-800, og `LOGO_BLA` til `false`.
+- Andre runde samme dag: eieren ville ha en mørkere blå fra skalaen. `--hobbystrada-bla` er nå blue-700 (#1423B8), med blue-800 og blue-900 for musepeker over og trykk, og `logo-bla.svg` har samme farge. Lenker og fokus beholder blue-500. Kontrollert lokalt: 119 knapper har #1423B8, axe har 0 brudd på ti sider på PC og telefon.
