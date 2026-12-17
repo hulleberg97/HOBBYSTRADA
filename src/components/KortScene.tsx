@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { startTransition, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeftIcon, ArrowRightIcon, BadgeCheckIcon, CrownIcon, MapPinIcon, PenLineIcon, ShirtIcon, StarIcon } from "lucide-react";
 import { ExampleBadge } from "./ExampleBadge";
 import { Slab } from "./HeroFan";
@@ -88,6 +88,20 @@ function plassTelefon(d: number) {
   };
 }
 
+/** Hvor langt fra midten et kort står (0–1 av «steg») på vei mellom midten og nabokortets plass. Se bane() under. */
+const BANE_MIDTVEIS = 0.72;
+/**
+ * Banen fra midten til nabokortets plass. Kortet glir raskt ut fra midten og roligere inn mot nabokortets plass, i stedet for
+ * jevnt. Midtveis (a = 0,5) står de to kortene som bytter plass da helt ved siden av hverandre, uten å overlappe, og det er da
+ * de bytter rekkefølge (se zIndex i plass()). Før lå de oppå hverandre i byttet, og kortet som kom inn hoppet foran det andre
+ * (eieren 17.12.2026: «hakker litt i overgangene»). Kurven er en jevn kubisk kurve: farten i enden er lik farten videre ut
+ * (steg2), så det ikke blir rykk der heller. Hvileplassene er uendret.
+ */
+function bane(a: number, r: number) {
+  const m0 = 8 * (BANE_MIDTVEIS - 0.5) + r;
+  return (a * a * a - 2 * a * a + a) * m0 + (-2 * a * a * a + 3 * a * a) + (a * a * a - a * a) * r;
+}
+
 /**
  * Hvor et kort står når det er «d» plasser fra midten (d = 0 er kortet som er fremme).
  * Forskyvningen er i prosent av kortets egen bredde, så oppsettet følger kortstørrelsen på alle skjermer.
@@ -97,7 +111,7 @@ function plass(d: number, pc = false, tett: boolean | "telefon" | "tre" = false)
   const a = Math.abs(d);
   if (pc && tett === "telefon") return plassTelefon(d);
   // Nabokortene står litt inn bak kortet i midten, så hele kortet med rammen synes. Kortene to plasser unna synes bare på brede skjermer.
-  const x = Math.sign(d) * (Math.min(a, 1) * L.steg + Math.max(a - 1, 0) * L.steg2);
+  const x = Math.sign(d) * (bane(Math.min(a, 1), L.steg2 / L.steg) * L.steg + Math.max(a - 1, 0) * L.steg2);
   const skala = 1 - L.s1 * Math.min(a, 1) - L.s2 * Math.min(Math.max(a - 1, 0), 1);
   // På telefon tones kortene ut etter nabokortet. På brede skjermer (se .fs-kort i globals.css) synes også kortene to plasser unna.
   // På PC er to kort på hver side helt synlige, og kortet tones bort på vei ut til den tredje plassen.
@@ -106,7 +120,8 @@ function plass(d: number, pc = false, tett: boolean | "telefon" | "tre" = false)
     transform: `translateX(${x.toFixed(2)}%) scale(${skala.toFixed(4)})`,
     smal: (a <= 1 ? 1 : Math.max(0, 2 - a)).toFixed(3),
     bred: tett === "tre" ? (a <= 1 ? 1 : Math.max(0, 2 - a)).toFixed(3) : bred.toFixed(3),
-    zIndex: String(Math.round(20 - a * 4)),
+    // Rekkefølgen bytter bare midtveis mellom to plasser, der kortene står ved siden av hverandre (se bane()).
+    zIndex: a < 0.5 ? "20" : a < 1.5 ? "16" : a < 2.5 ? "12" : "8",
     dim: (L.d1 * Math.min(a, 1) + L.d2 * Math.min(Math.max(a - 1, 0), 1)).toFixed(3),
   };
 }
@@ -176,6 +191,8 @@ export function KortScene({
   const igjen = useRef(0);
   const tone = useRef(0);
   const dim = useRef<(HTMLSpanElement | null)[]>([]);
+  /** Satt når trykkbarhet og merker på kortene ikke er oppdatert fordi raden beveget seg (se tegn). */
+  const venter = useRef(false);
   const forrige = useRef<{ skjult: boolean | null; z: string; av: boolean | null; fjern: boolean | null; inert: boolean | null; syn: string; dim: string }[]>([]);
   const aktivNaa = useRef(0);
   const bredSkjerm = useRef(false);
@@ -246,6 +263,15 @@ export function KortScene({
         k.style.zIndex = s.zIndex;
         f.z = s.zIndex;
       }
+      // Bare den eldre utgaven uten holder bruker denne (merket på kortet tones bort på sidekortene)
+      if (!holder) k.style.setProperty("--dim", s.dim);
+      // Resten (trykkbarhet, merker og tastaturrekkefølge) endrer ikke hvordan kortene ser ut, men får nettleseren til å regne
+      // ut stilen på kortene på nytt. Det gjøres derfor først når raden står stille, ikke midt i en bevegelse (eieren 17.12.2026:
+      // vifta hakket litt i overgangene). Mens raden beveger seg kan kortene uansett ikke trykkes på som vanlig.
+      if (gaar.current || dra.current) {
+        venter.current = true;
+        continue;
+      }
       const av = synlighet === "0.000";
       if (f.av !== av) {
         k.style.pointerEvents = av ? "none" : "";
@@ -265,13 +291,13 @@ export function KortScene({
         k.inert = inertNa;
         f.inert = inertNa;
       }
-      // Bare den eldre utgaven uten holder bruker denne (merket på kortet tones bort på sidekortene)
-      if (!holder) k.style.setProperty("--dim", s.dim);
     }
+    if (!gaar.current && !dra.current) venter.current = false;
     const naa = mod(Math.round(p), plasser) % n;
     if (naa !== aktivNaa.current) {
       aktivNaa.current = naa;
-      setAktiv(naa);
+      // Infolinjen bytter tekst midt i bevegelsen. Som lav prioritet, så nettleseren tegner kortene først.
+      startTransition(() => setAktiv(naa));
     }
   };
   /** Ett bilde av fjærbevegelsen. Regnes eksakt ut fra tiden som er gått, så den er like jevn på 60 og 120 bilder i sekundet. */
@@ -584,6 +610,7 @@ export function KortScene({
         onPointerUp={(e) => {
           const d = dra.current;
           dra.current = null;
+          if (venter.current && !gaar.current) tegn(pos.current);
           if (!d?.drar) {
             // Et trykk midt i en bevegelse stoppet raden: den faller på plass på nærmeste kort
             if (d && pos.current !== Math.round(pos.current)) gaTil(Math.round(pos.current));
@@ -617,6 +644,8 @@ export function KortScene({
           draRamme.current = 0;
           if (dra.current?.drar) gaTil(Math.round(pos.current));
           dra.current = null;
+          // Står raden stille, oppdateres trykkbarhet og merker som ventet mens den ble dratt
+          if (venter.current && !gaar.current) tegn(pos.current);
         }}
         onClickCapture={(e) => {
           if (!dratt.current) return;
