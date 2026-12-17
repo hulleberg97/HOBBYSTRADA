@@ -16,7 +16,7 @@ const ROLIG_VED_MINDRE_BEVEGELSE = false as boolean;
 const VARER_MS = 2500;
 
 /**
- * Åpningen på forsiden: hele logoen på mørk blå bakgrunn, så en tynn lys stripe i midten, og to dører som glir fra hverandre.
+ * Åpningen på forsiden: hele logoen på mørk blå bakgrunn, og så to dører som glir fra hverandre.
  * Vises hver gang forsiden lastes helt (første besøk og hver oppfriskning), likt på telefon og PC. Den vises ikke når man
  * blar tilbake til forsiden inne på nettsiden. Alt er skjult til det lille skriptet under slår det på, så besøkende uten
  * JavaScript og søkemotorer ser siden med en gang. Selve bevegelsen er ren CSS. Testskript slår den av med
@@ -44,7 +44,6 @@ export function Apning() {
         </svg>
         <div className="apning-dor apning-v">{logo}</div>
         <div className="apning-dor apning-h">{logo}</div>
-        <span className="apning-som" />
       </div>
     </>
   );
