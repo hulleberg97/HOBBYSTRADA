@@ -72,6 +72,13 @@ const I_KARUSELLEN = 6;
  * Rekkefølgen er den samme som i markedet (Toppannonse, Fremhevet, Topp av listen, så nyeste, eksempler sist),
  * så betalt plassering «først på forsiden» gjelder også her. PC har fortsatt annonseraden øverst.
  */
+/**
+ * BRYTER (telefonforsiden med overskriften over vifta): true = variant A, eierens valg 17.12.2026. Overskriften står midtstilt på to
+ * linjer («Finn ditt / neste kort»), underteksten er midtstilt, knappene er like brede og fyller bredden, og tekst, knapper og vifte
+ * står samlet midt på skjermen med fast luft mellom knappene og kortene. false = teksten venstrestilt i de øverste 40 % og vifta nederst.
+ */
+const TL_SAMLET = true as boolean;
+
 export function MobilForside({ all }: { all: Listing[] }) {
   const ordnet = marketOrder(all);
   // Eksempelannonsene kommer sist, i rekkefølgen admin har valgt til forsiden
@@ -113,7 +120,7 @@ export function MobilForside({ all }: { all: Listing[] }) {
     <section className="kun-mobil pb-2">
       {TOPP === "pc" ? (
         // Helt lik toppen på PC, skalert ned til skjermbredden: overskrift og knapper til venstre, karusellen med piler til høyre
-        <div className={`${TL_STORRELSE === "tilpasset" ? "tl tl-tilpasset" : "tl"}${TL_OPPSETT === "over" ? " tl-over" : ""}${FORSIDE_KLASSE}`}>
+        <div className={`${TL_STORRELSE === "tilpasset" ? "tl tl-tilpasset" : "tl"}${TL_OPPSETT === "over" ? " tl-over" : ""}${TL_OPPSETT === "over" && TL_SAMLET ? " tl-samlet" : ""}${FORSIDE_KLASSE}`}>
           <div className="tl-tekst">
             <h1 className="tl-h mt-h">
               <span>Finn ditt</span>{" "}

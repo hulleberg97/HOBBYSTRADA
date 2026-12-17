@@ -1401,6 +1401,17 @@ html[data-glans] .fs .fan-slab { background-color: var(--neutral-100); }
 .tl.tl-tilpasset.tl-over { --tl-hoyde: calc(100vh - 73px); --tl-hoyde: calc(100svh - 73px); min-height: var(--tl-hoyde); padding-top: 0; }
 .tl.tl-tilpasset.tl-over .tl-tekst { flex: 0 0 auto; display: flex; flex-direction: column; justify-content: center; min-height: calc(var(--tl-hoyde) * 0.4); padding-block: calc(var(--m) * 16); }
 .tl.tl-tilpasset.tl-over .tl-scene { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: flex-end; margin-block: 0; padding-top: 0; }
+/* Variant A (eierens valg 17.12.2026, bryteren TL_SAMLET i MobilForside.tsx): tekst, knapper og vifte samlet midt på skjermen, alt midtstilt.
+   Overskriften på to linjer, så stor som bredden og høyden tillater (mindre på lave skjermer, så det blir luft under toppmenyen).
+   Like brede knapper som fyller bredden. Fast luft mellom knappene og kortene, resten fordeles likt over og under. */
+.tl.tl-tilpasset.tl-over.tl-samlet { justify-content: center; padding-block: clamp(12px, 2.5svh, 28px); }
+.tl.tl-tilpasset.tl-over.tl-samlet .tl-tekst { min-height: 0; padding-block: 0; align-items: center; text-align: center; }
+html .kun-mobil .tl.tl-tilpasset.tl-over.tl-samlet .tl-h { font-size: min(50px, 12.8vw, 6.6svh); line-height: 1.02; }
+.tl.tl-tilpasset.tl-over.tl-samlet .tl-h > span { display: block; }
+.tl.tl-tilpasset.tl-over.tl-samlet .tl-tekst p { margin-inline: auto; }
+.tl.tl-tilpasset.tl-over.tl-samlet .tl-knapper { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+.tl.tl-tilpasset.tl-over.tl-samlet .tl-knapper a { justify-content: center; }
+.tl.tl-tilpasset.tl-over.tl-samlet .tl-scene { flex: 0 0 auto; justify-content: flex-start; margin-top: clamp(20px, 4.5svh, 40px); }
 
 /* ── Åpningen på forsiden (Apning.tsx): logoen på mørk blå bakgrunn, så to dører som glir fra hverandre ──
    Skjult til skriptet i Apning.tsx setter data-apning="vis" på <html>. Tidene: logoen kommer frem (0,1–0,8 s),

@@ -137,3 +137,12 @@ Eieren: vifta «hakker litt i overgangene» på telefon og PC. Målt bilde for b
 - Andre runde samme dag (eieren: «hakker fortsatt», og åpningen skal gå jevnt «uten speedboost»):
   - Kortvifta: hvert bytte regnes nå ut på forhånd (samme fjær som før) og gis til nettleseren som animasjoner (Web Animations, bare flytting og gjennomsiktighet). Da kjører grafikkbrikken bevegelsen, og den stopper ikke opp om siden har annet å gjøre. Lag og infolinje byttes med tidtakere. Et nytt klikk eller en finger midt i et bytte tar over der kortene er, uten hopp (målt: 0 px).
   - Åpningen: dørene glir med en jevn myk kurve (ease-in-out, 1,1 s) i stedet for den bratte kurven som ga et rykk i farten midt i. Skyggen på dørene, som ble tegnet på nytt i hvert bilde, er fjernet.
+
+### Telefontoppen, variant A (17.12.2026)
+
+Eieren syntes overskriften ikke sto bra og at noe føltes «off». Tre skisser ble vist, eieren valgte A.
+- Bryter: `TL_SAMLET` i `MobilForside.tsx` (klassen `tl-samlet`). `false` gir forrige oppsett (tekst venstrestilt i de øverste 40 %, vifta nederst).
+- Overskriften står midtstilt på to linjer («Finn ditt / neste kort»), så stor som bredden og høyden tillater: `min(50px, 12.8vw, 6.6svh)`, altså 37 px på de minste telefonene og 50 px på store.
+- Underteksten er midtstilt. Knappene er like brede og fyller bredden.
+- Tekst, knapper og vifte står samlet midt på skjermen, med 29–44 px mellom knappene og kortene. Resten av høyden fordeles likt over og under. Dette erstatter 40/60-delingen eieren ba om tidligere.
+- På svært lave skjermer (rundt 560 px) er innholdet fortsatt høyere enn skjermen, og infolinjen ligger rett under kanten.
