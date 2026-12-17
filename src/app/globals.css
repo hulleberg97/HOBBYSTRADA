@@ -439,7 +439,7 @@ html[data-tone][data-meny="c"] header.sticky img[alt="HOBBYSTRADA"] { content: u
 html[data-tone][data-meny="c"] header.sticky img[alt="HOBBYSTRADA"][data-logo="bla"] { content: url("/brand/logo-bla.svg"); }
 /* Den nye logoen (src/lib/logo-ny.ts): reglene over skal ikke bytte den ut */
 html[data-tone] header.sticky img[alt="HOBBYSTRADA"][data-logo="ny"] { content: normal; }
-html[data-tone="1"]:not([data-meny="c"]) header.sticky img[alt="HOBBYSTRADA"][data-logo="ny"] { content: url("/brand/ny/logo-liggende-hvit-tekst.svg"); }
+html[data-tone="1"]:not([data-meny="c"]) header.sticky img[alt="HOBBYSTRADA"][data-logo="ny"] { content: url("/brand/ny/logo-liggende-hvit-tekst.svg?v=3"); }
 html[data-tone][data-meny="c"] header.sticky :is(a, button):not(.bg-primary, .bg-knapp) { color: var(--neutral-900); }
 html[data-tone][data-meny="c"] header.sticky .bg-slate-100, html[data-tone][data-meny="c"] header.sticky [data-current="true"], html[data-tone][data-meny="c"] header.sticky [aria-expanded="true"] { background: var(--neutral-200); color: var(--neutral-900); }
 html[data-tone][data-meny="c"] header.sticky a.bg-primary { background: var(--neutral-900); color: #fff; }

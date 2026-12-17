@@ -126,3 +126,4 @@ Eieren syntes logoen var uskarp, særlig på telefon. Rettet slik:
 - De myke skyggene under kortene og båndet er fjernet fra logofilene og symbolet. Nettlesere, særlig Safari på iPhone, tegner slike skygger i lav oppløsning, så hele symbolet så uklart ut.
 - Logoen i åpningen toner bare inn. Den skaleres ikke lenger, fordi en skalert logo kan bli tegnet i lav oppløsning.
 - Den liggende logoen er beskåret helt inn til formene, så navnet blir så stort som mulig. Toppmenyen: 29 px høy under 390 px bredde, 32 px på telefon, 40 px på nettbrett og 48 px på PC (26 px under 360 px).
+- Alle adressene til de nye logofilene har et versjonsnummer (`?v=3`, i `src/lib/logo-ny.ts`, `HeroFan.tsx` og `globals.css`). Eierens iPhone viste fortsatt den gamle filen med skygger. Øk tallet hver gang filene endres.
