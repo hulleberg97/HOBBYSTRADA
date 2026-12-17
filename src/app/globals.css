@@ -1376,6 +1376,12 @@ html[data-glans] .fs .fan-slab { background-color: var(--neutral-100); }
    Overskriften og knappene står øverst, og vifta står midt i plassen som er igjen, så det blir luft over og under den. */
 .tl.tl-tilpasset.tl-over { display: flex; flex-direction: column; align-items: stretch; min-height: calc(100vh - 73px); min-height: calc(100svh - 73px); }
 .tl.tl-tilpasset.tl-over .tl-scene { margin-block: auto; padding-top: calc(var(--m) * 10); }
+/* To deler (17.12.2026): tekstdelen er 40 % av toppens høyde med innholdet midtstilt loddrett, så det blir luft både over og under.
+   Vifta fyller resten og står nederst. Toppen og toppmenyen (73 px) fyller til sammen hele skjermhøyden. På lave skjermer, der
+   innholdet er høyere enn dette, vokser delene med innholdet. */
+.tl.tl-tilpasset.tl-over { --tl-hoyde: calc(100vh - 73px); --tl-hoyde: calc(100svh - 73px); min-height: var(--tl-hoyde); padding-top: 0; }
+.tl.tl-tilpasset.tl-over .tl-tekst { flex: 0 0 auto; display: flex; flex-direction: column; justify-content: center; min-height: calc(var(--tl-hoyde) * 0.4); padding-block: calc(var(--m) * 16); }
+.tl.tl-tilpasset.tl-over .tl-scene { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: flex-end; margin-block: 0; padding-top: 0; }
 
 /* ── Åpningen på forsiden (Apning.tsx): logoen på mørk blå bakgrunn, så to dører som glir fra hverandre ──
    Skjult til skriptet i Apning.tsx setter data-apning="vis" på <html>. Tidene: logoen kommer frem (0,1–0,8 s),
