@@ -1404,13 +1404,15 @@ html[data-glans] .fs .fan-slab { background-color: var(--neutral-100); }
 
 /* ── Åpningen på forsiden (Apning.tsx): logoen på mørk blå bakgrunn, så to dører som glir fra hverandre ──
    Skjult til skriptet i Apning.tsx setter data-apning="vis" på <html>. Tidene: logoen kommer frem (0,1–0,8 s),
-   dørene åpner (1,35–2,3 s) uten noen strek i midten først, og alt skjules ved 2,5 s. */
+   dørene åpner (1,35–2,45 s) uten noen strek i midten først, og alt skjules ved 2,5 s. */
 .apning { display: none; }
 html[data-apning] .apning { display: block; position: fixed; inset: 0; z-index: 200; overflow: hidden; touch-action: none; animation: apning-slutt 0.01s linear 2.5s forwards; }
 .apning-dor { position: absolute; top: 0; bottom: 0; overflow: hidden; background: var(--hobbystrada-bla); will-change: transform; }
 /* Venstre dør går én piksel inn over den høyre, så det ikke blir en lys sprekk i midten på skjermer med oddetall i bredden */
-.apning-v { left: 0; right: calc(50% - 1px); box-shadow: inset -1px 0 0 rgb(255 255 255 / 0), 0 0 0 0 rgb(11 16 53 / 0); animation: apning-v 0.95s cubic-bezier(0.76, 0, 0.18, 1) 1.35s forwards; }
-.apning-h { left: 50%; right: 0; box-shadow: inset 1px 0 0 rgb(255 255 255 / 0), 0 0 0 0 rgb(11 16 53 / 0); animation: apning-h 0.95s cubic-bezier(0.76, 0, 0.18, 1) 1.35s forwards; }
+/* Eieren 17.12.2026: dørene skal gli jevnt, uten «speedboost». Jevn myk kurve (ease-in-out) og bare flytting, ingen skygge som
+   må tegnes på nytt i hvert bilde, så grafikkbrikken kan kjøre hele bevegelsen. */
+.apning-v { left: 0; right: calc(50% - 1px); animation: apning-v 1.1s cubic-bezier(0.42, 0, 0.58, 1) 1.35s forwards; }
+.apning-h { left: 50%; right: 0; animation: apning-h 1.1s cubic-bezier(0.42, 0, 0.58, 1) 1.35s forwards; }
 /* Hver dør har hele logoen, midtstilt på sprekken. Døra viser sin halvdel, så logoen deler seg når dørene åpner. */
 .apning-dor > svg { position: absolute; top: 50%; width: min(80vw, 160vh); height: auto; opacity: 0; transform: translate(-50%, -50%) scale(0.965); animation: apning-logo 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s forwards; }
 .apning-v > svg { left: calc(100% - 1px); }
@@ -1422,9 +1424,8 @@ html[data-apning] .apning { display: block; position: fixed; inset: 0; z-index: 
 .apning-v > img { left: calc(100% - 1px); }
 .apning-h > img { left: 0; }
 @keyframes apning-logo { to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
-/* Skyggen fra dørene kommer først når de beveger seg, så den ikke legger seg over logoen mens dørene er lukket */
-@keyframes apning-v { to { transform: translateX(-102%); box-shadow: inset -1px 0 0 rgb(255 255 255 / 0.07), 18px 0 60px -10px rgb(11 16 53 / 0.55); } }
-@keyframes apning-h { to { transform: translateX(102%); box-shadow: inset 1px 0 0 rgb(255 255 255 / 0.07), -18px 0 60px -10px rgb(11 16 53 / 0.55); } }
+@keyframes apning-v { to { transform: translateX(-102%); } }
+@keyframes apning-h { to { transform: translateX(102%); } }
 @keyframes apning-slutt { to { visibility: hidden; pointer-events: none; } }
 @keyframes apning-ton { to { opacity: 0; visibility: hidden; pointer-events: none; } }
 /* Rolig utgave: brukes bare når bryteren ROLIG_VED_MINDRE_BEVEGELSE i Apning.tsx er på og maskinen har «mindre bevegelse».

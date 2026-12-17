@@ -27,6 +27,8 @@ const MYK_START_HAND = 0.045;
 const ROLIGERE_TELEFON = 0.74;
 /** Et sveip som slippes i fart, bæres videre: så mange sekunder av farten legges til før raden velger kortet den lander på. */
 const BAER_FARTEN = 0.16;
+/** Tiden mellom hvert punkt i den planlagte bevegelsen (sekunder). Nettleseren glir jevnt mellom punktene. */
+const PLAN_DT = 1 / 60;
 /**
  * BRYTER: false = kortene glir likt hos alle, også når maskinen har «mindre bevegelse» slått på (eierens ønske: PC skal
  * gå slik som telefonen). true = med den innstillingen tones kortene over uten å gli, og piler og klikk bytter uten bevegelse.
@@ -186,7 +188,6 @@ export function KortScene({
   const bane = useRef<HTMLDivElement>(null);
   const el = useRef<(HTMLAnchorElement | null)[]>([]);
   const pos = useRef(0);
-  const ramme = useRef(0);
   const brukt = useRef(false);
   const igjen = useRef(0);
   const tone = useRef(0);
@@ -200,11 +201,15 @@ export function KortScene({
   const fart = useRef(0);
   const maal = useRef(0);
   const stiv = useRef(STIV_HAND);
-  const folg = useRef(0);
   const myk = useRef(0);
-  const sist = useRef(0);
   const gaar = useRef(false);
   const draRamme = useRef(0);
+  /**
+   * Bevegelsen som går nå, regnet ut på forhånd og gitt til nettleseren som animasjoner (Web Animations), så den kjøres av
+   * grafikkbrikken og ikke stopper opp om siden har annet å gjøre et øyeblikk (eieren 17.12.2026: vifta hakket på iPhone).
+   * «p» er posisjonen for hvert bilde (PLAN_DT sekunder mellom), «anim» animasjonene og «tid» tidtakerne for lag og infolinje.
+   */
+  const plan = useRef<{ p: number[]; anim: Animation[]; tid: number[]; start: number } | null>(null);
   /**
    * Noen har tatt på raden. På telefon står den stille etter det. På PC venter den litt og går så videre av seg selv,
    * fordi musa ofte hviler over kortene uten at noen bruker dem.
@@ -300,50 +305,146 @@ export function KortScene({
       startTransition(() => setAktiv(naa));
     }
   };
-  /** Ett bilde av fjærbevegelsen. Regnes eksakt ut fra tiden som er gått, så den er like jevn på 60 og 120 bilder i sekundet. */
-  const fjaer = (na: number) => {
-    const dt = Math.min(0.034, Math.max(0.001, (na - sist.current) / 1000));
-    sist.current = na;
-    const w = stiv.current;
-    // Punktet fjæra trekker mot. Med myk start glir det gradvis mot målet, ellers står det på målet med en gang.
-    folg.current = myk.current > 0 ? maal.current + (folg.current - maal.current) * Math.exp(-dt / myk.current) : maal.current;
-    const d = pos.current - folg.current;
-    const tmp = (fart.current + w * d) * dt;
-    const e = Math.exp(-w * dt);
-    const ny = folg.current + (d + tmp) * e;
-    fart.current = (fart.current - w * tmp) * e;
-    if (Math.abs(ny - maal.current) < 0.0006 && Math.abs(fart.current) < 0.012 && Math.abs(folg.current - maal.current) < 0.0006) {
-      fart.current = 0;
-      gaar.current = false;
-      return tegn(maal.current);
-    }
-    tegn(ny);
-    ramme.current = requestAnimationFrame(fjaer);
+  /** Hvor raden står nå. Midt i en planlagt bevegelse leses det av animasjonen som går. */
+  const naaPos = () => {
+    const pl = plan.current;
+    if (!pl) return pos.current;
+    const t = pl.anim[0]?.currentTime;
+    const ms = typeof t === "number" ? t : performance.now() - pl.start;
+    const k = Math.max(0, ms / 1000 / PLAN_DT);
+    const i = Math.min(pl.p.length - 1, Math.floor(k));
+    const j = Math.min(pl.p.length - 1, i + 1);
+    return pl.p[i] + (pl.p[j] - pl.p[i]) * (k - i);
   };
-  /** Sender raden til kort «mal». Går den allerede, bytter den bare mål og fortsetter med farten den har. */
+  /** Farten (kort per sekund) i den planlagte bevegelsen akkurat nå. */
+  const naaFart = () => {
+    const pl = plan.current;
+    if (!pl) return 0;
+    const t = pl.anim[0]?.currentTime;
+    const ms = typeof t === "number" ? t : performance.now() - pl.start;
+    const i = Math.min(pl.p.length - 2, Math.max(0, Math.floor(ms / 1000 / PLAN_DT)));
+    return i < 0 ? 0 : (pl.p[i + 1] - pl.p[i]) / PLAN_DT;
+  };
+  /** Avslutter den planlagte bevegelsen der den er: kortene får stilen for posisjonen nå, og animasjonene fjernes. */
+  const avbrytPlan = () => {
+    const pl = plan.current;
+    if (!pl) return;
+    const p = naaPos();
+    fart.current = naaFart();
+    plan.current = null;
+    pl.tid.forEach((t) => window.clearTimeout(t));
+    // Stilen skrives før animasjonene fjernes, så kortene ikke hopper et øyeblikk
+    forrige.current = [];
+    tegn(p);
+    pl.anim.forEach((x) => x.cancel());
+  };
+  /**
+   * Regner ut fjærbevegelsen fra der raden står til kort «mal» (samme fjær som før), og gir den til nettleseren som én
+   * animasjon per kort. Lag (z-index) og infolinjen byttes med tidtakere på riktig tidspunkt. Når bevegelsen er ferdig,
+   * får kortene sin faste stil og animasjonene fjernes.
+   */
+  const kjorPlan = (fra: number, v0: number, mal: number, w: number, mykT: number) => {
+    const P = [fra];
+    let p = fra, v = v0, f = fra;
+    for (let i = 0; i < 4 / PLAN_DT; i++) {
+      f = mykT > 0 ? mal + (f - mal) * Math.exp(-PLAN_DT / mykT) : mal;
+      const d = p - f;
+      const tmp = (v + w * d) * PLAN_DT;
+      const e = Math.exp(-w * PLAN_DT);
+      p = f + (d + tmp) * e;
+      v = (v - w * tmp) * e;
+      if (Math.abs(p - mal) < 0.0006 && Math.abs(v) < 0.012 && Math.abs(f - mal) < 0.0006) break;
+      P.push(p);
+    }
+    P.push(mal);
+    if (P.length < 3) return tegn(mal);
+    const varer = (P.length - 1) * PLAN_DT * 1000;
+    const bredt = pc || bredSkjerm.current;
+    const anim: Animation[] = [];
+    const tid: number[] = [];
+    const nyPlan = { p: P, anim, tid, start: performance.now() };
+    // Kortene får synlighet, lag og stil for startpunktet først (uten å vente på at raden står stille)
+    gaar.current = true;
+    tegn(fra);
+    for (let i = 0; i < plasser; i++) {
+      const k = el.current[i];
+      if (!k) continue;
+      const ds = P.map((q) => wrap(i - q, plasser));
+      if (Math.min(...ds.map(Math.abs)) > 4.5) continue;
+      k.style.visibility = "visible";
+      const f0 = forrige.current[i];
+      if (f0) f0.skjult = false;
+      const rammer = ds.map((d) => {
+        const s = plass(d, pc, tett);
+        const o = bredt ? s.bred : s.smal;
+        return { transform: s.transform, opacity: o === "0.000" ? "0.001" : o };
+      });
+      anim.push(k.animate(rammer, { duration: varer, easing: "linear", fill: "forwards" }));
+      // Lag: byttes på tidspunktet kortet krysser grensen (se zIndex i plass())
+      let zForr = plass(ds[0], pc, tett).zIndex;
+      ds.forEach((d, j) => {
+        const z = plass(d, pc, tett).zIndex;
+        if (z === zForr) return;
+        zForr = z;
+        tid.push(
+          window.setTimeout(() => {
+            k.style.zIndex = z;
+            const f1 = forrige.current[i];
+            if (f1) f1.z = z;
+          }, j * PLAN_DT * 1000),
+        );
+      });
+    }
+    // Infolinjen bytter når kortet i midten bytter
+    let aForr = mod(Math.round(fra), plasser) % n;
+    P.forEach((q, j) => {
+      const a = mod(Math.round(q), plasser) % n;
+      if (a === aForr) return;
+      aForr = a;
+      tid.push(
+        window.setTimeout(() => {
+          aktivNaa.current = a;
+          startTransition(() => setAktiv(a));
+        }, j * PLAN_DT * 1000),
+      );
+    });
+    plan.current = nyPlan;
+    anim[0]?.addEventListener("finish", () => {
+      if (plan.current !== nyPlan) return;
+      plan.current = null;
+      tid.forEach((t) => window.clearTimeout(t));
+      gaar.current = false;
+      fart.current = 0;
+      forrige.current = [];
+      tegn(mal);
+      anim.forEach((x) => x.cancel());
+    });
+  };
+  /** Sender raden til kort «mal». Går den allerede, fortsetter den derfra med farten den har. */
   const gaTil = (mal: number, w = STIV_HAND, startfart?: number, mykStart = startfart === undefined ? MYK_START_HAND : 0) => {
+    const varGaaende = !!plan.current;
+    avbrytPlan();
     maal.current = mal;
     // Telefonforsiden: kortet svinger ut og inn igjen, en lengre vei enn en ren glidning. Det trenger litt lengre tid for å se rolig ut.
     stiv.current = tett === "telefon" ? w * ROLIGERE_TELEFON : w;
     myk.current = tett === "telefon" ? mykStart * 1.4 : mykStart;
-    // Fra ro starter punktet fjæra følger der raden står. Midt i en bevegelse fortsetter det derfra det er.
-    if (!gaar.current) folg.current = pos.current;
     if (startfart !== undefined) fart.current = startfart;
+    else if (!varGaaende) fart.current = 0;
     if (rolig()) {
-      cancelAnimationFrame(ramme.current);
       gaar.current = false;
       fart.current = 0;
       return tegn(mal);
     }
-    if (gaar.current) return;
-    if (mal === pos.current && fart.current === 0) return tegn(mal);
-    gaar.current = true;
-    sist.current = performance.now();
-    ramme.current = requestAnimationFrame(fjaer);
+    if (mal === pos.current && fart.current === 0) {
+      gaar.current = false;
+      return tegn(mal);
+    }
+    // Midt i en bevegelse starter den nye fra der kortene er, med farten de har, uten myk start
+    kjorPlan(pos.current, fart.current, mal, stiv.current, varGaaende ? 0 : myk.current);
   };
   /** Stopper raden der den står (noen har tatt tak i den). */
   const stopp = () => {
-    cancelAnimationFrame(ramme.current);
+    avbrytPlan();
     gaar.current = false;
     fart.current = 0;
   };
@@ -371,7 +472,7 @@ export function KortScene({
       // Skjult utgave (telefonutgaven på PC og omvendt) står stille: den har ingen størrelse på skjermen
       const r = bane.current?.getBoundingClientRect();
       if (!r || r.width === 0 || r.height === 0 || r.bottom < 0 || r.top > window.innerHeight) return;
-      const neste = Math.round(pos.current) + 1;
+      const neste = Math.round(plan.current ? maal.current : pos.current) + 1;
       if (rolig()) byttRolig(neste);
       else gaTil(neste, STIV_AUTO, undefined, MYK_START_AUTO);
     }, NESTE_MS);
@@ -379,8 +480,13 @@ export function KortScene({
       window.clearInterval(klokke);
       window.clearTimeout(igjen.current);
       window.clearTimeout(tone.current);
-      cancelAnimationFrame(ramme.current);
       cancelAnimationFrame(draRamme.current);
+      const pl = plan.current;
+      if (pl) {
+        pl.tid.forEach((t) => window.clearTimeout(t));
+        pl.anim.forEach((x) => x.cancel());
+        plan.current = null;
+      }
     };
     // gaTil og tegn bruker bare refs, så klokken settes opp én gang
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -429,18 +535,20 @@ export function KortScene({
               style={{ transform: s.transform, zIndex: Number(s.zIndex), visibility: s.bred === "0.000" ? "hidden" : undefined, ["--dim" as string]: s.dim, ["--o" as string]: s.smal, ["--o2" as string]: s.bred }}
               onClick={(e) => {
                 // Et trykk på et sidekort henter det frem. Bare kortet i midten åpner annonsen.
-                const d = wrap(i - pos.current, plasser);
+                const p = naaPos();
+                const d = wrap(i - p, plasser);
                 if (Math.abs(d) < 0.3) return;
                 e.preventDefault();
                 merkBrukt();
-                gaTil(Math.round(pos.current + d));
+                gaTil(Math.round(p + d));
               }}
               onFocus={() => {
                 // Tastatur: kortet som får fokus hentes frem
-                const d = wrap(i - pos.current, plasser);
+                const p = naaPos();
+                const d = wrap(i - p, plasser);
                 if (Math.abs(d) >= 0.3 && !dra.current) {
                   merkBrukt();
-                  gaTil(Math.round(pos.current + d));
+                  gaTil(Math.round(p + d));
                 }
               }}
             >
@@ -478,7 +586,7 @@ export function KortScene({
   const flytt = (vei: number) => {
     merkBrukt();
     // Flere raske klikk etter hverandre teller alle: neste kort regnes fra dit raden er på vei
-    gaTil((gaar.current ? maal.current : Math.round(pos.current)) + vei);
+    gaTil((plan.current ? maal.current : Math.round(pos.current)) + vei);
   };
   const infolinje = (
     <Link href={k.href} prefetch={false} className="fs-info">

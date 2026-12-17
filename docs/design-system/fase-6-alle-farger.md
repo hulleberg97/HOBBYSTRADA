@@ -134,3 +134,6 @@ Eieren: vifta «hakker litt i overgangene» på telefon og PC. Målt bilde for b
 - Banen mellom midten og nabokortets plass er nå en jevn kurve (`bane()` i `KortScene.tsx`): kortet glir raskere ut fra midten og roligere inn mot sideplassen. Midtveis står de to kortene ved siden av hverandre (16 px luft på telefon, 82 px på PC), og det er da de bytter rekkefølge. Hvileplassene er uendret.
 - Rekkefølgen (z-index) bytter bare midtveis mellom to plasser, ikke fire ganger per bytte.
 - Trykkbarhet, merker og tastaturrekkefølge på kortene oppdateres først når vifta står stille, og infolinjen oppdateres med lav prioritet, så nettleseren tegner kortene først.
+- Andre runde samme dag (eieren: «hakker fortsatt», og åpningen skal gå jevnt «uten speedboost»):
+  - Kortvifta: hvert bytte regnes nå ut på forhånd (samme fjær som før) og gis til nettleseren som animasjoner (Web Animations, bare flytting og gjennomsiktighet). Da kjører grafikkbrikken bevegelsen, og den stopper ikke opp om siden har annet å gjøre. Lag og infolinje byttes med tidtakere. Et nytt klikk eller en finger midt i et bytte tar over der kortene er, uten hopp (målt: 0 px).
+  - Åpningen: dørene glir med en jevn myk kurve (ease-in-out, 1,1 s) i stedet for den bratte kurven som ga et rykk i farten midt i. Skyggen på dørene, som ble tegnet på nytt i hvert bilde, er fjernet.
