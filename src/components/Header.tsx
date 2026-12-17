@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { BellIcon, CircleUserIcon, HeartIcon, LayoutGridIcon, ChevronDownIcon, MenuIcon, MessageCircleIcon, SearchIcon, XIcon } from "lucide-react";
 import { FavoriteCount } from "./FavoriteButton";
+import { BUNNMENY } from "@/lib/telefon-oppsett";
 import { useUser } from "./useUser";
 import { SearchSuggest } from "./SearchSuggest";
 
@@ -89,6 +90,9 @@ export function Header() {
     go(q);
   };
 
+  // Uten bunnmeny på telefon: ikonene som krever innlogging vises der først når man er logget inn
+  const innloggetIkon = !BUNNMENY && !user ? "kun-pc " : "";
+
   return (
     <>
       <header ref={headerRef} className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 text-primary backdrop-blur">
@@ -144,7 +148,7 @@ export function Header() {
               )}
             </div>
           </nav>
-          <div className="ml-auto flex items-center gap-1.5 xl:ml-0">
+          <div className="hode-ikoner ml-auto flex items-center gap-1.5 xl:ml-0">
             <Link
               className="hidden h-10 items-center gap-2 rounded-full bg-slate-100 px-4 text-sm font-medium tracking-[-0.01em] text-slate-700 transition hover:bg-slate-200 sm:flex"
               href={user ? "/account" : "/auth/login"}
@@ -160,15 +164,17 @@ export function Header() {
                 setSearchOpen(!searchOpen);
                 setMenu(false);
               }}
-              className="i-bunnmeny flex h-10 w-10 items-center justify-center rounded-full text-slate-700 transition hover:bg-slate-100 aria-expanded:bg-slate-100"
+              className="i-bunnmeny hode-sok flex h-10 w-10 items-center justify-center rounded-full text-slate-700 transition hover:bg-slate-100 aria-expanded:bg-slate-100"
             >
               {searchOpen ? <XIcon className="h-5 w-5" aria-hidden="true" /> : <SearchIcon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />}
             </button>
-            {/* Alltid med fra start, så ikonene ikke flytter seg når innloggingen er sjekket */}
+            {/* PC: alltid med fra start, så ikonene ikke flytter seg når innloggingen er sjekket.
+                Telefon uten bunnmeny: meldinger og favoritter vises først når man er logget inn (kun-pc skjuler dem på telefon).
+                Favoritter virker også uten innlogging, og ligger da i menyen (☰). */}
             <Link
               href={user ? "/meldinger" : "/auth/login?next=/meldinger"}
               aria-label="Meldinger"
-              className="i-bunnmeny relative flex h-10 w-10 items-center justify-center rounded-full text-slate-700 transition hover:bg-slate-100"
+              className={`${innloggetIkon}i-bunnmeny relative flex h-10 w-10 items-center justify-center rounded-full text-slate-700 transition hover:bg-slate-100`}
             >
               <MessageCircleIcon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
               {user && <UnreadBadge />}
@@ -186,7 +192,7 @@ export function Header() {
             <Link
               href="/favoritter"
               aria-label="Favoritter"
-              className="relative flex h-10 w-10 items-center justify-center rounded-full text-slate-700 transition hover:bg-slate-100"
+              className={`${innloggetIkon}hode-hjerte relative flex h-10 w-10 items-center justify-center rounded-full text-slate-700 transition hover:bg-slate-100`}
             >
               <HeartIcon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
               <FavoriteCount />
@@ -205,7 +211,7 @@ export function Header() {
                 setMenu(!menu);
                 setSearchOpen(false);
               }}
-              className="flex h-10 w-10 items-center justify-center rounded-full transition hover:bg-slate-100 xl:hidden"
+              className="hode-meny flex h-10 w-10 items-center justify-center rounded-full transition hover:bg-slate-100 xl:hidden"
             >
               {menu ? <XIcon className="h-5 w-5" aria-hidden="true" /> : <MenuIcon className="h-5 w-5" aria-hidden="true" />}
             </button>

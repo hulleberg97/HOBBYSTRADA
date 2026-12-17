@@ -1337,3 +1337,34 @@ html .bg-primary { background-color: var(--knapp-primar); }
    KortScene.tsx), og uten tett bakside skinner navneplatene deres gjennom rammen på kortet foran. Fargen er den samme som den lyse
    forsidetoppen, så holderen ser ut som før. */
 html[data-glans] .fs .fan-slab { background-color: var(--neutral-100); }
+
+/* ── Telefon: overskriften over vifta (bryteren TL_OPPSETT = "over" i src/lib/telefon-oppsett.ts) ──
+   Overskrift, undertekst og knapper står øverst i full bredde. Vifta står under med tre hele kort, som på PC.
+   --kwm er bredden på kortet i midten: sidekortene står 70 % ut og er 82 % store, så tre kort er 2,22 kortbredder. */
+.tl.tl-tilpasset.tl-over { --kwm: 164; --h1: 40; --bf: 14; --bh: 44; --bp: 18; display: block; padding: calc(var(--m) * 20) 0 calc(var(--m) * 6); padding: round(calc(var(--m) * 20), 1px) 0 round(calc(var(--m) * 6), 1px); }
+.tl.tl-tilpasset.tl-over .tl-tekst { padding: 0 calc(var(--m) * 16); }
+.tl.tl-over .tl-h > span { display: inline; }
+.tl.tl-tilpasset.tl-over .tl-tekst p { margin-top: calc(var(--m) * 8); font-size: calc(var(--m) * 15); }
+.tl.tl-tilpasset.tl-over .tl-knapper { gap: calc(var(--m) * 8); margin-top: calc(var(--m) * 16); }
+.tl.tl-tilpasset.tl-over .tl-knapper a { gap: calc(var(--m) * 6); }
+.tl.tl-tilpasset.tl-over .tl-scene { margin-top: calc(var(--m) * 8); }
+.tl.tl-tilpasset.tl-over .fs-styr { gap: calc(var(--m) * 8); gap: round(calc(var(--m) * 8), 1px); padding-inline: calc(var(--m) * 16); padding-inline: round(calc(var(--m) * 16), 1px); }
+.tl.tl-tilpasset.tl-over .fs-pil { width: calc(var(--m) * 40); height: calc(var(--m) * 40); width: round(calc(var(--m) * 40), 2px); height: round(calc(var(--m) * 40), 2px); }
+.tl.tl-tilpasset.tl-over .fs[data-pc] .fs-styr .fs-info { height: calc(var(--m) * 46); height: round(calc(var(--m) * 46), 2px); padding-inline: calc(var(--m) * 14) calc(var(--m) * 12); border-radius: calc(var(--m) * 14); }
+.tl.tl-tilpasset.tl-over .fs[data-pc] .fs-k b { font-size: calc(var(--m) * 13.5); }
+.tl.tl-tilpasset.tl-over .fs[data-pc] .fs-k small { font-size: calc(var(--m) * 11.5); }
+.tl.tl-tilpasset.tl-over .fs[data-pc] .fs-k strong { font-size: calc(var(--m) * 14); }
+
+/* ── Telefon uten bunnmeny (bryteren BUNNMENY = false): toppmenyen har Søk og meny (☰), og Meldinger, Varsler og Favoritter
+   når man er logget inn. Søk og meny står lengst til høyre, så de ikke flytter seg når de andre ikonene kommer til.
+   Innlogget er det fem ikoner: de står da tettere, og på de smaleste skjermene er logoen litt mindre. Favoritter ligger også i menyen. */
+@media (max-width: 639px) and (pointer: coarse) {
+  body:not(:has(.bunnmeny)) header.sticky > div:first-child { gap: 12px; }
+  body:not(:has(.bunnmeny)) header.sticky .hode-sok { order: 1; }
+  body:not(:has(.bunnmeny)) header.sticky .hode-meny { order: 2; }
+  body:not(:has(.bunnmeny)) header.sticky .hode-ikoner:has(a[aria-label="Varsler"]) { gap: 2px; }
+  body:not(:has(.bunnmeny)) header.sticky .hode-ikoner:has(a[aria-label="Varsler"]) > :is(a, button) { width: 36px; }
+}
+@media (max-width: 374px) and (pointer: coarse) { body:not(:has(.bunnmeny)) header.sticky .hode-ikoner:has(a[aria-label="Varsler"]) { margin-left: auto; } body:not(:has(.bunnmeny)) header.sticky:has(a[aria-label="Varsler"]) img { height: 19px; } }
+@media (max-width: 349px) and (pointer: coarse) { body:not(:has(.bunnmeny)) header.sticky .hode-hjerte { display: none; } }
+

@@ -51,6 +51,9 @@ const OPPSETT = {
   /** Telefonforsiden med tekst til venstre: det er bare rundt 20 px på hver side av midtkortet. Sidekortene står derfor nesten helt
    *  bak midtkortet og stikker frem med hele høyden, i stedet for å bli kuttet av kanten. Kortene lenger ut tones bort på stedet. */
   telefonTett: { steg: 20, steg2: 0, s1: 0.18, s2: 0, d1: 0.16, d2: 0 },
+  /** Telefonforsiden med overskriften over vifta: tre hele kort i bredden, som på PC. Sidekortene står litt lenger inn bak midtkortet
+   *  enn på PC, så begge får plass innenfor skjermen. Kortene lenger ut tones bort på vei ut, så de ikke stikker inn fra kanten. */
+  telefonTre: { steg: 70, steg2: 62, s1: 0.18, s2: 0.1, d1: 0, d2: 0 },
 } as const;
 
 /** Telefonforsiden: så langt ut til høyre (i prosent av kortets bredde) svinger kortet som er på vei inn eller ut, på det meste. */
@@ -89,8 +92,8 @@ function plassTelefon(d: number) {
  * Hvor et kort står når det er «d» plasser fra midten (d = 0 er kortet som er fremme).
  * Forskyvningen er i prosent av kortets egen bredde, så oppsettet følger kortstørrelsen på alle skjermer.
  */
-function plass(d: number, pc = false, tett: boolean | "telefon" = false) {
-  const L = pc ? (tett === "telefon" ? OPPSETT.telefonTett : tett ? OPPSETT.pcTett : OPPSETT.pc) : OPPSETT.mobil;
+function plass(d: number, pc = false, tett: boolean | "telefon" | "tre" = false) {
+  const L = pc ? (tett === "tre" ? OPPSETT.telefonTre : tett === "telefon" ? OPPSETT.telefonTett : tett ? OPPSETT.pcTett : OPPSETT.pc) : OPPSETT.mobil;
   const a = Math.abs(d);
   if (pc && tett === "telefon") return plassTelefon(d);
   // Nabokortene står litt inn bak kortet i midten, så hele kortet med rammen synes. Kortene to plasser unna synes bare på brede skjermer.
@@ -102,7 +105,7 @@ function plass(d: number, pc = false, tett: boolean | "telefon" = false) {
   return {
     transform: `translateX(${x.toFixed(2)}%) scale(${skala.toFixed(4)})`,
     smal: (a <= 1 ? 1 : Math.max(0, 2 - a)).toFixed(3),
-    bred: bred.toFixed(3),
+    bred: tett === "tre" ? (a <= 1 ? 1 : Math.max(0, 2 - a)).toFixed(3) : bred.toFixed(3),
     zIndex: String(Math.round(20 - a * 4)),
     dim: (L.d1 * Math.min(a, 1) + L.d2 * Math.min(Math.max(a - 1, 0), 1)).toFixed(3),
   };
@@ -153,8 +156,8 @@ export function KortScene({
   /** Sett når det bare er plass til ett kort på hver side (PC-oppsettet på telefon). Kortene lenger ut ligger da utenfor
    *  det synlige, og tas ut av tastaturrekkefølgen og skjermleseren (inert) til de kommer inn. De er fortsatt tegnet. */
   ettSidekort?: boolean;
-  /** Sidekortene tettere inntil midtkortet. true = PC-forsiden (OPPSETT.pcTett). «telefon» = telefonforsiden (OPPSETT.telefonTett). */
-  tett?: boolean | "telefon";
+  /** Sidekortene tettere inntil midtkortet. true = PC-forsiden (OPPSETT.pcTett). «telefon» = telefonforsiden med vifta til høyre (OPPSETT.telefonTett). «tre» = telefonforsiden med tre kort i bredden (OPPSETT.telefonTre). */
+  tett?: boolean | "telefon" | "tre";
 }) {
   const n = kort.length;
   // Raden går rundt uten ende. Med færre enn fire kort gjentas de, så det alltid står et kort på hver side.
@@ -163,7 +166,7 @@ export function KortScene({
   const plasser = n >= minst ? n : n * Math.ceil(minst / Math.max(n, 1));
   // Hvor langt fingeren må dras for å bla ett kort, i prosent av kortets bredde. På telefonforsiden følger kortet som
   // trekkes inn fra høyre da fingeren omtrent én til én.
-  const steg = tett === "telefon" ? 84 : pc ? OPPSETT.pc.steg : OPPSETT.mobil.steg;
+  const steg = tett === "telefon" ? 84 : tett === "tre" ? OPPSETT.telefonTre.steg : pc ? OPPSETT.pc.steg : OPPSETT.mobil.steg;
   const [aktiv, setAktiv] = useState(0);
   const bane = useRef<HTMLDivElement>(null);
   const el = useRef<(HTMLAnchorElement | null)[]>([]);

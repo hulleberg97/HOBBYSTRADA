@@ -4,6 +4,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { CookieConsent } from "@/components/CookieConsent";
 import { BunnMeny } from "@/components/BunnMeny";
+import { BUNNMENY } from "@/lib/telefon-oppsett";
 import { hiddenFromSearch } from "@/lib/private";
 
 export const metadata: Metadata = {
@@ -31,7 +32,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Header />
         <main id="innhold" className="site-main">{children}</main>
         <Footer />
-        <BunnMeny />
+        {BUNNMENY && <BunnMeny />}
         <CookieConsent />
       </body>
     </html>

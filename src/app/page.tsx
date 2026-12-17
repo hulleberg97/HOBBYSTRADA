@@ -274,8 +274,8 @@ export default async function Home() {
       <section className="seksjon-alt bg-background">
         <div className="mx-auto max-w-[1320px] px-4 py-12 sm:px-6 md:py-16 lg:px-8">
           <Eyebrow>Slik fungerer det</Eyebrow>
-          <h2 className="mt-3 font-heading text-2xl font-bold tracking-[-0.03em] text-slate-950 sm:text-[32px]">Ingen mellomledd</h2>
-          <p className="mt-1 text-sm text-slate-600 sm:text-[15px]">Kjøper og selger avtaler direkte.</p>
+          <h2 className="mt-3 font-heading text-[32px] font-bold leading-[1.1] tracking-[-0.03em] text-slate-950 sm:text-[44px]">Ingen mellomledd</h2>
+          <p className="mt-2 text-base text-slate-600 sm:text-[18px]">Kjøper og selger avtaler direkte.</p>
           <div className="mt-6 grid gap-4 lg:grid-cols-2">
             <div className="flex flex-col rounded-3xl bg-white p-6 ring-1 ring-slate-300/70 sm:p-9">
               <p className="text-[11px] font-medium uppercase tracking-normal text-slate-600">For kjøpere</p>
@@ -351,8 +351,8 @@ export default async function Home() {
       <section id="trygg-handel" className="scroll-mt-24 bg-background">
         <div className="mx-auto max-w-[1320px] px-4 py-12 sm:px-6 md:py-16 lg:px-8">
           <Eyebrow>Trygg handel</Eyebrow>
-          <h2 className="mt-3 font-heading text-2xl font-bold tracking-[-0.03em] text-slate-950 sm:text-[32px]">Handle trygt</h2>
-          <p className="mt-1 max-w-lg text-sm text-slate-700 sm:text-[15px]">Kjøper og selger avtaler direkte, så ta noen enkle forholdsregler.</p>
+          <h2 className="mt-3 font-heading text-[32px] font-bold leading-[1.1] tracking-[-0.03em] text-slate-950 sm:text-[44px]">Handle trygt</h2>
+          <p className="mt-2 max-w-xl text-base text-slate-700 sm:text-[18px]">Kjøper og selger avtaler direkte, så ta noen enkle forholdsregler.</p>
           <div className="mt-6 grid gap-4 md:grid-cols-3">
             <div className="flex flex-col rounded-3xl bg-white p-6 ring-1 ring-slate-300/70 sm:p-7">
               <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-white">
@@ -386,8 +386,8 @@ export default async function Home() {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <Eyebrow>Annonseløft</Eyebrow>
-              <h2 className="mt-3 font-heading text-2xl font-bold tracking-[-0.03em] text-slate-950 sm:text-[32px]">Selg raskere</h2>
-              <p className="mt-1 max-w-lg text-sm text-slate-700 sm:text-[15px]">
+              <h2 className="mt-3 font-heading text-[32px] font-bold leading-[1.1] tracking-[-0.03em] text-slate-950 sm:text-[44px]">Selg raskere</h2>
+              <p className="mt-2 max-w-xl text-base text-slate-700 sm:text-[18px]">
                 Vil du selge raskere, løfter du annonsen til toppen eller gir den gullmerke.
               </p>
             </div>
