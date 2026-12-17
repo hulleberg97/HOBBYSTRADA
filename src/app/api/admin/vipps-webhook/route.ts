@@ -5,6 +5,10 @@ import { deleteWebhook, hasVipps, listWebhooks, registerWebhook } from "@/lib/vi
 import { readWebhookSetting, saveWebhookSetting } from "@/lib/vipps-webhook";
 
 const site = () => process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.hobbystrada.no";
+// Testadresser deler database og Vipps-nøkler med den ekte siden. Der skal varslingen bare leses,
+// ellers ville en registrering fra testsiden byttet hemmeligheten den ekte siden bruker.
+const erTestside = () => process.env.VERCEL_ENV === "preview";
+const BARE_EKTE = "Vipps-varslingen kan bare endres på den ekte siden, ikke på en testadresse.";
 
 /** Admin: GET viser status, POST registrerer varslingen hos Vipps, DELETE fjerner den. */
 export async function GET() {
@@ -18,6 +22,7 @@ export async function GET() {
 export async function POST() {
   const db = adminClient();
   if (!db || !isAdmin(await getUser())) return NextResponse.json({ error: "Ingen tilgang." }, { status: 403 });
+  if (erTestside()) return NextResponse.json({ error: BARE_EKTE }, { status: 403 });
   if (!hasVipps()) return NextResponse.json({ error: "Vipps-nøklene er ikke lagt inn." }, { status: 400 });
   const url = `${site()}/api/vipps/webhook`;
   try {
@@ -36,6 +41,7 @@ export async function POST() {
 export async function DELETE() {
   const db = adminClient();
   if (!db || !isAdmin(await getUser())) return NextResponse.json({ error: "Ingen tilgang." }, { status: 403 });
+  if (erTestside()) return NextResponse.json({ error: BARE_EKTE }, { status: 403 });
   const setting = await readWebhookSetting(db);
   if (setting) await deleteWebhook(setting.id).catch(() => {});
   await saveWebhookSetting(db, null);
