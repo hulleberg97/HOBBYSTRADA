@@ -107,3 +107,4 @@ Utenfor stilarket: skal e-postmaler, Instagram-bildet, delingsbildet, ikoner og 
 ## Før-bilder og måleskript
 
 Se `baseline/LES-MEG.md`.
+- 17.12.2026, prøve: International Blue (#263CFF) erstatter blue-950 på knapper, bunnfelt, navneplater, åpningen og logoen i toppmenyen. Se siste del av `fase-6-alle-farger.md`.

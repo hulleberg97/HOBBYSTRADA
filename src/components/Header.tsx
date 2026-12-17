@@ -30,6 +30,9 @@ const HELP = [
   ["/kontakt", "Kontakt", "Send oss en melding"],
 ];
 
+/** BRYTER (prøve 17.12.2026): true = logoen i toppmenyen i International Blue (logo-bla.svg). false = den opprinnelige mørke logoen. */
+const LOGO_BLA = true as boolean;
+
 export function Header() {
   const user = useUser();
   const router = useRouter();
@@ -114,7 +117,7 @@ export function Header() {
             }}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/brand/logo.svg" alt="HOBBYSTRADA" width={169} height={28} fetchPriority="high" className="h-[22px] w-auto sm:h-[28px]" />
+            <img src={LOGO_BLA ? "/brand/logo-bla.svg" : "/brand/logo.svg"} alt="HOBBYSTRADA" data-logo={LOGO_BLA ? "bla" : undefined} width={169} height={28} fetchPriority="high" className="h-[22px] w-auto sm:h-[28px]" />
           </Link>
           <nav className="ml-auto hidden items-center gap-1 xl:flex" aria-label="Hovedmeny">
             <Link

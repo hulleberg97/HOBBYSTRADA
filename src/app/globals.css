@@ -173,9 +173,13 @@ html { font-synthesis-weight: none; }
   --action-primary-pressed: var(--blue-700);
   --action-on-primary: #FFFFFF;
   /* Knapper: eierens valg 16.12.2026 = designerens mørkeste blå blue-950, samme som forsidetoppen og bunnfeltet (først blue-900). Valgte filterknapper, sidetall og runde tallmerker bruker samme farge. Sett --knapp-primar: var(--blue-500) for designerens standard (#263CFF). Lenker, fokus og valgt tilstand bruker fortsatt --action-primary. */
-  --knapp-primar: var(--blue-950);
-  --knapp-primar-hover: var(--blue-900);
-  --knapp-primar-trykk: var(--blue-800);
+  /* PRØVE, eierens ønske 17.12.2026: «Hobbystrada-blå» er International Blue (blue-500) i stedet for blue-950. Gjelder knapper,
+     valgte filterknapper og sidetall, bunnfeltet, navneplaten på kortene, åpningen og logoen i toppmenyen (logo-bla.svg).
+     Tilbake til forrige: sett de tre linjene under til blue-950, blue-900 og blue-800, og LOGO_BLA i Header.tsx til false. */
+  --hobbystrada-bla: var(--blue-500);
+  --knapp-primar: var(--hobbystrada-bla);
+  --knapp-primar-hover: var(--blue-600);
+  --knapp-primar-trykk: var(--blue-700);
   --knapp-pa-primar: #FFFFFF;
   /* Bunnfeltet (footer): eierens valg 16.12.2026 = samme blå som forsidetoppen (designerens blue-950, jevn). Sett var(--neutral-900) for nøytral mørk. */
   --bunn-bakgrunn: var(--flate-midnight);
@@ -427,6 +431,8 @@ html[data-tone="1"] header.sticky [data-current="true"], html[data-tone="1"] hea
 /* Menylinje: hvit med gull-linje under (fast, data-meny="c" på <html>) */
 html[data-tone][data-meny="c"] header.sticky { background: #fff; border-bottom: 2px solid var(--stroke-default); }
 html[data-tone][data-meny="c"] header.sticky img[alt="HOBBYSTRADA"] { content: url("/brand/logo.svg"); }
+/* Prøven 17.12.2026: logoen i International Blue når bryteren LOGO_BLA i Header.tsx er på (regelen over bytter ellers tilbake til den mørke) */
+html[data-tone][data-meny="c"] header.sticky img[alt="HOBBYSTRADA"][data-logo="bla"] { content: url("/brand/logo-bla.svg"); }
 html[data-tone][data-meny="c"] header.sticky :is(a, button):not(.bg-primary, .bg-knapp) { color: var(--neutral-900); }
 html[data-tone][data-meny="c"] header.sticky .bg-slate-100, html[data-tone][data-meny="c"] header.sticky [data-current="true"], html[data-tone][data-meny="c"] header.sticky [aria-expanded="true"] { background: var(--neutral-200); color: var(--neutral-900); }
 html[data-tone][data-meny="c"] header.sticky a.bg-primary { background: var(--neutral-900); color: #fff; }
@@ -1263,6 +1269,11 @@ html main :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type
 html[data-tone][data-meny="c"] header.sticky input:not(:focus) { border-color: var(--stroke-control); }
 /* Fokusring på mørke flater: designerens fokusfarge for mørk flate (blue-300) */
 footer :focus-visible, .forside-midnight :focus-visible { outline-color: var(--blue-300); }
+/* På International Blue (prøven 17.12.2026) er den lyseblå fokusringen og den dempede hvite teksten for svake. Ringen blir hvit,
+   og dempet tekst i bunnfeltet og settnavnet på navneplaten blir lysere, så kontrasten holder WCAG AA (minst 4,5:1). */
+footer :focus-visible { outline-color: #fff; }
+footer :is([class*="text-white/5"], [class*="text-white/6"], [class*="text-white/7"]) { color: rgb(255 255 255 / 0.86) !important; }
+.forside-lysgra .fan-navneplate .fan-navneplate-sett { color: rgb(255 255 255 / 0.88) !important; }
 /* Deaktivert hovedknapp: ingen hover, trykk eller glansskygge (opasiteten 0,5 står) */
 :is(a, button).bg-knapp:disabled { background: var(--knapp-primar) !important; }
 :is(a, button).bg-knapp:not(.knapp-pa-mork):disabled { box-shadow: none !important; }
@@ -1282,7 +1293,7 @@ html[data-stil="pro"] .font-heading.pris-tall { font-weight: 600; }
 /* Mørkere enn designerens Midnight etter eierens ønske 16.12.2026: blue-950 → blue-900 → blue-800 (alle fra tokens.css). */
 :root { --gradient-midnight: linear-gradient(135deg, #0B1035 0%, #101754 50%, #111D8A 100%); }
 /* Eierens valg 16.12.2026: jevn blue-950 på forsidetoppen, kortvifta og bunnfeltet. Sett --flate-midnight: var(--gradient-midnight) for overgangen. */
-:root { --flate-midnight: var(--blue-950); }
+:root { --flate-midnight: var(--hobbystrada-bla); }
 .forside-midnight { background: var(--flate-midnight) !important; color: var(--text-inverse); }
 .forside-midnight::before, .forside-midnight::after { display: none !important; }
 .forside-midnight :is(.mt-h, .tl-h), .forside-midnight :is(.mt-h, .tl-h) * { color: var(--text-inverse) !important; -webkit-text-fill-color: var(--text-inverse) !important; background-image: none !important; }
@@ -1388,7 +1399,7 @@ html[data-glans] .fs .fan-slab { background-color: var(--neutral-100); }
    dørene åpner (1,35–2,3 s) uten noen strek i midten først, og alt skjules ved 2,5 s. */
 .apning { display: none; }
 html[data-apning] .apning { display: block; position: fixed; inset: 0; z-index: 200; overflow: hidden; touch-action: none; animation: apning-slutt 0.01s linear 2.5s forwards; }
-.apning-dor { position: absolute; top: 0; bottom: 0; overflow: hidden; background: var(--blue-950); will-change: transform; }
+.apning-dor { position: absolute; top: 0; bottom: 0; overflow: hidden; background: var(--hobbystrada-bla); will-change: transform; }
 /* Venstre dør går én piksel inn over den høyre, så det ikke blir en lys sprekk i midten på skjermer med oddetall i bredden */
 .apning-v { left: 0; right: calc(50% - 1px); box-shadow: inset -1px 0 0 rgb(255 255 255 / 0), 0 0 0 0 rgb(11 16 53 / 0); animation: apning-v 0.95s cubic-bezier(0.76, 0, 0.18, 1) 1.35s forwards; }
 .apning-h { left: 50%; right: 0; box-shadow: inset 1px 0 0 rgb(255 255 255 / 0), 0 0 0 0 rgb(11 16 53 / 0); animation: apning-h 0.95s cubic-bezier(0.76, 0, 0.18, 1) 1.35s forwards; }
