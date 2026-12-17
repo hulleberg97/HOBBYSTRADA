@@ -9,4 +9,4 @@ export const LOGO_NY_LIGGENDE = "/brand/ny/logo-liggende.svg";
 export const LOGO_NY_LIGGENDE_HVIT = "/brand/ny/logo-liggende-hvit-tekst.svg";
 export const LOGO_NY_STAENDE_HVIT = "/brand/ny/logo-staende-hvit-tekst.svg";
 /** Bredde delt på høyde for den liggende logoen */
-export const LOGO_NY_FORHOLD = 607 / 139;
+export const LOGO_NY_FORHOLD = 593 / 125; // filene er beskåret helt inn til logoen, så navnet blir så stort som mulig i menyhøyden

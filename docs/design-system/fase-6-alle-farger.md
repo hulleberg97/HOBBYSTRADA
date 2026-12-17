@@ -119,3 +119,10 @@ Eieren sendte et bilde av en logo (blå flis med to kort som danner en H, gullin
 
 Eieren ville tilbake til den mørkeste blå. `--hobbystrada-bla` er nå blue-950 (#0B1035), med blue-900 og blue-800 for musepeker over og trykk. Logofilene i `public/brand/ny/`, app-ikon, Apple-ikon og favicon er tegnet på nytt i samme farge.
 Navneplaten på kortene i vifta har fått den nye logoens symbol (`public/brand/symbol-ny.svg`, uten bokstaver) i stedet for den gamle H-en, bak samme bryter (`LOGO_NY`). Symbolet tegnes som bakgrunn fordi reglene for kortbildene ellers strekker et `<img>` over hele holderen.
+
+### Skarpere logo (17.12.2026)
+
+Eieren syntes logoen var uskarp, særlig på telefon. Rettet slik:
+- De myke skyggene under kortene og båndet er fjernet fra logofilene og symbolet. Nettlesere, særlig Safari på iPhone, tegner slike skygger i lav oppløsning, så hele symbolet så uklart ut.
+- Logoen i åpningen toner bare inn. Den skaleres ikke lenger, fordi en skalert logo kan bli tegnet i lav oppløsning.
+- Den liggende logoen er beskåret helt inn til formene, så navnet blir så stort som mulig. Toppmenyen: 29 px høy under 390 px bredde, 32 px på telefon, 40 px på nettbrett og 48 px på PC (26 px under 360 px).

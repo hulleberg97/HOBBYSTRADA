@@ -1416,7 +1416,9 @@ html[data-apning] .apning { display: block; position: fixed; inset: 0; z-index: 
 .apning-v > svg { left: calc(100% - 1px); }
 .apning-h > svg { left: 0; }
 /* Den nye logoen (src/lib/logo-ny.ts) er stående, med symbolet over navnet */
-.apning-dor > img { position: absolute; top: 50%; width: min(80vw, 150vh); max-width: none; height: auto; opacity: 0; transform: translate(-50%, -50%) scale(0.965); animation: apning-logo 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s forwards; }
+/* Bare toning, ingen skalering: en skalert logo kan bli tegnet i lav oppløsning og se uskarp ut (eieren 17.12.2026) */
+.apning-dor > img { position: absolute; top: 50%; width: min(80vw, 150vh); max-width: none; height: auto; opacity: 0; transform: translate(-50%, -50%); animation: apning-logo-ny 0.7s ease-out 0.1s forwards; }
+@keyframes apning-logo-ny { to { opacity: 1; } }
 .apning-v > img { left: calc(100% - 1px); }
 .apning-h > img { left: 0; }
 @keyframes apning-logo { to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
