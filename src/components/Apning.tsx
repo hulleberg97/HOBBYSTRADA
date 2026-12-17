@@ -11,8 +11,10 @@ const VARER_MS = 2500;
 
 /**
  * Åpningen på forsiden: hele logoen på mørk blå bakgrunn, så en tynn lys stripe i midten, og to dører som glir fra hverandre.
- * Vises én gang per besøk (per fane), og bare når forsiden er den første siden som lastes. Alt er skjult til det lille skriptet
- * under slår det på, så besøkende uten JavaScript og søkemotorer ser siden med en gang. Selve bevegelsen er ren CSS.
+ * Vises hver gang forsiden lastes helt (første besøk og hver oppfriskning), likt på telefon og PC. Den vises ikke når man
+ * blar tilbake til forsiden inne på nettsiden. Alt er skjult til det lille skriptet under slår det på, så besøkende uten
+ * JavaScript og søkemotorer ser siden med en gang. Selve bevegelsen er ren CSS. Testskript slår den av med
+ * sessionStorage "hs-apning-av".
  * Med «mindre bevegelse» slått på tones åpningen bort uten at dørene beveger seg.
  */
 export function Apning() {
@@ -27,7 +29,7 @@ export function Apning() {
     <>
       <script
         dangerouslySetInnerHTML={{
-          __html: `(function(){try{var s=sessionStorage;if(s.getItem("hs-apning"))return;s.setItem("hs-apning","1");var h=document.documentElement;h.setAttribute("data-apning","vis");setTimeout(function(){h.removeAttribute("data-apning")},${VARER_MS + 300})}catch(e){}})()`,
+          __html: `(function(){try{if(sessionStorage.getItem("hs-apning-av"))return}catch(e){}try{var h=document.documentElement;h.setAttribute("data-apning","vis");setTimeout(function(){h.removeAttribute("data-apning")},${VARER_MS + 300})}catch(e){}})()`,
         }}
       />
       <div className="apning" aria-hidden="true">
