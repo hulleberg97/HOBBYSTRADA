@@ -45,7 +45,7 @@ export function Footer() {
             <Link className="inline-block" aria-label="HOBBYSTRADA" href="/">
               {LOGO_NY ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={LOGO_NY_LIGGENDE_HVIT} alt="HOBBYSTRADA" width={Math.round(40 * LOGO_NY_FORHOLD)} height={40} className="h-[40px] w-auto" />
+                <img src={LOGO_NY_LIGGENDE_HVIT} alt="HOBBYSTRADA" width={Math.round(32 * LOGO_NY_FORHOLD)} height={32} className="h-[32px] w-auto" />
               ) : (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src="/brand/logo-hvit.svg" alt="HOBBYSTRADA" width={169} height={28} className="h-[28px] w-auto" />

@@ -125,7 +125,7 @@ export function Slab({
         {LOGO_NY ? (
           // Den nye logoens symbol (src/lib/logo-ny.ts). Har ingen bokstaver, så filen ligger i git. Tegnes som bakgrunn,
           // ikke <img>, fordi reglene for kortbildene i vifta ellers strekker det over hele holderen.
-          <span aria-hidden="true" className="block h-[22px] shrink-0 bg-[url('/brand/symbol-ny.svg?v=3')] bg-contain bg-center bg-no-repeat [aspect-ratio:575/661] sm:h-[28px]" />
+          <span aria-hidden="true" className="block h-[22px] shrink-0 bg-[url('/brand/symbol-ny.svg?v=4')] bg-contain bg-center bg-no-repeat [aspect-ratio:1/1] sm:h-[28px]" />
         ) : (
           <Mark className="h-[20px] w-auto shrink-0 sm:h-[26px]" cards="#f7f3ea" bar="#cfa653" />
         )}

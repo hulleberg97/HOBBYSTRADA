@@ -146,3 +146,27 @@ Eieren syntes overskriften ikke sto bra og at noe føltes «off». Tre skisser b
 - Underteksten er midtstilt. Knappene er like brede og fyller bredden.
 - Tekst, knapper og vifte står samlet midt på skjermen, med 29–44 px mellom knappene og kortene. Resten av høyden fordeles likt over og under. Dette erstatter 40/60-delingen eieren ba om tidligere.
 - På svært lave skjermer (rundt 560 px) er innholdet fortsatt høyere enn skjermen, og infolinjen ligger rett under kanten.
+
+## Ny logo: «Bredere hakk» med navnet i små bokstaver (eieren 17.12.2026)
+
+Eieren ba om en bedre logo og valgte retning gjennom flere runder med skisser: en H som blokk («Blokka»), med skrå hakk,
+delt av en tynn skrå spalte, og til slutt versjonen «Bredere hakk». Eieren valgte blue-950 som farge og ba om at logoen
+legges på hele testsiden.
+
+- **Merket:** en rett, avrundet blokk med to brede, skrå hakk (oppe og nede) og en tynn skrå spalte gjennom midten. Sammen
+  leses formen som en H, og de to halvdelene minner om to kort ved siden av hverandre. Ingen gradient, skygge eller glød.
+- **Navnet:** «hobbystrada» med små bokstaver i Suisse Intl Semibold 600, sporing −0,04 em (som designerens overskrifter).
+- **Farger:** blue-950 (#0B1035) på lyse flater, hvit på mørke. Designerens International Blue er ikke brukt i logoen;
+  det er eierens valg, på linje med knappene og bunnfeltet på testsiden.
+- **Mål:** avstand merke til navn 0,3 × merkehøyden, navnets skriftstørrelse 0,66 × merkehøyden, navnet midtstilt loddrett.
+  Stående versjon: avstand 0,24 × og skriftstørrelse 0,42 × merkehøyden. Luft rundt logoen: minst en halv merkehøyde.
+- **Hvor:** toppmenyen (26–36 px høy, 22 px på telefoner under 360 px), bunnfeltet (32 px, hvit), åpningen (stående, hvit),
+  navneplaten i kortvifta (merket alene, hvitt), app-ikonet, iPhone-ikonet og merket i nettleserfanen (blue-950 flis med
+  hvitt merke), og Instagram-bildene fra admin (hvit liggende logo når filen finnes).
+- **Filer:** logoene med navn ligger i `public/brand/ny/` og er ikke i git, fordi navnet er tegnet med bokstavformene fra
+  Suisse Intl. Merket alene (`public/brand/symbol-ny.svg`, `symbol-ny-mork.svg`, `app-ikon.svg`) og ikonene har ingen
+  bokstaver og ligger i git. Filadressene har `?v=4`, så nettlesere henter de nye filene.
+- **Ikke endret:** delingsbildet (`opengraph-image.jpg`) og de gamle logofilene, som fortsatt ligger bak bryteren
+  `LOGO_NY` i `src/lib/logo-ny.ts`.
+- **Designeren bes vurdere:** selve logoen, at den står i blue-950 og ikke i International Blue, og om lisensen for
+  Suisse Intl dekker bruk i logo.

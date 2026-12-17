@@ -50,7 +50,7 @@ export async function igImage({ player, set, price, image }: { player: string; s
     suisse(),
     readFile(pub("fonts/Inter-500.otf")),
     readFile(pub("fonts/Inter-800.otf")),
-    readFile(pub("brand/logo-hvit.svg"), "utf8"),
+    readFile(pub("brand/ny/logo-liggende-hvit-tekst.svg"), "utf8").catch(() => readFile(pub("brand/logo-hvit.svg"), "utf8")),
   ]);
   // All tekst i Suisse Intl. Mangler filene, brukes Inter for all tekst (ingen serif).
   const family = suisseFonts ? "Suisse Intl" : "Inter";

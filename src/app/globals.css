@@ -439,7 +439,7 @@ html[data-tone][data-meny="c"] header.sticky img[alt="HOBBYSTRADA"] { content: u
 html[data-tone][data-meny="c"] header.sticky img[alt="HOBBYSTRADA"][data-logo="bla"] { content: url("/brand/logo-bla.svg"); }
 /* Den nye logoen (src/lib/logo-ny.ts): reglene over skal ikke bytte den ut */
 html[data-tone] header.sticky img[alt="HOBBYSTRADA"][data-logo="ny"] { content: normal; }
-html[data-tone="1"]:not([data-meny="c"]) header.sticky img[alt="HOBBYSTRADA"][data-logo="ny"] { content: url("/brand/ny/logo-liggende-hvit-tekst.svg?v=3"); }
+html[data-tone="1"]:not([data-meny="c"]) header.sticky img[alt="HOBBYSTRADA"][data-logo="ny"] { content: url("/brand/ny/logo-liggende-hvit-tekst.svg?v=4"); }
 html[data-tone][data-meny="c"] header.sticky :is(a, button):not(.bg-primary, .bg-knapp) { color: var(--neutral-900); }
 html[data-tone][data-meny="c"] header.sticky .bg-slate-100, html[data-tone][data-meny="c"] header.sticky [data-current="true"], html[data-tone][data-meny="c"] header.sticky [aria-expanded="true"] { background: var(--neutral-200); color: var(--neutral-900); }
 html[data-tone][data-meny="c"] header.sticky a.bg-primary { background: var(--neutral-900); color: #fff; }
@@ -693,7 +693,7 @@ html[data-linje="s6"][data-ot="u1"] .tittel-under { -webkit-text-fill-color: var
 @media (max-width: 359px) {
   header.sticky > div { gap: 0.5rem; padding-inline: 0.75rem; }
   header.sticky img[alt="HOBBYSTRADA"] { height: 19px; }
-  header.sticky img[alt="HOBBYSTRADA"][data-logo="ny"] { height: 26px; } /* den nye logoen er høyere og smalere: 26 px gir samme bredde som den gamle på 19 px */
+  header.sticky img[alt="HOBBYSTRADA"][data-logo="ny"] { height: 22px; } /* navnet er stort i den nye logoen: 22 px høyde gir omtrent samme bredde som den gamle på 19 px */
   header.sticky .ml-auto { gap: 0; }
   header.sticky .ml-auto > a, header.sticky .ml-auto > button { width: 2.25rem; height: 2.25rem; }
 }
@@ -1386,7 +1386,7 @@ html[data-glans] .fs .fan-slab { background-color: var(--neutral-100); }
   body:not(:has(.bunnmeny)) header.sticky .hode-ikoner:has(a[aria-label="Varsler"]) { gap: 2px; }
   body:not(:has(.bunnmeny)) header.sticky .hode-ikoner:has(a[aria-label="Varsler"]) > :is(a, button) { width: 36px; }
 }
-@media (max-width: 374px) and (pointer: coarse) { body:not(:has(.bunnmeny)) header.sticky .hode-ikoner:has(a[aria-label="Varsler"]) { margin-left: auto; } body:not(:has(.bunnmeny)) header.sticky:has(a[aria-label="Varsler"]) img { height: 19px; } body:not(:has(.bunnmeny)) header.sticky:has(a[aria-label="Varsler"]) img[data-logo="ny"] { height: 26px; } }
+@media (max-width: 374px) and (pointer: coarse) { body:not(:has(.bunnmeny)) header.sticky .hode-ikoner:has(a[aria-label="Varsler"]) { margin-left: auto; } body:not(:has(.bunnmeny)) header.sticky:has(a[aria-label="Varsler"]) img { height: 19px; } body:not(:has(.bunnmeny)) header.sticky:has(a[aria-label="Varsler"]) img[data-logo="ny"] { height: 22px; } }
 @media (max-width: 359px) and (pointer: coarse) { body:not(:has(.bunnmeny)) header.sticky .hode-logg-vis { width: 40px; height: 40px; padding: 0; justify-content: center; background: none; } body:not(:has(.bunnmeny)) header.sticky .hode-logg-vis .hode-logg-tekst { display: none; } body:not(:has(.bunnmeny)) header.sticky .hode-logg-vis svg { width: 20px; height: 20px; } }
 @media (max-width: 349px) and (pointer: coarse) { body:not(:has(.bunnmeny)) header.sticky .hode-hjerte { display: none; } }
 
@@ -1430,7 +1430,7 @@ html[data-apning] .apning { display: block; position: fixed; inset: 0; z-index: 
 .apning-h > svg { left: 0; }
 /* Den nye logoen (src/lib/logo-ny.ts) er stående, med symbolet over navnet */
 /* Bare toning, ingen skalering: en skalert logo kan bli tegnet i lav oppløsning og se uskarp ut (eieren 17.12.2026) */
-.apning-dor > img { position: absolute; top: 50%; width: min(80vw, 150vh); max-width: none; height: auto; opacity: 0; transform: translate(-50%, -50%); animation: apning-logo-ny 0.7s ease-out 0.1s forwards; }
+.apning-dor > img { position: absolute; top: 50%; width: min(72vw, 86vh); max-width: none; height: auto; opacity: 0; transform: translate(-50%, -50%); animation: apning-logo-ny 0.7s ease-out 0.1s forwards; }
 @keyframes apning-logo-ny { to { opacity: 1; } }
 .apning-v > img { left: calc(100% - 1px); }
 .apning-h > img { left: 0; }

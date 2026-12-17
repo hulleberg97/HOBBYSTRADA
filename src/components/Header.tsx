@@ -119,7 +119,7 @@ export function Header() {
           >
             {LOGO_NY ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={LOGO_NY_LIGGENDE} alt="HOBBYSTRADA" data-logo="ny" width={Math.round(48 * LOGO_NY_FORHOLD)} height={48} fetchPriority="high" className="h-[29px] w-auto min-[390px]:h-[32px] sm:h-[40px] lg:h-[48px]" />
+              <img src={LOGO_NY_LIGGENDE} alt="HOBBYSTRADA" data-logo="ny" width={Math.round(36 * LOGO_NY_FORHOLD)} height={36} fetchPriority="high" className="h-[26px] w-auto min-[390px]:h-[28px] sm:h-[32px] lg:h-[36px]" />
             ) : (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={LOGO_BLA ? "/brand/logo-bla.svg" : "/brand/logo.svg"} alt="HOBBYSTRADA" data-logo={LOGO_BLA ? "bla" : undefined} width={169} height={28} fetchPriority="high" className="h-[22px] w-auto sm:h-[28px]" />

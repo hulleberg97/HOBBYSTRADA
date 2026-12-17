@@ -28,7 +28,7 @@ export function Apning() {
   if (!APNING) return null;
   const logo = LOGO_NY ? (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={LOGO_NY_STAENDE_HVIT} alt="" width={862} height={439} fetchPriority="high" />
+    <img src={LOGO_NY_STAENDE_HVIT} alt="" width={855} height={582} fetchPriority="high" />
   ) : (
     // Symbolet tegnes fra (0, 0) i dette bildet, så utsnittet her starter på null og har bare logoens bredde og høyde
     <svg viewBox={`0 0 ${LOGO_HVIT_VIEWBOX.split(" ").slice(2).join(" ")}`} role="presentation" focusable="false">
