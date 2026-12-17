@@ -149,12 +149,15 @@ export function Header() {
             </div>
           </nav>
           <div className="hode-ikoner ml-auto flex items-center gap-1.5 xl:ml-0">
+            {/* Telefon uten bunnmeny: «Logg inn» står også i toppmenyen når man ikke er logget inn (hode-logg-vis, se globals.css).
+                Innlogget er det ikke plass ved siden av de fem ikonene, og «Min side» ligger da i menyen (☰). */}
             <Link
-              className="hidden h-10 items-center gap-2 rounded-full bg-slate-100 px-4 text-sm font-medium tracking-[-0.01em] text-slate-700 transition hover:bg-slate-200 sm:flex"
+              className={`${!BUNNMENY && user === null ? "hode-logg-vis " : ""}hidden h-10 items-center gap-2 rounded-full bg-slate-100 px-4 text-sm font-medium tracking-[-0.01em] text-slate-700 transition hover:bg-slate-200 sm:flex`}
               href={user ? "/account" : "/auth/login"}
+              aria-label={user ? "Min side" : "Logg inn"}
             >
               <CircleUserIcon className="h-[18px] w-[18px]" strokeWidth={1.75} aria-hidden="true" />
-              {user ? "Min side" : "Logg inn"}
+              <span className="hode-logg-tekst">{user ? "Min side" : "Logg inn"}</span>
             </Link>
             <button
               type="button"

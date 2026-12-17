@@ -1360,11 +1360,14 @@ html[data-glans] .fs .fan-slab { background-color: var(--neutral-100); }
    Innlogget er det fem ikoner: de står da tettere, og på de smaleste skjermene er logoen litt mindre. Favoritter ligger også i menyen. */
 @media (max-width: 639px) and (pointer: coarse) {
   body:not(:has(.bunnmeny)) header.sticky > div:first-child { gap: 12px; }
+  /* «Logg inn» i toppmenyen når man ikke er logget inn. Under 360 px er det bare plass til ikonet. */
+  body:not(:has(.bunnmeny)) header.sticky .hode-logg-vis { display: flex; height: 36px; padding-inline: 12px; gap: 6px; font-size: 13px; white-space: nowrap; }
   body:not(:has(.bunnmeny)) header.sticky .hode-sok { order: 1; }
   body:not(:has(.bunnmeny)) header.sticky .hode-meny { order: 2; }
   body:not(:has(.bunnmeny)) header.sticky .hode-ikoner:has(a[aria-label="Varsler"]) { gap: 2px; }
   body:not(:has(.bunnmeny)) header.sticky .hode-ikoner:has(a[aria-label="Varsler"]) > :is(a, button) { width: 36px; }
 }
 @media (max-width: 374px) and (pointer: coarse) { body:not(:has(.bunnmeny)) header.sticky .hode-ikoner:has(a[aria-label="Varsler"]) { margin-left: auto; } body:not(:has(.bunnmeny)) header.sticky:has(a[aria-label="Varsler"]) img { height: 19px; } }
+@media (max-width: 359px) and (pointer: coarse) { body:not(:has(.bunnmeny)) header.sticky .hode-logg-vis { width: 40px; height: 40px; padding: 0; justify-content: center; background: none; } body:not(:has(.bunnmeny)) header.sticky .hode-logg-vis .hode-logg-tekst { display: none; } body:not(:has(.bunnmeny)) header.sticky .hode-logg-vis svg { width: 20px; height: 20px; } }
 @media (max-width: 349px) and (pointer: coarse) { body:not(:has(.bunnmeny)) header.sticky .hode-hjerte { display: none; } }
 

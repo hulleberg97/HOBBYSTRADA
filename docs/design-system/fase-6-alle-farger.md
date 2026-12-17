@@ -85,4 +85,4 @@ Disse endrer oppsett og navigasjon, som manualen sier skal bevares. De er eieren
 - Innlogget på telefon er det fem ikoner. De er da 36 px brede med 2 px mellomrom, logoen er 19 px høy under 375 px, og hjertet skjules under 350 px. Dette er kontrollert ved å legge ikonene inn i siden i nettleseren, ikke med en ekte innlogging.
 - Telefonforsiden: overskrift (én linje), undertekst og knapper står over vifta (`TL_OPPSETT = "over"`, klassen `.tl-over`). Vifta har tre hele kort i bredden (`OPPSETT.telefonTre`, `tett="tre"`) og går som på PC. Pilene er 40 px og infolinjen 46 px høy. Oppsettet med vifta til høyre (`"side"`) ligger bak bryteren.
 - Overskriftene «Ingen mellomledd», «Handle trygt» og «Selg raskere» er 32 px på telefon og 44 px på PC (var 24 og 32). Ingressen under er 16 og 18 px (var 14 og 15).
-
+- «Logg inn» står i toppmenyen på telefon når man ikke er logget inn (`hode-logg-vis` i `Header.tsx`): en grå knapp med ikon og tekst, 36 px høy. Under 360 px vises bare ikonet. Innlogget er det ikke plass ved siden av de fem ikonene, og «Min side» ligger da i menyen (☰).
