@@ -294,7 +294,7 @@ Eieren ba om at alt fra testsiden overføres til den ekte siden, og at utvikling
 
 Min side, meldinger, salgsskjema, kvittering, annonseløft og admin er gått gjennom i en lokal kopi med oppdiktet database og oppdiktede brukere (ikke på den ekte siden, og uten ekte kontoer). Hele flyten ble prøvd: legge ut annonse i fire steg, bud, avslag, nytt bud, godta, sendingsnummer, adresse, slette samtale og at den kommer tilbake, merk som solgt, skjul, legg ut igjen, slett, lagret søk, godkjenning og rapport i admin, og utlogging. Ingen funksjonsfeil.
 
-Rettet på `testside` (ikke live): «79 kr» delte seg på to linjer i kvitteringen, firmablokken i kvitteringen var høyrestilt på telefon, fanen «Konto» på Min side var kuttet på telefon, og tittelen på Min side ble klemt sammen på PC når annonsen hadde aktivt løft.
+Rettet, og satt live 18.12.2026 etter «Sett rettelsene live»: «79 kr» delte seg på to linjer i kvitteringen, firmablokken i kvitteringen var høyrestilt på telefon, fanen «Konto» på Min side var kuttet på telefon, og tittelen på Min side ble klemt sammen på PC når annonsen hadde aktivt løft.
 
 Står igjen: merket «Toppannonse» i annonsevelgeren på annonseløft-siden får ikke plass på telefon med tre kort i bredden (vises som «Toppa…»). Krever et valg: to kort i bredden på telefon, eller kortere merketekst.
 
