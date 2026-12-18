@@ -284,5 +284,7 @@ Eieren ba om at alt fra testsiden overføres til den ekte siden, og at utvikling
 - **«Gullmerke og gullramme»** er byttet til «eget merke og egen ramme» i pakkebeskrivelsen, bekreftelsen og salgsvilkårene (datoen der er 18. desember 2026), og «gullmerke» til «eget merke» i fire andre tekster. Eieren gjorde dette selv uten tekst fra Låvli og bør sende ordlyden dit.
 - **Bare på testadressen, ikke på den ekte siden:** skjult eksempelmerke (`NEXT_PUBLIC_SKJUL_EKSEMPELMERKE`) og meldinger på eksempelannonser (`NEXT_PUBLIC_EKSEMPEL_MELDINGER`). Begge settes bare i opplastingen til testadressen.
 - **Tilbake til forrige versjon:** den gamle siden er Vercel-utrullingen `dpl_GnEhZuhfYPATaCoS3aJQsG4HmsZD` (commit `3e4c343`). Den kan settes som gjeldende igjen i Vercel («Promote»/«Rollback»).
-- **Ikke oppdatert:** delingsbildet (opengraph), e-postene og Instagram-bildet bruker fortsatt den gamle logoen.
+- **Ny logo og nye farger overalt (18.12.2026):** delingsbildet (`src/app/opengraph-image.jpg`), e-posthodet og logofilene i `public/email/`, knappen i e-postene og kortillustrasjonen uten bilde (`CardArt`). En telling på 24 sider (PC og telefon) viste bare Suisse Intl, bare den nye logoen og ingen farger utenfor designerens palett. Instagram-bildet bruker den nye logoen, men skriften Inter, fordi tegneren ikke leser `.woff2`.
+- **Eksempelannonser (18.12.2026):** man kan sende melding, men ikke gi bud eller betale. «Ikke til salgs – eksempelannonse» står fortsatt. Sperren mot bud og betaling er den som er avklart med Låvli.
+- **Feil rettet samme dag:** tastaturrettelsen i gjennomgangen klippet scenen på PC, så venstre kort i vifta ble kuttet. `.mag-kortscene` skal ha `overflow: visible`.
 

@@ -95,7 +95,7 @@ export function brandedEmail({
         ${code ? `<p style="margin:0 0 28px;padding:16px;background:#F7F8FB;border:1px solid #DDDFEA;border-radius:12px;text-align:center;font-size:30px;font-weight:600;letter-spacing:8px;color:#13151B">${esc(code)}</p>` : ""}
         ${
           button && url
-            ? `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 28px"><tr><td style="border-radius:8px;background:#101754">
+            ? `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 28px"><tr><td style="border-radius:8px;background:#0B1035">
           <a href="${esc(url)}" style="display:inline-block;padding:15px 30px;font-family:${font};font-size:16px;font-weight:600;color:#FFFFFF;text-decoration:none;border-radius:8px">${esc(button)}&nbsp;&rarr;</a>
         </td></tr></table>`
             : ""
