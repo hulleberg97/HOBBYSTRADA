@@ -14,9 +14,12 @@ export const EKS_I_KARUSELL = EKS_MERKE_FORSIDE === "alle";
 export const EKS_PA_ANNONSEKORT = EKS_MERKE_FORSIDE !== "ingen";
 
 /**
- * BRYTER, bare for testadressen: med NEXT_PUBLIC_EKSEMPEL_MELDINGER=1 kan eksempelannonser få meldinger og bud som vanlige annonser,
+ * Eksempelannonser er ikke til salgs. Man kan sende melding om dem (eieren 18.12.2026), men ikke gi bud eller betale.
+ * «Ikke til salgs – eksempelannonse» står fortsatt på annonsen.
+ *
+ * BRYTER, bare for testadressen: med NEXT_PUBLIC_EKSEMPEL_MELDINGER=1 kan eksempelannonser også få bud som vanlige annonser,
  * så chatten kan prøves med en annen bruker (eieren 17.12.2026). Verdien settes bare i opplastingen til testadressen.
- * Skal aldri settes på den ekte siden: der er kortene ikke til salgs, og sperren er avklart med juridisk rådgiver (Låvli).
+ * Skal aldri settes på den ekte siden: der er kortene ikke til salgs, og sperren mot bud og betaling er avklart med juridisk rådgiver (Låvli).
  * Med bryteren på får kjøperen også Vipps-lenken til selgeren når et bud er godtatt (eieren 17.12.2026). En betaling der er ekte penger.
  */
 /** Testadressen bygges med NEXT_PUBLIC_SKJUL_EKSEMPELMERKE=1 (eierens ønske 16.12.2026). Da skjules også tekstene som nevner eksempler

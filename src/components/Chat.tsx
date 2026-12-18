@@ -471,7 +471,7 @@ export function Chat({ conversation: c, initial }: { conversation: Conversation;
           </div>
         )}
         <div className="flex items-end gap-2">
-          {c.role === "buyer" && (
+          {c.role === "buyer" && !c.noOffers && (
             <button
               type="button"
               onClick={() => setOffer(offer === null ? "" : null)}

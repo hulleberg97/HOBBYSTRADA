@@ -197,7 +197,7 @@ export default async function ListingPage({ params }: Props) {
                   <div className="mt-4 rounded-3xl bg-slate-900 p-5 text-white ring-1 ring-inset ring-slate-900">
                     <p className="text-sm font-semibold">Dette er en eksempelannonse</p>
                     <p className="mt-1.5 text-sm leading-relaxed text-white/80">
-                      Annonsen viser hvordan HOBBYSTRADA fungerer. Kortet tilhører HOBBYSTRADA og er ikke til salgs. Du kan ikke sende melding, gi bud eller
+                      Annonsen viser hvordan HOBBYSTRADA fungerer. Kortet tilhører HOBBYSTRADA og er ikke til salgs. Du kan sende melding, men du kan ikke gi bud eller
                       betale for kortet.
                     </p>
                   </div>

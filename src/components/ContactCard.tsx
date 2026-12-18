@@ -28,6 +28,8 @@ export function ContactCard({ listing: l }: { listing: Listing }) {
   const router = useRouter();
   const loginHref = `/auth/login?next=${encodeURIComponent(`/annonse/${l.slug}`)}`;
   const own = Boolean(user && l.ownerId && user.id === l.ownerId);
+  // Eksempelannonser er ikke til salgs: man kan sende melding, men ikke gi bud (på testadressen kan bud være slått på)
+  const kunMelding = Boolean(l.isExample) && !EKS_MELDINGER;
 
   useEffect(() => {
     const el = card.current;
@@ -141,7 +143,7 @@ export function ContactCard({ listing: l }: { listing: Listing }) {
           </div>
         </div>
         )}
-        {l.status === "active" && l.isExample && !EKS_MELDINGER && (
+        {l.status === "active" && kunMelding && (
           <div className="mt-5">
             <p
               aria-disabled="true"
@@ -151,8 +153,8 @@ export function ContactCard({ listing: l }: { listing: Listing }) {
             </p>
           </div>
         )}
-        {l.status === "active" && (!l.isExample || EKS_MELDINGER) && (
-          <div className="mt-5">
+        {l.status === "active" && (
+          <div className={kunMelding ? "mt-2.5" : "mt-5"}>
             <div className="grid gap-2.5">
               {own ? (
                 <Link
@@ -186,7 +188,7 @@ export function ContactCard({ listing: l }: { listing: Listing }) {
             {open && user && !own && (
               <div className="mt-4 border-t border-slate-100 pt-4">
                 <form className="grid gap-3" onSubmit={send}>
-                  <div role="tablist" aria-label="Type melding" className="grid grid-cols-2 gap-1 rounded-full bg-slate-100 p-1 text-sm font-medium tracking-[-0.01em]">
+                  <div role="tablist" aria-label="Type melding" hidden={kunMelding} className="grid grid-cols-2 gap-1 rounded-full bg-slate-100 p-1 text-sm font-medium tracking-[-0.01em] [&[hidden]]:hidden">
                     {(
                       [
                         ["question", "Still et spørsmål"],
@@ -205,7 +207,7 @@ export function ContactCard({ listing: l }: { listing: Listing }) {
                       </button>
                     ))}
                   </div>
-                  {mode === "offer" && (
+                  {mode === "offer" && !kunMelding && (
                     <div className="relative">
                       <input
                         name="offer"
@@ -229,7 +231,7 @@ export function ContactCard({ listing: l }: { listing: Listing }) {
                     className={`${input} py-3`}
                     key={mode}
                     defaultValue={
-                      mode === "offer" ? `Hei! Jeg vil gjerne by på «${l.title}». Gi meg beskjed om budet passer.` : `Hei! Er «${l.title}» fortsatt til salgs?`
+                      kunMelding ? `Hei! Jeg har et spørsmål om «${l.title}».` : mode === "offer" ? `Hei! Jeg vil gjerne by på «${l.title}». Gi meg beskjed om budet passer.` : `Hei! Er «${l.title}» fortsatt til salgs?`
                     }
                   />
                   <p className="text-xs text-slate-500">Meldingen sendes i chatten på HOBBYSTRADA. E-postadressen din deles ikke med selgeren.</p>
@@ -266,7 +268,7 @@ export function ContactCard({ listing: l }: { listing: Listing }) {
           </Link>
         </div>
       </div>
-      {l.status === "active" && !own && (!l.isExample || EKS_MELDINGER) && (
+      {l.status === "active" && !own && !kunMelding && (
         <div
           data-open={barOpen ? "true" : undefined}
           aria-hidden={!barOpen}
