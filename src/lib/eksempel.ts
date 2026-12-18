@@ -19,4 +19,8 @@ export const EKS_PA_ANNONSEKORT = EKS_MERKE_FORSIDE !== "ingen";
  * Skal aldri settes på den ekte siden: der er kortene ikke til salgs, og sperren er avklart med juridisk rådgiver (Låvli).
  * Med bryteren på får kjøperen også Vipps-lenken til selgeren når et bud er godtatt (eieren 17.12.2026). En betaling der er ekte penger.
  */
+/** Testadressen bygges med NEXT_PUBLIC_SKJUL_EKSEMPELMERKE=1 (eierens ønske 16.12.2026). Da skjules også tekstene som nevner eksempler
+ *  i markedet og på selgersiden. Den ekte nettsiden viser alltid merket og tekstene. */
+export const EKS_SKJULT = process.env.NEXT_PUBLIC_SKJUL_EKSEMPELMERKE === "1";
+
 export const EKS_MELDINGER = process.env.NEXT_PUBLIC_EKSEMPEL_MELDINGER === "1";

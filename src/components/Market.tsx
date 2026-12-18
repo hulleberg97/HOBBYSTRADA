@@ -10,6 +10,7 @@ import { EMPTY, TYPES, typeLabel, activeCount, applyFilters, parseFilters, sortL
 import { FilterPanel } from "./FilterPanel";
 import { SearchSuggest } from "./SearchSuggest";
 import { SaveSearchButton } from "./SaveSearchButton";
+import { EKS_SKJULT } from "@/lib/eksempel";
 import type { Listing } from "@/lib/types";
 
 // 24 går opp i 2, 3 og 4 i bredden, så siste rad på siden alltid er full
@@ -126,7 +127,7 @@ export function MarketView({ listings, search }: { listings: Listing[]; search: 
         </section>
       </div>
       <div className="filter-bar z-20 mt-6 border-b border-slate-200 bg-background/95 backdrop-blur md:sticky md:top-[72px]">
-        <div className="markt-rad1 mx-auto flex max-w-[1320px] flex-row items-center gap-3 px-4 py-3 sm:px-6 lg:px-8">
+        <div className="markt-rad1 mx-auto flex max-w-[1320px] flex-row items-start gap-3 px-4 py-3 sm:px-6 md:items-center lg:px-8">
           {/* På mobil skal filterknappen aldri klemmes; sorteringen og lenken får resten og bryter om nødvendig */}
           <nav aria-label="Kategorier" className="shrink-0 md:min-w-0 md:flex-1">
             <ul className="-mx-1 flex gap-2 overflow-x-auto px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
@@ -228,7 +229,7 @@ export function MarketView({ listings, search }: { listings: Listing[]; search: 
           <span className="text-sm text-slate-500" aria-live="polite">
             {(() => {
               // Eksempelannonser telles for seg, så tallet for annonser til salgs stemmer
-              const ex = result.filter((l) => l.isExample).length;
+              const ex = EKS_SKJULT ? 0 : result.filter((l) => l.isExample).length;
               const real = result.length - ex;
               return ex ? `${real} ${real === 1 ? "annonse" : "annonser"} + ${ex} ${ex === 1 ? "eksempel" : "eksempler"}` : `${result.length} treff`;
             })()}

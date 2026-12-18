@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { CalendarIcon, MapPinIcon, PackageCheckIcon, TagIcon, type LucideIcon } from "lucide-react";
 import { ListingCard } from "@/components/ListingCard";
 import { VerifiedBadge } from "@/components/VerifiedBadge";
+import { EKS_SKJULT } from "@/lib/eksempel";
 import { getSellerListings } from "@/lib/listings";
 import { adminClient } from "@/lib/supabase-admin";
 
@@ -28,7 +29,7 @@ async function load(id: string) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const s = await load((await params).id);
-  return s ? { title: s.listings.every((l) => l.isExample) ? `${s.name} – eksempelannonser` : `${s.name} – kort til salgs` } : { title: "Fant ikke selgeren" };
+  return s ? { title: !EKS_SKJULT && s.listings.every((l) => l.isExample) ? `${s.name} – eksempelannonser` : `${s.name} – kort til salgs` } : { title: "Fant ikke selgeren" };
 }
 
 export default async function SellerPage({ params }: Props) {
@@ -36,7 +37,7 @@ export default async function SellerPage({ params }: Props) {
   if (!s) notFound();
   const active = s.listings.filter((l) => l.status === "active");
   // Eksempelannonser fra HOBBYSTRADA er ikke til salgs, og vises aldri som solgt
-  const examples = active.filter((l) => l.isExample);
+  const examples = EKS_SKJULT ? [] : active.filter((l) => l.isExample);
   const onlyExamples = examples.length > 0 && examples.length === active.length;
   const sold = s.listings.filter((l) => l.status === "sold" && !l.isExample);
   const places = [...new Set(s.listings.map((l) => l.location).filter(Boolean))];

@@ -47,7 +47,7 @@ export function PageHeader({
         className="group mx-auto max-w-[1320px] px-4 py-10 data-[center=true]:text-center sm:px-6 sm:py-14 lg:px-8"
       >
         <Eyebrow center={center}>{eyebrow}</Eyebrow>
-        <h1 className="mt-3 font-heading text-[2rem] font-bold leading-[1.05] tracking-[-0.03em] text-slate-950 sm:text-[44px]">{title}</h1>
+        <h1 className="mt-3 font-heading text-[clamp(1.6rem,8.6vw,2rem)] font-bold leading-[1.05] tracking-[-0.03em] text-slate-950 sm:text-[44px]">{title}</h1>
         {lead && <p className="mt-3 max-w-xl text-base text-slate-600 group-data-[center=true]:mx-auto sm:text-lg">{lead}</p>}
         {children}
       </div>

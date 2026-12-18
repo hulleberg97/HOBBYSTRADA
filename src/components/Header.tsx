@@ -60,6 +60,14 @@ export function Header() {
     };
   }, [help]);
 
+  // Esc lukker telefonmenyen
+  useEffect(() => {
+    if (!menu) return;
+    const close = (e: KeyboardEvent) => e.key === "Escape" && setMenu(false);
+    document.addEventListener("keydown", close);
+    return () => document.removeEventListener("keydown", close);
+  }, [menu]);
+
   // Esc lukker søket
   useEffect(() => {
     if (!searchOpen) return;
@@ -252,7 +260,7 @@ export function Header() {
       {menu && (
         <div
           style={{ top: menuTop }}
-          className="fixed inset-x-0 bottom-0 z-50 flex flex-col overflow-y-auto overscroll-contain border-t border-slate-200 bg-white px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-2 xl:hidden"
+          className="fixed inset-x-0 bottom-0 z-50 flex flex-col overflow-y-auto overscroll-contain border-t border-slate-200 bg-white px-4 pt-2 sm:pb-6 xl:hidden"
         >
           <nav className="mx-auto flex w-full max-w-[1320px] flex-col sm:px-2" aria-label="Mobilmeny">
             {(user ? [["/meldinger", "Meldinger"], ["/varsler", "Varsler"], ...MOBILE_NAV] : MOBILE_NAV).map(([href, label]) => (
@@ -282,7 +290,7 @@ export function Header() {
               ))}
             </ul>
           </nav>
-          <div className="mt-auto grid grid-cols-2 gap-2 pt-6 sm:hidden">
+          <div className="sticky bottom-0 -mx-4 mt-auto grid grid-cols-2 gap-2 bg-white px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-4 sm:hidden">
             <Link
               onClick={() => setMenu(false)}
               className="flex h-12 items-center justify-center rounded-full bg-[var(--neutral-200)] text-sm font-medium tracking-[-0.01em] text-slate-950"

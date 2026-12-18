@@ -46,15 +46,15 @@ export function SoldArchive({ listings }: { listings: Listing[] }) {
       </PageHeader>
       <div className="mx-auto max-w-[1320px] px-4 pb-24 pt-8 sm:px-6 lg:px-8">
         {hits.length > 0 && (
-          <dl className="mb-8 grid grid-cols-3 gap-3 sm:max-w-2xl">
+          <dl className="mb-8 grid grid-cols-3 gap-2 sm:max-w-2xl sm:gap-3">
             {[
               ["Solgte kort", String(hits.length)],
               ["Medianpris", formatPrice(median(prices))],
               ["Høyeste", formatPrice(Math.max(...prices))],
             ].map(([k, v]) => (
-              <div key={k} className="rounded-2xl bg-slate-50 p-4 ring-1 ring-inset ring-slate-300/70">
+              <div key={k} className="min-w-0 rounded-2xl bg-slate-50 p-3 ring-1 ring-inset ring-slate-300/70 sm:p-4">
                 <dt className="text-xs text-slate-500">{k}</dt>
-                <dd className="mt-1 font-heading text-lg font-semibold tracking-tight text-slate-950 tabular-nums sm:text-xl">{v}</dd>
+                <dd className="mt-1 whitespace-nowrap font-heading text-[clamp(13px,4.1vw,18px)] font-semibold tracking-tight text-slate-950 tabular-nums sm:text-xl">{v}</dd>
               </div>
             ))}
           </dl>

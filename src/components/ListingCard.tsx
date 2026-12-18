@@ -96,7 +96,7 @@ export function ListingCard({
             )}
           </div>
           <div className={`card-meta mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 pt-1.5 text-xs ${market ? "text-slate-500" : "font-medium text-slate-700"}`}>
-            {listing.location && <span className="inline-flex items-center gap-1">{listing.location}</span>}
+            {listing.location && <span className="card-sted inline-flex items-center gap-1">{listing.location}</span>}
             {/* Eksempelannonser ser ut som vanlige annonser (tid, Vipps-merke, visninger). Bare merket «Eksempelannonse» skiller dem. */}
             {listing.sellerVerified && <VerifiedBadge compact />}
             <span className="card-time inline-flex items-center gap-1">

@@ -72,7 +72,7 @@ export default function AboutPage() {
           </div>
         </div>
         <p className="mx-auto mt-10 max-w-3xl text-center text-sm text-slate-600">
-          HOBBYSTRADA drives av HOBBYSTRADA ULLEBERG, org.nr. 938 698 929, Kongsberg. Fullstendige opplysninger står i <Link href="/vilkar" className="text-brand">vilkårene</Link>.
+          HOBBYSTRADA drives av HOBBYSTRADA ULLEBERG, org.nr. 938 698 929, Kongsberg. Fullstendige opplysninger står i <Link href="/vilkar" className="text-brand underline underline-offset-4">vilkårene</Link>.
         </p>
       </section>
       <section>

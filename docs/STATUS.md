@@ -257,3 +257,20 @@ Kontroll: `docs/utkast-forside/zoom-piler-telefon.js` (375, 390, 393, 402, 430):
 - **Meldinger på eksempelannonser, bare på testadressen (17.12.2026, eierens valg):** opplastingen til testadressen setter `NEXT_PUBLIC_EKSEMPEL_MELDINGER=1` (bryteren `EKS_MELDINGER` i `src/lib/eksempel.ts`). Da kan en annen innlogget bruker sende meldinger og bud på eksempelannonsene, og eieren kan svare og godta eller avslå bud. Kjøperen får da også Vipps-lenken til selgeren, som på en vanlig annonse; en betaling der er ekte penger for et kort som ikke er til salgs, så testadressen skal bare deles med testere eieren kjenner. Samtalene lagres i den ekte databasen og vises under «Meldinger» også på den ekte siden, men der kan de ikke besvares. Verdien skal aldri settes for Production: på den ekte siden er eksempelkortene ikke til salgs (avklart med Låvli).
 - **Bruk:** designsystemet fra designeren bygges på `testside` (eller en gren som flettes inn dit) og vurderes der før noe går til `main`.
 - **Skriftfilene (Suisse Intl):** skal ikke sendes til GitHub så lenge prosjektet er offentlig, og ikke legges ut på den ekte siden før lisensen står på HOBBYSTRADA ULLEBERG.
+
+## Gjennomgang av PC og telefon (18.12.2026, bare testadressen)
+
+Alle 31 sidene ble lastet i fire størrelser (telefon 390 og 320, PC 1440 og 1024), og meny, søk, filter, galleri, skjema og tastatur ble prøvd. Rettet på `testside`:
+
+- **Tastatur i kortvifta (PC):** fokus på et kort utenfor bildet rullet hele toppen 642 px sidelengs. `.mag`, `.tl` og scenene har nå `overflow: clip` (kan ikke rulles).
+- **Annonsekort på smale telefoner:** alderen («49 dager») ble kuttet. Stedet forkortes med … i stedet (`.card-sted`).
+- **Juridiske sider på 320 px:** overskriften gikk utenfor skjermen på `/personvern`. Størrelsen følger nå bredden.
+- **`/solgt`:** «12 000 kr» delte seg på to linjer i nøkkeltallene.
+- **`/om-oss`:** lenken «vilkårene» manglet understrek.
+- **Telefonmenyen:** lukkes med Escape, og knappene nederst står fast i bunnen (var kuttet på lave skjermer).
+- **Markedet på telefon:** «Filter» sto 12 px lavere enn sorteringen.
+- **Vifta på telefon** hentet 1080 px brede bilder til kort på 140 px. Nå 640.
+- **Testadressen:** tekstene «+ N eksempler» i markedet og «eksempelannonser» på selgersiden skjules sammen med merket (`EKS_SKJULT`). Den ekte siden viser dem alltid.
+
+Ikke endret, eieren eller designeren avgjør: nesten-svart (`neutral-900`) på annonseløft-merker, ikonsirkler og egne chatbobler (henger sammen med den uavklarte fargen på «Annonseløft»), ulik form på Vipps-knappene, og tabellen på `/solgt` som må rulles sidelengs på telefon.
+

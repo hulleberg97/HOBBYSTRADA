@@ -1445,3 +1445,14 @@ html[data-apning="ton"] .apning { animation: apning-ton 0.5s linear 1.1s forward
 html[data-apning="ton"] .apning-v, html[data-apning="ton"] .apning-h { animation: none; }
 html[data-apning="ton"] .apning-dor > svg { opacity: 1; transform: translate(-50%, -50%); animation: none; }
 
+
+/* ───── Gjennomgang 18.12.2026 ───── */
+/* Tastaturfokus på et kort utenfor bildet fikk nettleseren til å rulle hele toppen sidelengs (642 px på PC), så overskriften forsvant.
+   En flate med overflow: hidden kan rulles av nettleseren; clip kan ikke. Eldre nettlesere uten clip beholder hidden. */
+@supports (overflow: clip) {
+  html[data-vis="magasin"] .mag, html[data-vis="magasin"] .tl { overflow: clip; }
+  html[data-vis="magasin"] .mag.mag-delt:has(.mag-kortscene) .mag-kortscene, .tl-scene { overflow: clip; }
+}
+/* Annonsekort på smale telefoner: alderen («49 dager») ble kuttet. Stedet forkortes med … i stedet, og alderen står alltid hel. */
+html .card-meta .card-sted { display: block; flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+html .card-meta .card-time { flex: none; }
