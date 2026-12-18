@@ -109,7 +109,7 @@ export function BoostPicker({ frontpage, demo }: { frontpage: FrontpageAvailabil
           <ul
             role="radiogroup"
             aria-labelledby="boost-listing"
-            className="mt-3 grid max-h-[460px] grid-cols-3 gap-2 overflow-y-auto overflow-x-hidden p-1 sm:grid-cols-4 sm:gap-3"
+            className="mt-3 grid max-h-[600px] grid-cols-2 gap-2 overflow-y-auto overflow-x-hidden p-1 sm:max-h-[460px] sm:grid-cols-4 sm:gap-3"
           >
             {mine.map((l) => (
               <li key={l.slug} className="min-w-0">
@@ -130,7 +130,7 @@ export function BoostPicker({ frontpage, demo }: { frontpage: FrontpageAvailabil
                       </span>
                     )}
                     {l.boost && (
-                      <span className="absolute bottom-1.5 left-1.5 max-w-[calc(100%-12px)] truncate rounded-[4px] bg-accent px-1.5 py-0.5 text-[10px] font-semibold text-accent-foreground max-sm:bottom-1 max-sm:left-1 max-sm:max-w-[calc(100%-8px)] max-sm:px-1 max-sm:tracking-[-0.02em]">
+                      <span className="absolute bottom-1.5 left-1.5 max-w-[calc(100%-12px)] truncate rounded-[4px] bg-accent px-1.5 py-0.5 text-[10px] font-semibold text-accent-foreground">
                         {l.boost}
                       </span>
                     )}

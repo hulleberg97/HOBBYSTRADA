@@ -296,5 +296,5 @@ Min side, meldinger, salgsskjema, kvittering, annonseløft og admin er gått gje
 
 Rettet, og satt live 18.12.2026 etter «Sett rettelsene live»: «79 kr» delte seg på to linjer i kvitteringen, firmablokken i kvitteringen var høyrestilt på telefon, fanen «Konto» på Min side var kuttet på telefon, og tittelen på Min side ble klemt sammen på PC når annonsen hadde aktivt løft.
 
-Står igjen: merket «Toppannonse» i annonsevelgeren på annonseløft-siden får ikke plass på telefon med tre kort i bredden (vises som «Toppa…»). Krever et valg: to kort i bredden på telefon, eller kortere merketekst.
+Annonsevelgeren på annonseløft-siden viser to kort i bredden på telefon (før tre), så merkene «Toppannonse» og «Fremhevet» får plass. Eieren valgte dette etter utkast og ba om live og test 18.12.2026. PC viser fire kort som før.
 
