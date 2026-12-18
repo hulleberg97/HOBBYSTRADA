@@ -7,17 +7,8 @@ export function ExampleBadge({ size = "kort" }: { size?: "kort" | "plate" | "sid
   if (process.env.NEXT_PUBLIC_SKJUL_EKSEMPELMERKE === "1") return null;
   return (
     <span title="Lagt ut av HOBBYSTRADA for å vise hvordan siden fungerer. Ikke til salgs." data-size={size} className="eks-merke">
-      <span className="eks-ikon" aria-hidden="true">
-        <svg viewBox="12 6 76 88">
-          <g transform="rotate(-7 31 50)">
-            <rect x="17" y="12" width="28" height="76" rx="7" fill="#0f1f39" />
-          </g>
-          <g transform="rotate(7 69 50)">
-            <rect x="55" y="12" width="28" height="76" rx="7" fill="#0f1f39" />
-          </g>
-          <rect x="33" y="43" width="34" height="14" rx="3" fill="#c9a24a" />
-        </svg>
-      </span>
+      {/* Det nye H-symbolet (samme fil som i toppmenyen), tegnet som bakgrunn i globals.css */}
+      <span className="eks-ikon" aria-hidden="true" />
       <span>Eksempelannonse</span>
     </span>
   );

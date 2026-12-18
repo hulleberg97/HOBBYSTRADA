@@ -920,11 +920,11 @@ html[data-pill] .mag-rull-ramme .fan-pill { background: rgb(255 255 255 / 0.7) !
 /* Merket «Eksempelannonse» (ExampleBadge): liten lys grå flik med tynn mørkere strek (skiller seg fra det mørke «Annonseløft»-merket). På annonsekortene sitter den helt oppe i hjørnet. */
 .eks-merke { display: inline-flex; align-items: center; gap: 5px; height: 20px; padding: 0 7px 1px; white-space: nowrap; border-radius: 5px; background: var(--fill-muted); box-shadow: inset 0 -1.5px 0 var(--stroke-strong); color: var(--text-secondary); font-size: 11px; font-weight: 600; line-height: 1; }
 .eks-ikon { display: none; }
-.eks-ikon svg { display: block; width: 9px; height: 11px; }
+.eks-ikon { width: 10px; height: 10px; flex: none; background: url('/brand/symbol-ny-mork.svg?v=4') center / contain no-repeat; }
 /* H-symbolet vises fra nettbrett og opp på kortene (på mobil trengs plassen til teksten), og alltid på annonsesiden */
 @media (min-width: 640px) { .eks-merke[data-size="kort"] .eks-ikon { display: inline-flex; } }
 .eks-merke[data-size="side"] { height: 24px; padding: 0 10px 1px; gap: 7px; font-size: 12px; }
-.eks-merke[data-size="side"] .eks-ikon { display: inline-flex; }
+.eks-merke[data-size="side"] .eks-ikon { display: inline-flex; width: 12px; height: 12px; }
 .eks-merke[data-size="plate"] { height: auto; padding: 3px 9px 4px; border-radius: 4px; font-size: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; }
 @media (min-width: 640px) { .eks-merke[data-size="plate"] { font-size: 9px; } }
 .eks-rad { left: 0; top: 0; }
