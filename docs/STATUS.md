@@ -274,3 +274,15 @@ Alle 31 sidene ble lastet i fire størrelser (telefon 390 og 320, PC 1440 og 102
 
 Ikke endret, eieren eller designeren avgjør: nesten-svart (`neutral-900`) på annonseløft-merker, ikonsirkler og egne chatbobler (henger sammen med den uavklarte fargen på «Annonseløft»), ulik form på Vipps-knappene, og tabellen på `/solgt` som må rulles sidelengs på telefon.
 
+## Testversjonen satt live (18.12.2026)
+
+Eieren ba om at alt fra testsiden overføres til den ekte siden, og at utviklingen fortsetter på testsiden. Valgene hans:
+
+- **Skrift:** «skriften er godkjent». Suisse Intl brukes på den ekte siden. Filene ligger aldri i GitHub. `npm run build` kjører først `scripts/hent-skrift.mjs`, som henter de tre filene fra `https://www.hobbystrada.no/fonts/suisse/`. Første gang ble de lastet opp direkte til Vercel sammen med bygget.
+- **Hvis skriftfilene mangler på den ekte siden** (bygget til Production stopper med «Skrift: fant ikke …»): legg de tre `.woff2`-filene fra designerens pakke i `public/fonts/suisse/` i en arbeidskopi av `main` og last opp med Vercel CLI (`vercel deploy --prod`). Etter det virker vanlig publisering igjen.
+- **Logo:** logofilene med navn (`public/brand/ny/`) ligger nå i git. Navnet er former, ikke tekst.
+- **«Gullmerke og gullramme»** er byttet til «eget merke og egen ramme» i pakkebeskrivelsen, bekreftelsen og salgsvilkårene (datoen der er 18. desember 2026), og «gullmerke» til «eget merke» i fire andre tekster. Eieren gjorde dette selv uten tekst fra Låvli og bør sende ordlyden dit.
+- **Bare på testadressen, ikke på den ekte siden:** skjult eksempelmerke (`NEXT_PUBLIC_SKJUL_EKSEMPELMERKE`) og meldinger på eksempelannonser (`NEXT_PUBLIC_EKSEMPEL_MELDINGER`). Begge settes bare i opplastingen til testadressen.
+- **Tilbake til forrige versjon:** den gamle siden er Vercel-utrullingen `dpl_GnEhZuhfYPATaCoS3aJQsG4HmsZD` (commit `3e4c343`). Den kan settes som gjeldende igjen i Vercel («Promote»/«Rollback»).
+- **Ikke oppdatert:** delingsbildet (opengraph), e-postene og Instagram-bildet bruker fortsatt den gamle logoen.
+

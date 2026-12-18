@@ -3,9 +3,8 @@
  * Logoen (valgt av eieren 17.12.2026) er merket «Bredere hakk»: en rett blokk med to brede, skrå hakk og en tynn skrå spalte,
  * som sammen leses som en H. Navnet står med små bokstaver i Suisse Intl Semibold. Fargen er blue-950 på lyse flater og hvit
  * på mørke. Filene bygges av et skript utenfor repoet (se docs/design-system/fase-6-alle-farger.md).
- * Filene med navnet ligger i public/brand/ny/ og er IKKE i git: navnet er tegnet med bokstavformene fra den lisensierte
- * skriften Suisse Intl, og prosjektet på GitHub er offentlig. De legges inn ved opplasting til testadressen, slik skriftfilene
- * gjør. Merket alene (public/brand/symbol-ny.svg) og ikonene har ingen bokstaver og ligger i git.
+ * Filene med navnet ligger i public/brand/ny/. Navnet er tegnet som former (ikke tekst) fra Suisse Intl. Eieren bestemte
+ * 18.12.2026 at logofilene ligger i git, slik at den ekte siden får dem. Selve skriftfilene ligger aldri i git.
  */
 export const LOGO_NY = true as boolean;
 /** Øk dette tallet hver gang logofilene endres, så nettlesere (særlig Safari på iPhone) henter de nye i stedet for å bruke gamle fra hurtiglageret. */

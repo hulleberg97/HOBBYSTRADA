@@ -5,11 +5,12 @@ import { COMPANY } from "./company";
  * Salgsvilkårene for annonseløft som data, så nettsiden og PDF-vedlegget i kvitteringen alltid har samme tekst.
  * Lenker skrives [tekst](/sti), uthevet tekst **slik**. Et avsnitt er en streng, en punktliste er en liste av strenger.
  */
-export const SALGSVILKAR_UPDATED = "30. oktober 2026";
+export const SALGSVILKAR_UPDATED = "18. desember 2026";
 
 export type SalesSection = { title: string; blocks: (string | string[])[]; id?: string };
 
-/** Teksten er Låvlis reviderte utkast av 30. oktober 2026. Refusjonssiden er slått sammen med avsnittet «Angrerett». */
+/** Teksten er Låvlis reviderte utkast av 30. oktober 2026, med én endring gjort av eieren 18. desember 2026 uten tekst fra Låvli:
+ *  «gullmerke og gullramme» er byttet til «eget merke og egen ramme» (to steder), fordi merket og rammen ikke lenger er gull. Refusjonssiden er slått sammen med avsnittet «Angrerett». */
 export const SALGSVILKAR: SalesSection[] = [
   {
     title: "1. Hvem du kjøper av",
@@ -25,8 +26,8 @@ export const SALGSVILKAR: SalesSection[] = [
       "Du kan velge mellom disse pakkene:",
       [
         `**${BOOSTS.top.name}, ${BOOSTS.top.days} dager, ${BOOSTS.top.price} kr:** Annonsen vises foran vanlige annonser i markedet og i søkeresultatene.`,
-        `**${BOOSTS.featured.name}, ${BOOSTS.featured.days} dager, ${BOOSTS.featured.price} kr:** Annonsen får gullmerke og gullramme. Den vises foran annonser med Topp av listen og vanlige annonser, og vises på forsiden i perioden etter toppannonsene.`,
-        `**${BOOSTS.frontpage.name}, ${BOOSTS.frontpage.days} dager, ${BOOSTS.frontpage.price} kr:** Annonsen får gullmerke og gullramme. Den vises først i markedet og i søkeresultatene, og først på forsiden i perioden.`,
+        `**${BOOSTS.featured.name}, ${BOOSTS.featured.days} dager, ${BOOSTS.featured.price} kr:** Annonsen får eget merke og egen ramme. Den vises foran annonser med Topp av listen og vanlige annonser, og vises på forsiden i perioden etter toppannonsene.`,
+        `**${BOOSTS.frontpage.name}, ${BOOSTS.frontpage.days} dager, ${BOOSTS.frontpage.price} kr:** Annonsen får eget merke og egen ramme. Den vises først i markedet og i søkeresultatene, og først på forsiden i perioden.`,
       ],
       "Sorterer du selv etter pris eller navn, sorteres alle annonser likt, uten hensyn til løft.",
       "Prisene er totalpriser i norske kroner. Foretaket er ikke merverdiavgiftsregistrert, så det kommer ingen merverdiavgift eller andre gebyrer i tillegg.",

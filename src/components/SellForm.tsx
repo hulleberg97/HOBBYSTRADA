@@ -272,7 +272,7 @@ export function SellForm({ user, owner = false }: { user: { name: string; email:
           >
             <span>
               <span className="block text-sm font-medium text-slate-900">Vil du selge raskere?</span>
-              <span className="block text-xs text-slate-600">Løft annonsen til toppen av markedet, eller gi den gullmerke og plass på forsiden.</span>
+              <span className="block text-xs text-slate-600">Løft annonsen til toppen av markedet, eller gi den eget merke og plass på forsiden.</span>
             </span>
             <span className="shrink-0 rounded-full bg-knapp px-3.5 py-2 text-xs font-medium tracking-[-0.01em] text-pa-knapp transition group-hover:bg-knapp-hover group-active:bg-knapp-trykk">Løft annonsen</span>
           </Link>

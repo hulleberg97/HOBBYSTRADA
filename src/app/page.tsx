@@ -390,7 +390,7 @@ export default async function Home() {
               <Eyebrow>Annonseløft</Eyebrow>
               <h2 className="mt-3 font-heading text-[32px] font-bold leading-[1.1] tracking-[-0.03em] text-slate-950 sm:text-[44px]">Selg raskere</h2>
               <p className="mt-2 max-w-xl text-base text-slate-700 sm:text-[18px]">
-                Vil du selge raskere, løfter du annonsen til toppen eller gir den gullmerke.
+                Vil du selge raskere, løfter du annonsen til toppen eller gir den eget merke.
               </p>
             </div>
             <Link

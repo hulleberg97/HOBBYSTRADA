@@ -35,7 +35,7 @@ Migreringen følger designerens manual «Hobbystrada — Visual Identity Migrati
 | 4 | Skrift (Suisse Int'l) | Bygget 16.12.2026. Testadressen viser Suisse Intl (lastet opp utenom GitHub), se `fase-4-skrift.md` |
 | 5 | Komponenter | Bygget 16.12.2026, se `fase-5-komponenter.md` |
 | 6 | Gjennomgang og regresjonskontroll | Ferdig 16.12.2026: uavhengig kodegjennomgang, kartlegging av alle knapper, full gjennomgang av tekst, farger og komponenter, og sammenligning før/etter. Se `fase-6-alle-farger.md` |
-| 7 | Lansering til den ekte nettsiden | Venter på designerens vurdering, lisensen, plassering av skriftfilene, ny tekst fra Låvli og «sett live» |
+| 7 | Lansering til den ekte nettsiden | Satt live 18.12.2026 etter beskjed fra eieren («du skal overføre alt, skriften er godkjent»). Designerens vurdering og tekst fra Låvli var ikke kommet |
 
 Arbeidet skjer på grenen `testside`, som vises på testadressen. Den ekte nettsiden publiseres bare fra `main`, og ingenting flettes dit før fase 7 og «sett live» fra eieren.
 

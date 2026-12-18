@@ -50,11 +50,11 @@ Teksten under er designpakkens `CLAUDE.md` (V1.0), uendret.
 
 ### Slik gjelder instruksjonene i dette prosjektet
 
-- **Faser.** Migreringen har sju faser. Eieren bestemte 16.12.2026 at fasene 3–6 bygges etter hverandre uten stopp, og at designeren vurderer helheten etterpå. Valg som er tatt uten designerens svar, står i fasenotatene. Fase 7 krever «sett live». Status står i `docs/design-system/LES-MEG.md`.
-- **Egen gren.** Alt migreringsarbeid skjer på grenen `testside`, som vises på testadressen. Ingenting flettes til `main` før fase 7 og «sett live» fra eieren.
+- **Faser.** Migreringen har sju faser. Eieren bestemte 16.12.2026 at fasene 3–6 bygges etter hverandre uten stopp, og at designeren vurderer helheten etterpå. Valg som er tatt uten designerens svar, står i fasenotatene. Fase 7 krever «sett live». Eieren satte hele testversjonen live 18.12.2026, før designerens vurdering. Status står i `docs/design-system/LES-MEG.md`.
+- **Egen gren.** Videre utvikling skjer på grenen `testside`, som vises på testadressen. Ingenting flettes til `main` før eieren sier «sett live».
 - **Én stilkilde.** All stil ligger i `src/app/globals.css` og i Tailwind-klasser. `docs/design-system/tokens.css` er verdireferanse og skal ikke lastes som eget stilark. Fem av navnene i filen (`--radius-xs` til `--radius-xl`) er de samme som Tailwinds egne, med andre verdier.
 - **Globale regler styrer mer enn klassene.** `globals.css` overstyrer farge og radius på mange Tailwind-klasser. Sjekk beregnet stil i nettleser før og etter en endring; ikke stol på klassenavnet.
-- **Skriftfilene er ikke i repoet.** Suisse Int'l legges ikke inn før eieren har bekreftet lisensen og hvor filene skal ligge. Bruk reserveskrift til da.
+- **Skriftfilene er ikke i repoet, og skal aldri dit.** Eieren bekreftet 18.12.2026 at Suisse Int'l er godkjent for nettsiden. Filene ligger på den ekte siden (`/fonts/suisse/`), og `scripts/hent-skrift.mjs` henter dem derfra før hvert bygg. Bygget til den ekte siden stopper hvis de ikke kan hentes. Mangler de på den ekte siden, må de lastes opp på nytt fra designerens pakke (se `docs/STATUS.md`).
 - **Mørkt tema og gradienter brukes ikke.** `tokens.css` definerer begge, men nettsiden har ingen temabryter, og manualen sier at ingen skal lages.
 - **Skiller som skal bevares:** merkingen av betalt plassering («Annonseløft»), «Eksempelannonse», Vipps-merkene, og feil, advarsel, suksess og ulest. Farge skal aldri være eneste signal.
 - **Uavklart per fase 2:** fargen på «Annonseløft», hvilke knapper som skal bli blå, forsideoverskriften i serif, og vektene over 600. Se listen i `docs/design-system/LES-MEG.md`. Ikke bestem dette selv.
