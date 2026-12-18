@@ -1451,7 +1451,9 @@ html[data-apning="ton"] .apning-dor > svg { opacity: 1; transform: translate(-50
    En flate med overflow: hidden kan rulles av nettleseren; clip kan ikke. Eldre nettlesere uten clip beholder hidden. */
 @supports (overflow: clip) {
   html[data-vis="magasin"] .mag, html[data-vis="magasin"] .tl { overflow: clip; }
-  html[data-vis="magasin"] .mag.mag-delt:has(.mag-kortscene) .mag-kortscene, .tl-scene { overflow: clip; }
+  /* Bare flatene som faktisk ble rullet. Scenen på PC (.mag-kortscene) skal IKKE klippes: da kuttes venstre kort i vifta
+     (rettet 18.12.2026 etter at første utgave av denne regelen gjorde nettopp det). */
+  .tl-scene { overflow: clip; }
 }
 /* Annonsekort på smale telefoner: alderen («49 dager») ble kuttet. Stedet forkortes med … i stedet, og alderen står alltid hel. */
 html .card-meta .card-sted { display: block; flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
