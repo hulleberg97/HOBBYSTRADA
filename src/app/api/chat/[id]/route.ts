@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getUser, needsVipps } from "@/lib/auth";
 import { rateLimit } from "@/lib/rate-limit";
-import { addMessage, decidedOffers, getConversation, MAX_IMAGE_BYTES, MAX_MESSAGE } from "@/lib/chat";
+import { addMessage, decidedOffers, getConversation, hideConversation, MAX_IMAGE_BYTES, MAX_MESSAGE } from "@/lib/chat";
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -21,6 +21,15 @@ export async function GET(req: Request, { params }: Ctx) {
     payLink: payLink ?? null,
     sellerPhoneMissing: Boolean(sellerPhoneMissing),
   });
+}
+
+/** Sletter samtalen fra brukerens egen liste. Motparten beholder sin kopi. */
+export async function DELETE(_req: Request, { params }: Ctx) {
+  const user = await getUser();
+  if (!user) return NextResponse.json({ error: "Logg inn." }, { status: 401 });
+  const r = await hideConversation((await params).id, user.id);
+  if ("error" in r) return NextResponse.json({ error: r.error }, { status: r.error === "Fant ikke samtalen." ? 404 : 500 });
+  return NextResponse.json({ ok: true });
 }
 
 export async function POST(req: Request, { params }: Ctx) {

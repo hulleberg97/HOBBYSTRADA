@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowLeftIcon, CheckIcon, ImageIcon, MapPinIcon, PackageIcon, SendIcon, TagIcon, XIcon } from "lucide-react";
+import { ArrowLeftIcon, CheckIcon, ImageIcon, MapPinIcon, PackageIcon, SendIcon, TagIcon, Trash2Icon, XIcon } from "lucide-react";
 import { formatPrice, initials } from "@/lib/format";
 import type { ChatMessage, Conversation } from "@/lib/chat";
 import { listen } from "@/lib/realtime";
@@ -62,6 +63,40 @@ function Body({ text }: { text: string }) {
   }
   if (last < text.length) parts.push(text.slice(last));
   return <p className="whitespace-pre-line break-words">{parts}</p>;
+}
+
+/**
+ * Sletter samtalen fra brukerens egen meldingsliste. Motparten beholder sin kopi, og samtalen kommer tilbake
+ * hvis det kommer en ny melding. «til»: siden brukeren sendes til etterpå (i listen lastes bare listen på nytt).
+ */
+export function DeleteConversation({ id, otherName, til }: { id: string; otherName: string; til?: string }) {
+  const router = useRouter();
+  const [busy, setBusy] = useState(false);
+  async function run() {
+    if (!confirm(`Slette samtalen med ${otherName}? Den forsvinner fra meldingene dine. ${otherName} beholder sin kopi.`)) return;
+    setBusy(true);
+    const res = await fetch(`/api/chat/${id}`, { method: "DELETE" }).catch(() => null);
+    if (!res?.ok) {
+      const j = await res?.json().catch(() => null);
+      setBusy(false);
+      alert(j?.error ?? "Samtalen kunne ikke slettes. Prøv igjen.");
+      return;
+    }
+    if (til) router.push(til);
+    router.refresh();
+  }
+  return (
+    <button
+      type="button"
+      onClick={run}
+      disabled={busy}
+      aria-label={`Slett samtalen med ${otherName}`}
+      title="Slett samtalen"
+      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-slate-500 transition hover:bg-slate-100 hover:text-slate-950 disabled:opacity-50"
+    >
+      <Trash2Icon className="h-[18px] w-[18px]" aria-hidden="true" />
+    </button>
+  );
 }
 
 export function Chat({ conversation: c, initial }: { conversation: Conversation; initial: ChatMessage[] }) {
@@ -261,6 +296,11 @@ export function Chat({ conversation: c, initial }: { conversation: Conversation;
             {c.listingTitle}
           </Link>
         </div>
+        {c.deletable && (
+          <div className="-mr-2">
+            <DeleteConversation id={c.id} otherName={c.otherName} til="/meldinger" />
+          </div>
+        )}
       </div>
 
       <div className="flex-1 space-y-1.5 px-4 py-5 sm:px-6">

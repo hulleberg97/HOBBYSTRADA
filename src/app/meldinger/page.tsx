@@ -7,7 +7,7 @@ import { MessageSquareIcon } from "lucide-react";
 import { getUser } from "@/lib/auth";
 import { listConversations } from "@/lib/chat";
 import { timeAgo } from "@/lib/format";
-import { ListingThumb } from "@/components/Chat";
+import { DeleteConversation, ListingThumb } from "@/components/Chat";
 
 export const metadata: Metadata = { title: "Meldinger", robots: { index: false } };
 export const dynamic = "force-dynamic";
@@ -44,11 +44,11 @@ export default async function MessagesPage() {
         ) : (
           <ul className="divide-y divide-slate-100 overflow-hidden rounded-3xl ring-1 ring-slate-200">
             {conversations.map((c) => (
-              <li key={c.id}>
+              <li key={c.id} data-unread={c.unread ? "true" : undefined} className="flex items-center data-[unread=true]:bg-brand-subtle/60">
                 <Link
                   href={`/meldinger/${c.id}`}
                   data-unread={c.unread ? "true" : undefined}
-                  className="group flex items-center gap-4 p-4 transition hover:bg-slate-50 data-[unread=true]:bg-brand-subtle/60 sm:p-5"
+                  className="group flex min-w-0 flex-1 items-center gap-4 py-4 pl-4 pr-1 transition hover:bg-slate-50 sm:py-5 sm:pl-5"
                 >
                   <ListingThumb image={c.listingImage} title={c.listingTitle} />
                   <div className="min-w-0 flex-1">
@@ -67,6 +67,11 @@ export default async function MessagesPage() {
                   </div>
                   {c.unread && <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-brand" aria-label="Ulest" />}
                 </Link>
+                {c.deletable && (
+                  <div className="pr-2 sm:pr-3">
+                    <DeleteConversation id={c.id} otherName={c.otherName} />
+                  </div>
+                )}
               </li>
             ))}
           </ul>

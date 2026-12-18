@@ -23,6 +23,8 @@ export type Conversation = {
   sellerPhoneMissing?: boolean;
   /** Eksempelannonse: kortet er ikke til salgs, så samtalen har ikke bud. */
   noOffers?: boolean;
+  /** Sletteknappen vises først når databasen har kolonnene fra supabase/023_slett_samtale.sql. */
+  deletable?: boolean;
 };
 
 export type ChatMessage = {
@@ -52,6 +54,9 @@ type Row = {
   seller_read_at: string;
   accepted_offer?: number | null;
   accepted_at?: string | null;
+  // Satt når brukeren har slettet samtalen fra sin egen liste (supabase/023_slett_samtale.sql)
+  buyer_hidden_at?: string | null;
+  seller_hidden_at?: string | null;
 };
 
 export const MAX_MESSAGE = 2000;
@@ -95,7 +100,13 @@ function toConversation(r: Row, userId: string): Conversation {
     lastMessageAt: r.last_message_at,
     unread: r.last_sender_id !== userId && new Date(r.last_message_at) > new Date(readAt),
     acceptedOffer: r.accepted_offer == null ? null : Number(r.accepted_offer),
+    deletable: "buyer_hidden_at" in r,
   };
+}
+
+/** Tidspunktet brukeren slettet samtalen fra sin liste, eller null. */
+function hiddenAt(r: Row, userId: string) {
+  return (r.buyer_id === userId ? r.buyer_hidden_at : r.seller_hidden_at) ?? null;
 }
 
 let adminId: string | null | undefined;
@@ -124,7 +135,13 @@ export async function listConversations(userId: string) {
     .or(`buyer_id.eq.${userId},seller_id.eq.${userId}`)
     .order("last_message_at", { ascending: false })
     .limit(200);
-  return ((data ?? []) as Row[]).map((r) => toConversation(r, userId));
+  // En slettet samtale er borte fra listen til det kommer en ny melding i den
+  return ((data ?? []) as Row[])
+    .filter((r) => {
+      const h = hiddenAt(r, userId);
+      return !h || new Date(r.last_message_at) > new Date(h);
+    })
+    .map((r) => toConversation(r, userId));
 }
 
 export async function unreadCount(userId: string) {
@@ -156,7 +173,10 @@ export async function getConversation(id: string, userId: string, after?: string
   const row = await getRow(id, userId);
   if (!db || !row) return null;
   let q = db.from("chat_messages").select("id, sender_id, body, offer, offer_status, image, created_at").eq("conversation_id", id).order("created_at").limit(500);
-  if (after) q = q.gt("created_at", after);
+  // Har brukeren slettet samtalen, vises bare meldingene som er kommet etterpå
+  const hidden = hiddenAt(row, userId);
+  const from = [after, hidden].filter((t): t is string => Boolean(t)).sort((a, b) => Date.parse(a) - Date.parse(b)).pop();
+  if (from) q = q.gt("created_at", from);
   const { data } = await q;
   const urls = await signImages((data ?? []).map((m) => m.image).filter(Boolean));
   const messages: ChatMessage[] = (data ?? []).map((m) => ({
@@ -183,6 +203,29 @@ export async function getConversation(id: string, userId: string, after?: string
     conversation.sellerPhoneMissing = !p?.phone;
   }
   return { conversation, messages };
+}
+
+/**
+ * Brukeren sletter samtalen fra sin egen liste. Motparten beholder sin kopi, og ingenting slettes fra databasen:
+ * lagringstiden i personvernerklæringen (12 måneder etter siste melding) gjelder som før.
+ * Kommer det en ny melding, dukker samtalen opp igjen med bare de nye meldingene.
+ */
+export async function hideConversation(id: string, userId: string): Promise<{ ok: true } | { error: string }> {
+  const db = adminClient();
+  const row = await getRow(id, userId);
+  if (!db || !row) return { error: "Fant ikke samtalen." };
+  const role = row.buyer_id === userId ? "buyer" : "seller";
+  const now = new Date().toISOString();
+  const { error } = await db
+    .from("conversations")
+    .update({ [`${role}_hidden_at`]: now, [`${role}_read_at`]: now })
+    .eq("id", id);
+  if (error) {
+    // Kolonnene mangler til eieren har kjørt supabase/023_slett_samtale.sql
+    console.error("Kunne ikke slette samtalen fra listen", error.message);
+    return { error: "Samtalen kunne ikke slettes. Prøv igjen senere." };
+  }
+  return { ok: true };
 }
 
 /** Bud i samtalen som er godtatt eller avslått, så en åpen chat kan oppdatere merkene uten omlasting. */
