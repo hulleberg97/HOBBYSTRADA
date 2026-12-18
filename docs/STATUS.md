@@ -290,3 +290,11 @@ Eieren ba om at alt fra testsiden overføres til den ekte siden, og at utvikling
 - **Eksempelmerket (18.12.2026):** H-en i merket «Eksempelannonse» er det nye symbolet (`public/brand/symbol-ny-mork.svg`, tegnet som bakgrunn i `.eks-ikon`). Satt live 18.12.2026 etter eierens «Sett merket live» (commit `8b0d276` alene; slettingen av samtaler er ikke live). Merket er skjult på testadressen.
 - **Slette samtale (18.12.2026, satt live samme dag etter eierens «ønsker denne søppelbøtta live også»; SQL-en er kjørt av eieren):** søppelbøtte i meldingslisten og øverst i samtalen. Samtalen fjernes bare fra brukerens egen liste (`buyer_hidden_at`/`seller_hidden_at`); motparten beholder sin kopi, og ingenting slettes fra databasen, så lagringstiden i personvernerklæringen (12 måneder) gjelder som før. Kommer det en ny melding, dukker samtalen opp igjen med bare de nye meldingene. **Krever at eieren kjører `supabase/023_slett_samtale.sql`.** Knappen vises ikke før kolonnene finnes. Ikke prøvd innlogget.
 
+### 18.12.2026: gjennomgang av sidene bak innlogging
+
+Min side, meldinger, salgsskjema, kvittering, annonseløft og admin er gått gjennom i en lokal kopi med oppdiktet database og oppdiktede brukere (ikke på den ekte siden, og uten ekte kontoer). Hele flyten ble prøvd: legge ut annonse i fire steg, bud, avslag, nytt bud, godta, sendingsnummer, adresse, slette samtale og at den kommer tilbake, merk som solgt, skjul, legg ut igjen, slett, lagret søk, godkjenning og rapport i admin, og utlogging. Ingen funksjonsfeil.
+
+Rettet på `testside` (ikke live): «79 kr» delte seg på to linjer i kvitteringen, firmablokken i kvitteringen var høyrestilt på telefon, fanen «Konto» på Min side var kuttet på telefon, og tittelen på Min side ble klemt sammen på PC når annonsen hadde aktivt løft.
+
+Står igjen: merket «Toppannonse» i annonsevelgeren på annonseløft-siden får ikke plass på telefon med tre kort i bredden (vises som «Toppa…»). Krever et valg: to kort i bredden på telefon, eller kortere merketekst.
+

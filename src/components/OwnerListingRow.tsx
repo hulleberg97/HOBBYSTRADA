@@ -49,7 +49,8 @@ export function OwnerListingRow({ listing: l, extra, children }: { listing: List
         </p>
         {extra}
       </div>
-      {children}
+      {/* På PC holdes knappene og løftemerket i én kolonne til høyre, så tittelen ikke klemmes sammen */}
+      <div className="contents sm:flex sm:max-w-[46%] sm:shrink-0 sm:flex-wrap sm:items-center sm:justify-end sm:gap-2">{children}</div>
     </li>
   );
 }

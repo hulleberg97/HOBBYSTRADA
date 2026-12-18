@@ -35,7 +35,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
               <p className="font-heading text-2xl font-bold tracking-tight text-slate-950">Kvittering</p>
               <p className="mt-1 text-sm text-slate-600">Salgsdokument nr. {inv.no ?? "–"}</p>
             </div>
-            <div className="text-right text-sm text-slate-600">
+            <div className="text-sm text-slate-600 sm:text-right print:text-right">
               <p className="font-semibold text-slate-950">{COMPANY.name}</p>
               <p>Org.nr. {COMPANY.orgnr}</p>
               <p>{COMPANY.street}</p>
@@ -71,13 +71,13 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
                     {inv.days} dager, for annonsen «{inv.listingTitle}»
                   </p>
                 </td>
-                <td className="py-3 text-right font-medium text-slate-950">{formatPrice(inv.amount)}</td>
+                <td className="whitespace-nowrap py-3 text-right font-medium text-slate-950">{formatPrice(inv.amount)}</td>
               </tr>
             </tbody>
             <tfoot>
               <tr>
                 <td className={`${row} font-semibold text-slate-950`}>Totalt betalt</td>
-                <td className="pris-tall py-2 text-right font-heading text-lg font-bold text-slate-950">{formatPrice(inv.amount)}</td>
+                <td className="pris-tall whitespace-nowrap py-2 text-right font-heading text-lg font-bold text-slate-950">{formatPrice(inv.amount)}</td>
               </tr>
             </tfoot>
           </table>
