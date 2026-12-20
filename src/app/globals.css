@@ -662,7 +662,13 @@ html main .text-slate-400 { color: var(--nb-dempet); }
 html main .bg-slate-50 { background-color: var(--fill-subtle); }
 html main .bg-slate-100 { background-color: var(--fill-muted); }
 /* Egne meldinger i chatten er mørke med hvit tekst, også etter regelen over */
-html main [data-mine="true"] .bg-slate-100 { background-color: var(--neutral-900); }
+html main [data-mine="true"] .bg-slate-100 { background-color: var(--knapp-primar); }
+/* Samtalesiden: chatten fyller skjermen. Bunnfeltet skjules, og på telefon og nettbrett også toppmenyen (samtalen har egen tilbakepil) */
+body:has(.chat-side) > footer { display: none; }
+@media (max-width: 1023px) { body:has(.chat-side) header.sticky.top-0 { display: none; } }
+/* Høyden må settes med !important: regelen «.site-main > :only-child:not(:has(#hero))» (62vh) har en ID i velgeren og vinner ellers */
+.site-main > .chat-side { min-height: 100vh !important; min-height: 100dvh !important; }
+@media (min-width: 1024px) { .site-main > .chat-side { min-height: calc(100vh - 73px) !important; min-height: calc(100dvh - 73px) !important; } }
 /* Bobler med farge (fylt lys grå, ingen kant) på hvit side – gir struktur */
 html { --nb-boble: var(--action-secondary); --nb-boble-hover: var(--action-secondary-hover); }
 html[data-glans] :is(a, button).rounded-full:is(.bg-white, .bg-slate-100, .bg-slate-200):not([aria-current="true"], [aria-current="page"], [aria-pressed="true"], [aria-checked="true"]),

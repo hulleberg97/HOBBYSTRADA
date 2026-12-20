@@ -25,6 +25,12 @@ export type Conversation = {
   noOffers?: boolean;
   /** Sletteknappen vises først når databasen har kolonnene fra supabase/023_slett_samtale.sql. */
   deletable?: boolean;
+  /** Når motparten sist åpnet samtalen. Meldinger som er eldre enn dette, er lest. */
+  otherReadAt?: string | null;
+  /** Annonsens status (active, sold, hidden …), eller null hvis annonsen er slettet. */
+  listingStatus?: string | null;
+  /** Selgeren kan merke annonsen som solgt rett fra samtalen (egen, aktiv annonse som ikke er en eksempelannonse). */
+  canMarkSold?: boolean;
 };
 
 export type ChatMessage = {
@@ -101,6 +107,7 @@ function toConversation(r: Row, userId: string): Conversation {
     unread: r.last_sender_id !== userId && new Date(r.last_message_at) > new Date(readAt),
     acceptedOffer: r.accepted_offer == null ? null : Number(r.accepted_offer),
     deletable: "buyer_hidden_at" in r,
+    otherReadAt: (role === "buyer" ? r.seller_read_at : r.buyer_read_at) ?? null,
   };
 }
 
@@ -156,6 +163,16 @@ async function isExampleListing(slug: string) {
   return Boolean(data?.owner_listing);
 }
 
+/** Annonsen samtalen gjelder: status, eier og om den er en eksempelannonse. Null hvis annonsen er slettet. */
+async function listingInfo(slug: string) {
+  const db = adminClient();
+  if (!db) return null;
+  // owner_listing kommer med supabase/016_innehaver.sql; før det hentes annonsen uten.
+  const first = await db.from("listings").select("id, owner_id, status, owner_listing").eq("slug", slug).maybeSingle();
+  const row = first.error && /owner_listing/.test(first.error.message) ? (await db.from("listings").select("id, owner_id, status").eq("slug", slug).maybeSingle()).data : first.data;
+  return row as { id: string; owner_id: string | null; status: string; owner_listing?: boolean | null } | null;
+}
+
 /** Er bud og betaling sperret for annonsen? Meldinger er alltid tillatt. På testadressen kan sperren være slått av (EKS_MELDINGER). */
 const budSperret = async (slug: string) => !EKS_MELDINGER && (await isExampleListing(slug));
 
@@ -196,6 +213,9 @@ export async function getConversation(id: string, userId: string, after?: string
   const conversation = toConversation(row, userId);
   const sperret = await budSperret(row.listing_slug);
   conversation.noOffers = sperret;
+  const info = await listingInfo(row.listing_slug);
+  conversation.listingStatus = info?.status ?? null;
+  conversation.canMarkSold = role === "seller" && info?.owner_id === userId && info.status === "active" && !info.owner_listing;
   // Kjøperen får Vipps-lenken til selgeren når et bud er godtatt
   if (role === "buyer" && conversation.acceptedOffer && row.seller_id && !sperret) {
     const { data: p } = await db.from("profiles").select("phone").eq("id", row.seller_id).maybeSingle();
@@ -332,17 +352,23 @@ export async function addMessage(id: string, userId: string, body: string, offer
 }
 
 /**
- * Selgeren godtar eller avslår et bud. Godtatt bud lagres på samtalen.
- * Kjøperen får beskjed på e-post og som varsel. Avtalen er mellom kjøper og selger; HOBBYSTRADA er ikke part.
+ * Den som har fått et bud, godtar eller avslår det: selgeren svarer på kjøperens bud, og kjøperen på selgerens motbud.
+ * Godtatt bud lagres på samtalen. Den som ga budet, får beskjed på e-post og som varsel.
+ * Avtalen er mellom kjøper og selger; HOBBYSTRADA er ikke part.
  */
 export async function decideOffer(conversationId: string, messageId: string, userId: string, accept: boolean) {
   const db = adminClient();
   const row = await getRow(conversationId, userId);
   if (!db || !row) return { error: "Fant ikke samtalen." };
-  if (row.seller_id !== userId) return { error: "Bare selgeren kan svare på bud." };
   if (await budSperret(row.listing_slug)) return { error: "Dette er en eksempelannonse. Kortet er ikke til salgs." };
   const { data: m } = await db.from("chat_messages").select("id, sender_id, offer, offer_status").eq("id", messageId).eq("conversation_id", conversationId).maybeSingle();
-  if (!m || !m.offer || m.sender_id !== row.buyer_id) return { error: "Fant ikke budet." };
+  if (!m || !m.offer || (m.sender_id !== row.buyer_id && m.sender_id !== row.seller_id)) return { error: "Fant ikke budet." };
+  if (m.sender_id === userId) return { error: "Du kan ikke svare på ditt eget bud." };
+  const role = row.buyer_id === userId ? "buyer" : "seller";
+  // Den som ga budet, og som skal ha svaret
+  const giverId = m.sender_id as string;
+  const giverIsBuyer = giverId === row.buyer_id;
+  const deciderName = role === "seller" ? row.seller_name : row.buyer_name;
   if (m.offer_status) return { error: "Budet er allerede besvart." };
   const now = new Date().toISOString();
   const status = accept ? "accepted" : "declined";
@@ -363,34 +389,62 @@ export async function decideOffer(conversationId: string, messageId: string, use
   await db.from("chat_messages").insert({ conversation_id: conversationId, sender_id: userId, body: text, offer: null });
   await db
     .from("conversations")
-    .update({ last_message: text, last_sender_id: userId, last_message_at: now, seller_read_at: now, ...(accept ? { accepted_offer: amount, accepted_at: now } : {}) })
+    .update({ last_message: text, last_sender_id: userId, last_message_at: now, [`${role}_read_at`]: now, ...(accept ? { accepted_offer: amount, accepted_at: now } : {}) })
     .eq("id", conversationId);
-  if (row.buyer_id) {
-    await addNotification(db, row.buyer_id, {
-      kind: "offer",
-      title: accept ? `Budet ditt er godtatt: ${kr(amount)}` : `Budet ditt er avslått`,
-      body: `«${row.listing_title}»`,
-      href: `/meldinger/${conversationId}`,
-    });
-    const { data: u } = await db.auth.admin.getUserById(row.buyer_id);
-    if (u.user?.email) {
-      await sendEmail({
-        to: u.user.email,
-        subject: accept ? `Budet ditt på «${row.listing_title}» er godtatt` : `Budet ditt på «${row.listing_title}» er avslått`,
-        text: `${row.seller_name} har ${accept ? "godtatt" : "avslått"} budet ditt på ${kr(amount)} for «${row.listing_title}».\n\n${accept ? "Gå til samtalen for å betale selgeren direkte med Vipps og avtale frakt." : "Du kan gi et nytt bud i samtalen."}\n\n${site()}/meldinger/${conversationId}\n\nDu kan ikke svare på denne e-posten.`,
-        html: brandedEmail({
-          title: accept ? `Budet ditt er godtatt: ${kr(amount)}` : "Budet ditt er avslått",
-          intro: `${row.seller_name} har ${accept ? "godtatt" : "avslått"} budet ditt på ${kr(amount)} for «${row.listing_title}».`,
-          item: { title: row.listing_title, image: row.listing_image, price: amount, url: `${site()}/annonse/${row.listing_slug}` },
-          button: accept ? "Gå til samtalen og betal" : "Gå til samtalen",
-          url: `${site()}/meldinger/${conversationId}`,
-          outro: accept
+  await addNotification(db, giverId, {
+    kind: "offer",
+    title: accept ? `Budet ditt er godtatt: ${kr(amount)}` : `Budet ditt er avslått`,
+    body: `«${row.listing_title}»`,
+    href: `/meldinger/${conversationId}`,
+  });
+  const { data: u } = await db.auth.admin.getUserById(giverId);
+  if (u.user?.email) {
+    // Kjøperen betaler, selgeren får betalt: teksten etter et godtatt bud følger hvem som ga budet
+    const neste = giverIsBuyer ? "Gå til samtalen for å betale selgeren direkte med Vipps og avtale frakt." : "Kjøperen betaler deg direkte med Vipps. Avtal frakt i samtalen.";
+    await sendEmail({
+      to: u.user.email,
+      subject: accept ? `Budet ditt på «${row.listing_title}» er godtatt` : `Budet ditt på «${row.listing_title}» er avslått`,
+      text: `${deciderName} har ${accept ? "godtatt" : "avslått"} budet ditt på ${kr(amount)} for «${row.listing_title}».\n\n${accept ? neste : "Du kan gi et nytt bud i samtalen."}\n\n${site()}/meldinger/${conversationId}\n\nDu kan ikke svare på denne e-posten.`,
+      html: brandedEmail({
+        title: accept ? `Budet ditt er godtatt: ${kr(amount)}` : "Budet ditt er avslått",
+        intro: `${deciderName} har ${accept ? "godtatt" : "avslått"} budet ditt på ${kr(amount)} for «${row.listing_title}».`,
+        item: { title: row.listing_title, image: row.listing_image, price: amount, url: `${site()}/annonse/${row.listing_slug}` },
+        button: accept && giverIsBuyer ? "Gå til samtalen og betal" : "Gå til samtalen",
+        url: `${site()}/meldinger/${conversationId}`,
+        outro: accept
+          ? giverIsBuyer
             ? "Betalingen skjer direkte til selgeren med Vipps. HOBBYSTRADA er ikke part i handelen. Avtal frakt i chatten."
-            : "Du kan gi et nytt bud i chatten på HOBBYSTRADA.",
-          reason: "Du får denne e-posten fordi du har gitt et bud i chatten på HOBBYSTRADA.",
-        }),
-      });
-    }
+            : "Kjøperen betaler deg direkte med Vipps. HOBBYSTRADA er ikke part i handelen. Avtal frakt i chatten."
+          : "Du kan gi et nytt bud i chatten på HOBBYSTRADA.",
+        reason: "Du får denne e-posten fordi du har gitt et bud i chatten på HOBBYSTRADA.",
+      }),
+    });
   }
   return { ok: true, status, amount, text, at: now };
+}
+
+/**
+ * Selgeren merker annonsen som solgt rett fra samtalen, etter at et bud er godtatt.
+ * Gjør det samme som «Merk som solgt» under Min side (src/app/api/listings/[id]/route.ts).
+ */
+export async function markSoldFromChat(conversationId: string, userId: string): Promise<{ ok: true } | { error: string }> {
+  const db = adminClient();
+  const row = await getRow(conversationId, userId);
+  if (!db || !row) return { error: "Fant ikke samtalen." };
+  if (row.seller_id !== userId) return { error: "Bare selgeren kan merke annonsen som solgt." };
+  if (row.accepted_offer == null) return { error: "Godta et bud før du merker annonsen som solgt." };
+  const info = await listingInfo(row.listing_slug);
+  if (!info || info.owner_id !== userId) return { error: "Fant ikke annonsen." };
+  if (info.owner_listing) return { error: "Eksempelannonser er ikke til salgs og kan ikke merkes som solgt." };
+  if (info.status === "sold") return { ok: true };
+  if (info.status !== "active") return { error: "Annonsen er ikke aktiv." };
+  const patch: Record<string, unknown> = { status: "sold", bumped_until: null, featured_until: null, frontpage_until: null, fan_slot: null, sold_at: new Date().toISOString() };
+  let { error } = await db.from("listings").update(patch).eq("id", info.id);
+  // Databasen er ikke oppdatert med prisarkivet ennå (supabase/002_nye_funksjoner.sql): lagre uten sold_at.
+  if (error && /sold_at/.test(error.message)) {
+    delete patch.sold_at;
+    ({ error } = await db.from("listings").update(patch).eq("id", info.id));
+  }
+  if (error) return { error: "Kunne ikke lagre endringen." };
+  return { ok: true };
 }

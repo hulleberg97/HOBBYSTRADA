@@ -12,11 +12,13 @@ export async function GET(req: Request, { params }: Ctx) {
   const after = new URL(req.url).searchParams.get("etter") ?? undefined;
   const chat = await getConversation((await params).id, user.id, after && !isNaN(Date.parse(after)) ? after : undefined);
   if (!chat) return NextResponse.json({ error: "Fant ikke samtalen." }, { status: 404 });
-  const { acceptedOffer, payLink, sellerPhoneMissing } = chat.conversation;
+  const { acceptedOffer, payLink, sellerPhoneMissing, otherReadAt, listingStatus } = chat.conversation;
   const decided = await decidedOffers((await params).id);
   return NextResponse.json({
     messages: chat.messages,
     decided,
+    otherReadAt: otherReadAt ?? null,
+    listingStatus: listingStatus ?? null,
     acceptedOffer: acceptedOffer ?? null,
     payLink: payLink ?? null,
     sellerPhoneMissing: Boolean(sellerPhoneMissing),

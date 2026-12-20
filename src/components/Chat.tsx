@@ -3,10 +3,11 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowLeftIcon, CheckIcon, ImageIcon, MapPinIcon, PackageIcon, SendIcon, TagIcon, Trash2Icon, XIcon } from "lucide-react";
+import { ArrowLeftIcon, CheckCheckIcon, CheckIcon, CircleCheckIcon, ClockIcon, EllipsisVerticalIcon, ExternalLinkIcon, FlagIcon, ImageIcon, MapPinIcon, PackageIcon, SendIcon, TagIcon, Trash2Icon, XIcon } from "lucide-react";
 import { formatPrice, initials } from "@/lib/format";
 import type { ChatMessage, Conversation } from "@/lib/chat";
 import { listen } from "@/lib/realtime";
+import { REPORT_REASONS } from "@/lib/reports";
 import { resizeImage } from "@/lib/resize";
 
 // Nye meldinger kommer i sanntid via Supabase. Henting hvert 30. sekund er bare en reserve.
@@ -69,7 +70,7 @@ function Body({ text }: { text: string }) {
  * Sletter samtalen fra brukerens egen meldingsliste. Motparten beholder sin kopi, og samtalen kommer tilbake
  * hvis det kommer en ny melding. «til»: siden brukeren sendes til etterpå (i listen lastes bare listen på nytt).
  */
-export function DeleteConversation({ id, otherName, til }: { id: string; otherName: string; til?: string }) {
+function useSlettSamtale(id: string, otherName: string, til?: string) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   async function run() {
@@ -85,6 +86,11 @@ export function DeleteConversation({ id, otherName, til }: { id: string; otherNa
     if (til) router.push(til);
     router.refresh();
   }
+  return { run, busy };
+}
+
+export function DeleteConversation({ id, otherName, til }: { id: string; otherName: string; til?: string }) {
+  const { run, busy } = useSlettSamtale(id, otherName, til);
   return (
     <button
       type="button"
@@ -98,6 +104,167 @@ export function DeleteConversation({ id, otherName, til }: { id: string; otherNa
     </button>
   );
 }
+
+/** Menyen øverst i samtalen: se annonsen, rapporter og slett. Sletting ligger her, ikke som egen knapp. */
+function ChatMeny({ c, onRapporter }: { c: Conversation; onRapporter: () => void }) {
+  const [open, setOpen] = useState(false);
+  const boks = useRef<HTMLDivElement>(null);
+  const slett = useSlettSamtale(c.id, c.otherName, "/meldinger");
+  useEffect(() => {
+    if (!open) return;
+    const ute = (e: PointerEvent) => {
+      if (!boks.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const tast = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("pointerdown", ute);
+    document.addEventListener("keydown", tast);
+    return () => {
+      document.removeEventListener("pointerdown", ute);
+      document.removeEventListener("keydown", tast);
+    };
+  }, [open]);
+  const rad = "flex h-11 w-full items-center gap-2.5 px-4 text-left text-sm text-slate-800 transition hover:bg-slate-50";
+  return (
+    <div ref={boks} className="relative -mr-2">
+      <button
+        type="button"
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-label="Flere valg"
+        onClick={() => setOpen(!open)}
+        className="flex h-11 w-11 items-center justify-center rounded-full text-slate-600 transition hover:bg-slate-100 hover:text-slate-950"
+      >
+        <EllipsisVerticalIcon className="h-5 w-5" aria-hidden="true" />
+      </button>
+      {open && (
+        <div role="menu" aria-label="Valg for samtalen" className="absolute right-0 top-12 z-20 w-56 overflow-hidden rounded-xl border border-slate-200 bg-white py-1 shadow-[0_12px_32px_-12px_rgb(19_21_27/0.25)]">
+          <Link role="menuitem" href={`/annonse/${c.listingSlug}`} className={rad}>
+            <ExternalLinkIcon className="h-4 w-4 text-slate-500" aria-hidden="true" />
+            Se annonsen
+          </Link>
+          <button
+            role="menuitem"
+            type="button"
+            onClick={() => {
+              setOpen(false);
+              onRapporter();
+            }}
+            className={rad}
+          >
+            <FlagIcon className="h-4 w-4 text-slate-500" aria-hidden="true" />
+            Rapporter
+          </button>
+          {c.deletable && (
+            <button
+              role="menuitem"
+              type="button"
+              disabled={slett.busy}
+              onClick={() => {
+                setOpen(false);
+                slett.run();
+              }}
+              className={`${rad} text-destructive disabled:opacity-50`}
+            >
+              <Trash2Icon className="h-4 w-4" aria-hidden="true" />
+              Slett samtalen
+            </button>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** Rapporterer samtalen til HOBBYSTRADA. Bruker samme mottak som «Rapporter» på annonsen. */
+function Rapport({ c, lukk }: { c: Conversation; lukk: () => void }) {
+  const [reason, setReason] = useState("");
+  const [details, setDetails] = useState("");
+  const [state, setState] = useState<"idle" | "sending" | "sent">("idle");
+  const [feil, setFeil] = useState("");
+  useEffect(() => {
+    const tast = (e: KeyboardEvent) => {
+      if (e.key === "Escape") lukk();
+    };
+    document.addEventListener("keydown", tast);
+    return () => document.removeEventListener("keydown", tast);
+  }, [lukk]);
+  const send = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (state === "sending") return;
+    setState("sending");
+    setFeil("");
+    const tekst = `Rapportert fra samtalen med ${c.otherName} (samtale ${c.id}).${details.trim() ? `\n\n${details.trim()}` : ""}`;
+    const res = await fetch("/api/reports", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ listing: c.listingSlug, reason, details: tekst }) }).catch(() => null);
+    if (!res?.ok) {
+      const j = await res?.json().catch(() => null);
+      setState("idle");
+      setFeil(j?.error ?? "Rapporten ble ikke sendt. Prøv igjen.");
+      return;
+    }
+    setState("sent");
+  };
+  const felt = "rounded-xl border border-slate-300 bg-white px-3 text-[15px] text-slate-900 outline-none focus:border-brand focus:ring-2 focus:ring-brand/15";
+  return (
+    <div role="dialog" aria-modal="true" aria-labelledby="rapport-tittel" onClick={lukk} className="fixed inset-0 z-[300] flex items-end justify-center bg-[rgb(19_21_27/0.5)] sm:items-center sm:p-4">
+      <div onClick={(e) => e.stopPropagation()} className="w-full max-w-md rounded-t-2xl bg-white p-5 pb-[max(20px,env(safe-area-inset-bottom))] shadow-[0_24px_48px_-16px_rgb(19_21_27/0.35)] sm:rounded-2xl">
+        <div className="flex items-center justify-between gap-3">
+          <h2 id="rapport-tittel" className="font-heading text-lg font-semibold tracking-tight text-slate-950">
+            Rapporter
+          </h2>
+          <button type="button" onClick={lukk} aria-label="Lukk" className="-mr-2 flex h-11 w-11 items-center justify-center rounded-full text-slate-600 hover:bg-slate-100">
+            <XIcon className="h-5 w-5" aria-hidden="true" />
+          </button>
+        </div>
+        {state === "sent" ? (
+          <>
+            <p role="status" className="mt-2 flex items-start gap-2 text-sm leading-relaxed text-slate-800">
+              <CircleCheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" aria-hidden="true" />
+              Takk. Rapporten er sendt til HOBBYSTRADA.
+            </p>
+            <button type="button" onClick={lukk} className="mt-4 inline-flex h-11 w-full items-center justify-center rounded-full bg-knapp text-sm font-medium tracking-[-0.01em] text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk">
+              Lukk
+            </button>
+          </>
+        ) : (
+          <form onSubmit={send} className="mt-2 grid gap-3">
+            <p className="text-sm leading-relaxed text-slate-600">
+              Rapporten gjelder samtalen med {c.otherName} om «{c.listingTitle}». Den sendes til HOBBYSTRADA, ikke til {c.otherName}.
+            </p>
+            <label className="grid gap-1.5 text-sm font-medium text-slate-900">
+              Hva er galt?
+              <select required value={reason} onChange={(e) => setReason(e.target.value)} className={`${felt} h-11 w-full font-normal`}>
+                <option value="" disabled>
+                  Velg
+                </option>
+                {REPORT_REASONS.map((r) => (
+                  <option key={r} value={r}>
+                    {r}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="grid gap-1.5 text-sm font-medium text-slate-900">
+              Beskriv hva som har skjedd (valgfritt)
+              <textarea rows={4} maxLength={1500} value={details} onChange={(e) => setDetails(e.target.value)} className={`${felt} py-2.5 font-normal`} />
+            </label>
+            {feil && <p className="text-sm text-destructive">{feil}</p>}
+            <button type="submit" disabled={state === "sending"} className="inline-flex h-11 items-center justify-center rounded-full bg-knapp text-sm font-medium tracking-[-0.01em] text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk disabled:opacity-50">
+              {state === "sending" ? "Sender …" : "Send rapport"}
+            </button>
+          </form>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/** Ferdige forslag til svar. De fyller skrivefeltet, og brukeren sender selv. */
+const FORSLAG = {
+  buyer: ["Er kortet fortsatt ledig?", "Kan du sende flere bilder?", "Sender du i posten?"],
+  seller: ["Ja, kortet er ledig.", "Jeg kan sende i posten.", "Jeg sender flere bilder."],
+};
 
 export function Chat({ conversation: c, initial }: { conversation: Conversation; initial: ChatMessage[] }) {
   const [messages, setMessages] = useState(initial);
@@ -114,6 +281,12 @@ export function Chat({ conversation: c, initial }: { conversation: Conversation;
   const [sporingNr, setSporingNr] = useState("");
   const [accepted, setAccepted] = useState<number | null>(c.acceptedOffer ?? null);
   const [payLink, setPayLink] = useState<string | null>(c.payLink ?? null);
+  // Lest-status: tidspunktet motparten sist åpnet samtalen
+  const [otherReadAt, setOtherReadAt] = useState<string | null>(c.otherReadAt ?? null);
+  const [solgt, setSolgt] = useState(c.listingStatus === "sold");
+  const [merker, setMerker] = useState(false);
+  const [rapport, setRapport] = useState(false);
+  const skrivefelt = useRef<HTMLTextAreaElement>(null);
   const picker = useRef<HTMLInputElement>(null);
   const end = useRef<HTMLDivElement>(null);
   const last = messages.at(-1)?.createdAt;
@@ -134,6 +307,8 @@ export function Chat({ conversation: c, initial }: { conversation: Conversation;
     });
     if (data.acceptedOffer) setAccepted(data.acceptedOffer);
     if (data.payLink) setPayLink(data.payLink);
+    if (data.otherReadAt) setOtherReadAt(data.otherReadAt);
+    if (data.listingStatus === "sold") setSolgt(true);
   }, [c.id, last]);
 
   const latest = useRef(poll);
@@ -166,11 +341,15 @@ export function Chat({ conversation: c, initial }: { conversation: Conversation;
     window.dispatchEvent(new Event("hs:unread"));
   }, [messages.length]);
 
-  // Selgeren svarer på et bud. Svaret legges inn som melding i samtalen.
+  // Den som har fått budet, svarer på det (selgeren på kjøperens bud, kjøperen på selgerens motbud). Svaret legges inn som melding i samtalen.
   const decide = async (messageId: string, accept: boolean) => {
     if (deciding) return;
     const amount = messages.find((m) => m.id === messageId)?.offer ?? 0;
-    if (accept && !confirm(`Godta budet? Kjøperen får en lenke for å betale ${formatPrice(amount)} i Vipps. Dere er ikke bundet før kjøperen har betalt.`)) return;
+    const sporsmal =
+      c.role === "seller"
+        ? `Godta budet? Kjøperen får en lenke for å betale ${formatPrice(amount)} i Vipps. Dere er ikke bundet før kjøperen har betalt.`
+        : `Godta budet? Du får en lenke for å betale ${formatPrice(amount)} i Vipps. Dere er ikke bundet før du har betalt.`;
+    if (accept && !confirm(sporsmal)) return;
     setDeciding(messageId);
     setError("");
     const res = await fetch(`/api/chat/${c.id}/bud`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ messageId, accept }) }).catch(() => null);
@@ -183,6 +362,22 @@ export function Chat({ conversation: c, initial }: { conversation: Conversation;
     setMessages((prev) => prev.map((m) => (m.id === messageId ? { ...m, offerStatus: data.status } : m)));
     if (accept) setAccepted(data.amount);
     latest.current();
+  };
+
+  // Selgeren merker annonsen som solgt rett fra samtalen
+  const merkSolgt = async () => {
+    if (merker) return;
+    if (!confirm("Merke annonsen som solgt? Den tas ut av markedet. Gjør dette når betalingen er mottatt.")) return;
+    setMerker(true);
+    setError("");
+    const res = await fetch(`/api/chat/${c.id}/solgt`, { method: "POST" }).catch(() => null);
+    const data = res ? await res.json().catch(() => ({})) : {};
+    setMerker(false);
+    if (!res?.ok) {
+      setError(data.error ?? "Kunne ikke merke annonsen som solgt. Prøv igjen.");
+      return;
+    }
+    setSolgt(true);
   };
 
   // Kjøperen: når budet blir godtatt, hentes Vipps-lenken fra serveren
@@ -220,7 +415,7 @@ export function Chat({ conversation: c, initial }: { conversation: Conversation;
   const send = async (e?: React.FormEvent) => {
     e?.preventDefault();
     // Et bud kan sendes uten egen tekst. Da får meldingen en kort standardtekst, siden serveren krever en melding.
-    const body = text.trim() || (offer && !image ? `Jeg byr ${formatPrice(Number(offer))}.` : "");
+    const body = text.trim() || (offer && !image ? standardBud(Number(offer)) : "");
     if ((!body && !image) || sending) return;
     setSending(true);
     setError("");
@@ -282,10 +477,24 @@ export function Chat({ conversation: c, initial }: { conversation: Conversation;
   };
 
   const field = "h-11 rounded-xl border border-slate-300 bg-white px-3 text-[15px] text-slate-900 outline-none placeholder:text-muted-foreground focus:border-brand";
+  // Standardteksten et bud får når brukeren ikke skriver noe selv. Den vises ikke i budkortet.
+  const standardBud = (kr: number) => (c.role === "buyer" ? `Jeg byr ${formatPrice(kr)}.` : `Jeg foreslår ${formatPrice(kr)}.`);
+  const erStandardBud = (m: ChatMessage) => Boolean(m.offer) && [`Jeg byr ${formatPrice(m.offer!)}.`, `Jeg foreslår ${formatPrice(m.offer!)}.`].includes(m.body);
+  const fornavn = c.otherName.split(" ")[0];
+  const sisteMin = [...messages].reverse().find((m) => m.mine)?.id;
+  const sisteErMin = messages.at(-1)?.mine ?? true;
+  // Hvem ga budet som ble godtatt? Styrer overskriften i feltet under. Ukjent (meldingen er slettet fra listen) = slik det var før motbud.
+  const godtattErMitt = messages.find((m) => m.offerStatus === "accepted")?.mine;
+  const kort = "mx-auto mt-4 w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 text-left";
+  const okLinje = "flex items-center gap-1.5 text-[13px] font-semibold text-emerald-700";
+  const graKnapp = "inline-flex h-10 items-center justify-center gap-2 rounded-full border border-slate-300 px-5 text-sm font-medium tracking-[-0.01em] text-slate-800 transition hover:bg-slate-50";
+  const apneBud = () => {
+    setOffer("");
+  };
 
   return (
-    <div className="mx-auto flex min-h-[calc(100dvh-72px)] max-w-[880px] flex-col bg-white">
-      <div className="sticky top-[72px] z-10 flex items-center gap-3 border-b border-slate-200 bg-white/95 px-4 py-3 backdrop-blur sm:px-6">
+    <div className="chat-side mx-auto flex max-w-[880px] flex-col bg-white">
+      <div className="sticky top-0 z-10 flex items-center gap-3 border-b border-slate-200 bg-white/95 px-4 py-3 backdrop-blur sm:px-6 lg:top-[72px]">
         <Link href="/meldinger" aria-label="Tilbake til meldinger" className="-ml-2 flex h-10 w-10 items-center justify-center rounded-full hover:bg-slate-100">
           <ArrowLeftIcon className="h-5 w-5" aria-hidden="true" />
         </Link>
@@ -296,11 +505,7 @@ export function Chat({ conversation: c, initial }: { conversation: Conversation;
             {c.listingTitle}
           </Link>
         </div>
-        {c.deletable && (
-          <div className="-mr-2">
-            <DeleteConversation id={c.id} otherName={c.otherName} til="/meldinger" />
-          </div>
-        )}
+        <ChatMeny c={c} onRapporter={() => setRapport(true)} />
       </div>
 
       <div className="flex-1 space-y-1.5 px-4 py-5 sm:px-6">
@@ -317,82 +522,137 @@ export function Chat({ conversation: c, initial }: { conversation: Conversation;
                 </p>
               )}
               <div data-mine={m.mine ? "true" : undefined} className="group flex flex-col items-start data-[mine=true]:items-end">
-                <div className="max-w-[85%] rounded-2xl rounded-bl-md bg-slate-100 px-4 py-2.5 text-[15px] leading-relaxed text-slate-900 group-data-[mine=true]:rounded-bl-2xl group-data-[mine=true]:rounded-br-md group-data-[mine=true]:bg-knapp group-data-[mine=true]:text-white sm:max-w-[70%]">
-                  {m.offer && (
-                    <p className="mb-1 inline-flex items-center gap-1.5 rounded-full bg-brand-subtle px-2.5 py-0.5 text-xs font-semibold text-brand-strong">
-                      <TagIcon className="h-3 w-3" aria-hidden="true" />
-                      Bud: {formatPrice(m.offer)}
-                      {m.offerStatus === "accepted" && <span className="ml-1 rounded-full bg-emerald-600 px-1.5 text-[10px] text-white">Godtatt</span>}
-                      {m.offerStatus === "declined" && <span className="ml-1 rounded-full bg-slate-600 px-1.5 text-[10px] text-white">Avslått</span>}
+                {m.offer ? (
+                  /* Et bud er et eget kort: beløpet stort, status under, og svarknappene hos den som har fått budet */
+                  <div className="w-[min(320px,88%)] rounded-xl border border-slate-200 bg-white p-4 text-slate-900">
+                    <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500">
+                      <TagIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                      {m.mine ? "Ditt bud" : `Bud fra ${fornavn}`}
                     </p>
-                  )}
-                  {m.image && (
-                    <button
-                      type="button"
-                      onClick={() => setZoom(m.image)}
-                      className="-mx-2 mb-1 mt-0.5 block overflow-hidden rounded-xl"
-                      aria-label="Vis bildet større"
-                    >
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={m.image} alt="Bilde i meldingen" className="max-h-72 w-auto max-w-full object-cover" loading="lazy" />
-                    </button>
-                  )}
-                  {m.body && <Body text={m.body} />}
-                </div>
-                <span className="mt-0.5 px-1 text-[11px] text-slate-400" suppressHydrationWarning>
-                  {time(m.createdAt)}
-                </span>
-                {/* Selgeren svarer på budet. Bare det siste ubesvarte budet kan besvares. */}
-                {c.role === "seller" && m.offer && !m.mine && !m.offerStatus && !accepted && m.id === lastOpenOffer && (
-                  <div className="mt-1 flex gap-2">
-                    <button
-                      type="button"
-                      disabled={deciding !== null}
-                      onClick={() => decide(m.id, true)}
-                      className="inline-flex h-9 items-center gap-1.5 rounded-full bg-knapp px-4 text-sm font-medium tracking-[-0.01em] text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk disabled:opacity-50"
-                    >
-                      <CheckIcon className="h-4 w-4" aria-hidden="true" />
-                      Godta budet
-                    </button>
-                    <button
-                      type="button"
-                      disabled={deciding !== null}
-                      onClick={() => decide(m.id, false)}
-                      className="inline-flex h-9 items-center rounded-full border border-slate-300 px-4 text-sm font-medium tracking-[-0.01em] text-slate-700 transition hover:bg-slate-50 disabled:opacity-50"
-                    >
-                      Avslå
-                    </button>
+                    <p className="pris-tall mt-1.5 font-heading text-[28px] font-semibold leading-none tracking-tight text-slate-950">{formatPrice(m.offer)}</p>
+                    {m.offerStatus === "accepted" ? (
+                      <p className="mt-2.5 flex items-center gap-1.5 text-xs font-semibold text-emerald-700">
+                        <CircleCheckIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                        Godtatt
+                      </p>
+                    ) : m.offerStatus === "declined" ? (
+                      <p className="mt-2.5 flex items-center gap-1.5 text-xs font-medium text-slate-600">
+                        <XIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                        Avslått
+                      </p>
+                    ) : !accepted && m.id === lastOpenOffer ? (
+                      <p className="mt-2.5 flex items-center gap-1.5 text-xs font-medium text-slate-600">
+                        <ClockIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                        Venter på svar
+                      </p>
+                    ) : (
+                      <p className="mt-2.5 text-xs font-medium text-slate-600">Erstattet av nytt bud</p>
+                    )}
+                    {m.image && (
+                      <button type="button" onClick={() => setZoom(m.image)} className="mt-3 block overflow-hidden rounded-lg" aria-label="Vis bildet større">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={m.image} alt="Bilde i meldingen" className="max-h-72 w-auto max-w-full object-cover" loading="lazy" />
+                      </button>
+                    )}
+                    {m.body && !erStandardBud(m) && (
+                      <div className="mt-3 border-t border-slate-100 pt-3 text-[15px] leading-relaxed">
+                        <Body text={m.body} />
+                      </div>
+                    )}
+                    {/* Bare det siste ubesvarte budet kan besvares, og bare av den som har fått det */}
+                    {!m.mine && !m.offerStatus && !accepted && !c.noOffers && m.id === lastOpenOffer && (
+                      <div className="mt-3 flex flex-wrap gap-2 border-t border-slate-100 pt-3">
+                        <button
+                          type="button"
+                          disabled={deciding !== null}
+                          onClick={() => decide(m.id, true)}
+                          className="inline-flex h-10 items-center gap-1.5 rounded-full bg-knapp px-4 text-sm font-medium tracking-[-0.01em] text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk disabled:opacity-50"
+                        >
+                          <CheckIcon className="h-4 w-4" aria-hidden="true" />
+                          Godta budet
+                        </button>
+                        <button
+                          type="button"
+                          disabled={deciding !== null}
+                          onClick={() => decide(m.id, false)}
+                          className="inline-flex h-10 items-center rounded-full border border-slate-300 px-4 text-sm font-medium tracking-[-0.01em] text-slate-800 transition hover:bg-slate-50 disabled:opacity-50"
+                        >
+                          Avslå
+                        </button>
+                        <button
+                          type="button"
+                          disabled={deciding !== null}
+                          onClick={apneBud}
+                          className="inline-flex h-10 items-center rounded-full border border-slate-300 px-4 text-sm font-medium tracking-[-0.01em] text-slate-800 transition hover:bg-slate-50 disabled:opacity-50"
+                        >
+                          Gi motbud
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <div className="max-w-[85%] rounded-2xl rounded-bl-md bg-slate-100 px-4 py-2.5 text-[15px] leading-relaxed text-slate-900 group-data-[mine=true]:rounded-bl-2xl group-data-[mine=true]:rounded-br-md group-data-[mine=true]:bg-knapp group-data-[mine=true]:text-white sm:max-w-[70%]">
+                    {m.image && (
+                      <button
+                        type="button"
+                        onClick={() => setZoom(m.image)}
+                        className="-mx-2 mb-1 mt-0.5 block overflow-hidden rounded-xl"
+                        aria-label="Vis bildet større"
+                      >
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={m.image} alt="Bilde i meldingen" className="max-h-72 w-auto max-w-full object-cover" loading="lazy" />
+                      </button>
+                    )}
+                    {m.body && <Body text={m.body} />}
                   </div>
                 )}
+                <span className="mt-0.5 flex items-center gap-1 px-1 text-[11px] text-slate-500" suppressHydrationWarning>
+                  {time(m.createdAt)}
+                  {/* Status står bare under den siste meldingen du har sendt */}
+                  {m.id === sisteMin &&
+                    (otherReadAt && new Date(otherReadAt) >= new Date(m.createdAt) ? (
+                      <span className="flex items-center gap-0.5">
+                        · <CheckCheckIcon className="h-3 w-3" aria-hidden="true" /> Lest
+                      </span>
+                    ) : (
+                      <span className="flex items-center gap-0.5">
+                        · <CheckIcon className="h-3 w-3" aria-hidden="true" /> Sendt
+                      </span>
+                    ))}
+                </span>
               </div>
             </div>
           );
         })}
         {accepted && c.role === "buyer" && (
-          <div className="mx-auto mt-4 max-w-md rounded-2xl bg-emerald-50 px-4 py-4 text-center ring-1 ring-emerald-200">
-            <p className="text-sm font-semibold text-emerald-900">Budet ditt på {formatPrice(accepted)} er godtatt</p>
-            <p className="mt-1 text-xs leading-relaxed text-emerald-800">
-              Avtalt pris: {formatPrice(accepted)}. Spør selgeren om kortet fortsatt er ledig før du betaler. Lenken åpner Vipps med selgeren valgt – skriv inn
-              beløpet selv. Dette er en privat betaling direkte til selgeren. Vipps’ kjøpsbeskyttelse gjelder ikke, og HOBBYSTRADA er ikke part i handelen.
-              Avtal frakt her i chatten.
+          <section aria-label="Godtatt bud" className={kort}>
+            <p className={okLinje}>
+              <CircleCheckIcon className="h-4 w-4" aria-hidden="true" />
+              {godtattErMitt === false ? `Du har godtatt budet på ${formatPrice(accepted)}` : `Budet ditt på ${formatPrice(accepted)} er godtatt`}
             </p>
+            <p className="pris-tall mt-2 font-heading text-[34px] font-semibold leading-none tracking-tight text-slate-950">{formatPrice(accepted)}</p>
             {payLink ? (
               <a
                 href={payLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-3 inline-flex h-11 items-center justify-center gap-2 rounded-full bg-knapp px-6 text-sm font-medium tracking-[-0.01em] text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk"
+                className="mt-4 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-knapp px-6 text-sm font-medium tracking-[-0.01em] text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk"
               >
                 Åpne Vipps og betal selgeren
               </a>
             ) : (
-              <p className="mt-2 text-xs text-emerald-800">Selgeren har ikke registrert Vipps-nummer ennå. Avtal betalingen i chatten.</p>
+              <p className="mt-4 text-sm leading-relaxed text-slate-800">Selgeren har ikke registrert Vipps-nummer ennå. Avtal betalingen i chatten.</p>
             )}
-            <p className="mt-2 text-[11px] text-emerald-700">Sjekk at navnet i Vipps er {c.otherName}.</p>
-            <div className="mt-4 border-t border-emerald-200 pt-3">
-              <p className="text-xs font-semibold text-emerald-900">Frakt</p>
+            <p className="mt-2.5 text-[13px] font-medium text-slate-800">Sjekk at navnet i Vipps er {c.otherName}.</p>
+            <p className="mt-4 border-t border-slate-200 pt-4 text-[13px] leading-relaxed text-slate-600">
+              Avtalt pris: {formatPrice(accepted)}. Spør selgeren om kortet fortsatt er ledig før du betaler. Lenken åpner Vipps med selgeren valgt – skriv inn
+              beløpet selv. Dette er en privat betaling direkte til selgeren. Vipps’ kjøpsbeskyttelse gjelder ikke, og HOBBYSTRADA er ikke part i handelen.
+              Avtal frakt her i chatten.
+            </p>
+            <div className="mt-4 border-t border-slate-200 pt-4">
+              <p className="text-sm font-semibold text-slate-950">Frakt</p>
               {panel === "adresse" ? (
-                <form onSubmit={sendAdresse} className="mt-2 space-y-2 text-left">
+                <form onSubmit={sendAdresse} className="mt-2 space-y-2">
                   <input value={adresse.navn} onChange={(e) => setAdresse({ ...adresse, navn: e.target.value })} placeholder="Navn" autoComplete="name" className={`${field} w-full`} required />
                   <input value={adresse.gate} onChange={(e) => setAdresse({ ...adresse, gate: e.target.value })} placeholder="Gateadresse" autoComplete="street-address" className={`${field} w-full`} required />
                   <div className="flex gap-2">
@@ -403,80 +663,107 @@ export function Chat({ conversation: c, initial }: { conversation: Conversation;
                     <button type="submit" disabled={sending} className="inline-flex h-10 flex-1 items-center justify-center rounded-full bg-knapp text-sm font-medium tracking-[-0.01em] text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk disabled:opacity-50">
                       Send adressen
                     </button>
-                    <button type="button" onClick={() => setPanel(null)} className="inline-flex h-10 items-center justify-center rounded-full border border-slate-300 bg-white px-4 text-sm font-medium tracking-[-0.01em] text-slate-700 hover:bg-slate-50">
+                    <button type="button" onClick={() => setPanel(null)} className={graKnapp}>
                       Avbryt
                     </button>
                   </div>
-                  <p className="text-[11px] leading-relaxed text-emerald-700">Adressen sendes som en melding til selgeren, og bare dere to ser den.</p>
+                  <p className="text-xs leading-relaxed text-slate-600">Adressen sendes som en melding til selgeren, og bare dere to ser den.</p>
                 </form>
               ) : (
                 <>
-                  <p className="mt-1 text-xs leading-relaxed text-emerald-800">Send adressen din, så selgeren vet hvor pakken skal.</p>
-                  <button
-                    type="button"
-                    onClick={() => setPanel("adresse")}
-                    className="mt-2 inline-flex h-10 items-center justify-center gap-2 rounded-full border border-emerald-300 bg-white px-5 text-sm font-medium tracking-[-0.01em] text-emerald-900 transition hover:bg-emerald-100"
-                  >
+                  <p className="mt-1 text-[13px] leading-relaxed text-slate-600">Send adressen din, så selgeren vet hvor pakken skal.</p>
+                  <button type="button" onClick={() => setPanel("adresse")} className={`${graKnapp} mt-3`}>
                     <MapPinIcon className="h-4 w-4" aria-hidden="true" />
                     Send adressen min
                   </button>
                 </>
               )}
             </div>
-          </div>
+          </section>
         )}
         {accepted && c.role === "seller" && (
-          <div className="mx-auto mt-4 max-w-md rounded-2xl bg-emerald-50 px-4 py-4 text-center ring-1 ring-emerald-200">
-            <p className="text-sm font-semibold text-emerald-900">Du har godtatt budet på {formatPrice(accepted)}</p>
-            <p className="mt-1 text-xs leading-relaxed text-emerald-800">
+          <section aria-label="Godtatt bud" className={kort}>
+            <p className={okLinje}>
+              <CircleCheckIcon className="h-4 w-4" aria-hidden="true" />
+              {godtattErMitt ? `Budet ditt på ${formatPrice(accepted)} er godtatt` : `Du har godtatt budet på ${formatPrice(accepted)}`}
+            </p>
+            <p className="pris-tall mt-2 font-heading text-[34px] font-semibold leading-none tracking-tight text-slate-950">{formatPrice(accepted)}</p>
+            <p className="mt-3 text-[13px] leading-relaxed text-slate-600">
               Kjøperen betaler deg direkte med Vipps. Merk annonsen som solgt under Min side når betalingen er mottatt.
             </p>
-            <div className="mt-4 border-t border-emerald-200 pt-3">
-              <p className="text-xs font-semibold text-emerald-900">Frakt</p>
+            {solgt ? (
+              <p role="status" className="mt-3 flex items-center gap-1.5 text-[13px] font-semibold text-slate-900">
+                <CheckIcon className="h-4 w-4" aria-hidden="true" />
+                Annonsen er merket som solgt
+              </p>
+            ) : (
+              c.canMarkSold && (
+                <button
+                  type="button"
+                  onClick={merkSolgt}
+                  disabled={merker}
+                  className="mt-4 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-knapp px-6 text-sm font-medium tracking-[-0.01em] text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk disabled:opacity-50"
+                >
+                  <CheckIcon className="h-4 w-4" aria-hidden="true" />
+                  Merk som solgt
+                </button>
+              )
+            )}
+            <div className="mt-4 border-t border-slate-200 pt-4">
+              <p className="text-sm font-semibold text-slate-950">Frakt</p>
               {panel === "sporing" ? (
-                <form onSubmit={sendSporing} className="mt-2 space-y-2 text-left">
+                <form onSubmit={sendSporing} className="mt-2 space-y-2">
                   <input value={sporingNr} onChange={(e) => setSporingNr(e.target.value)} placeholder="Sendingsnummer fra Posten" autoComplete="off" className={`${field} w-full`} required />
                   <div className="flex gap-2 pt-1">
                     <button type="submit" disabled={sending} className="inline-flex h-10 flex-1 items-center justify-center rounded-full bg-knapp text-sm font-medium tracking-[-0.01em] text-pa-knapp transition hover:bg-knapp-hover active:bg-knapp-trykk disabled:opacity-50">
                       Send til kjøperen
                     </button>
-                    <button type="button" onClick={() => setPanel(null)} className="inline-flex h-10 items-center justify-center rounded-full border border-slate-300 bg-white px-4 text-sm font-medium tracking-[-0.01em] text-slate-700 hover:bg-slate-50">
+                    <button type="button" onClick={() => setPanel(null)} className={graKnapp}>
                       Avbryt
                     </button>
                   </div>
-                  <p className="text-[11px] leading-relaxed text-emerald-700">Nummeret blir en sporingslenke i chatten, så kjøperen kan følge pakken.</p>
+                  <p className="text-xs leading-relaxed text-slate-600">Nummeret blir en sporingslenke i chatten, så kjøperen kan følge pakken.</p>
                 </form>
               ) : (
                 <>
-                  <p className="mt-1 text-xs leading-relaxed text-emerald-800">Be kjøperen sende adressen, kjøp frakt hos Posten, og legg inn sendingsnummeret her.</p>
-                  <div className="mt-2 flex flex-wrap justify-center gap-2">
-                    <a
-                      href={POSTEN_SEND}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex h-10 items-center justify-center gap-2 rounded-full border border-emerald-300 bg-white px-5 text-sm font-medium tracking-[-0.01em] text-emerald-900 transition hover:bg-emerald-100"
-                    >
+                  <p className="mt-1 text-[13px] leading-relaxed text-slate-600">Be kjøperen sende adressen, kjøp frakt hos Posten, og legg inn sendingsnummeret her.</p>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    <a href={POSTEN_SEND} target="_blank" rel="noopener noreferrer" className={graKnapp}>
                       <PackageIcon className="h-4 w-4" aria-hidden="true" />
                       Send pakke med Posten
                     </a>
-                    <button
-                      type="button"
-                      onClick={() => setPanel("sporing")}
-                      className="inline-flex h-10 items-center justify-center rounded-full border border-emerald-300 bg-white px-5 text-sm font-medium tracking-[-0.01em] text-emerald-900 transition hover:bg-emerald-100"
-                    >
+                    <button type="button" onClick={() => setPanel("sporing")} className={graKnapp}>
                       Legg inn sendingsnummer
                     </button>
                   </div>
                 </>
               )}
             </div>
-          </div>
+          </section>
         )}
         <div ref={end} />
       </div>
 
       <form onSubmit={send} className="sticky bottom-0 border-t border-slate-200 bg-white px-4 pb-[max(12px,env(safe-area-inset-bottom))] pt-3 sm:px-6">
         {error && <p className="mb-2 text-sm text-destructive">{error}</p>}
+        {/* Forslag til svar når det er din tur og feltet er tomt */}
+        {!text && offer === null && !image && !accepted && !sisteErMin && (
+          <div className="-mx-4 mb-2 flex gap-2 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:px-0" aria-label="Forslag til svar">
+            {FORSLAG[c.role].map((f) => (
+              <button
+                key={f}
+                type="button"
+                onClick={() => {
+                  setText(f);
+                  skrivefelt.current?.focus();
+                }}
+                className="h-9 shrink-0 rounded-full border border-slate-300 px-3.5 text-[13px] font-medium tracking-[-0.01em] text-slate-800 transition hover:bg-slate-50"
+              >
+                {f}
+              </button>
+            ))}
+          </div>
+        )}
         {image && (
           <div className="relative mb-2 inline-block">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -507,11 +794,13 @@ export function Chat({ conversation: c, initial }: { conversation: Conversation;
             />
             <span className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 font-mono-data text-xs text-slate-500">kr</span>
             </div>
-            <p className="mt-1.5 text-[11px] leading-relaxed text-slate-500">Budet er et uforpliktende prisforslag. Dere er ikke bundet før du har betalt.</p>
+            <p className="mt-1.5 text-[11px] leading-relaxed text-slate-500">
+              {c.role === "buyer" ? "Budet er et uforpliktende prisforslag. Dere er ikke bundet før du har betalt." : "Budet er et uforpliktende prisforslag. Dere er ikke bundet før kjøperen har betalt."}
+            </p>
           </div>
         )}
         <div className="flex items-end gap-2">
-          {c.role === "buyer" && !c.noOffers && (
+          {!c.noOffers && !accepted && (
             <button
               type="button"
               onClick={() => setOffer(offer === null ? "" : null)}
@@ -532,6 +821,7 @@ export function Chat({ conversation: c, initial }: { conversation: Conversation;
             <ImageIcon className="h-5 w-5" aria-hidden="true" />
           </button>
           <textarea
+            ref={skrivefelt}
             value={text}
             onChange={(e) => setText(e.target.value)}
             onKeyDown={(e) => {
@@ -542,7 +832,7 @@ export function Chat({ conversation: c, initial }: { conversation: Conversation;
             }}
             rows={1}
             maxLength={2000}
-            placeholder={image ? "Skriv noe til bildet (valgfritt)" : offer !== null ? "Skriv noe til budet (valgfritt)" : "Skriv en melding"}
+            placeholder={image ? "Melding (valgfritt)" : offer !== null ? "Melding (valgfritt)" : "Skriv en melding"}
             aria-label="Melding"
             className="max-h-40 min-h-11 flex-1 resize-none rounded-2xl border border-slate-200 px-4 py-2.5 text-[15px] outline-none [field-sizing:content] focus:border-brand focus:ring-2 focus:ring-brand/15"
           />
@@ -557,6 +847,7 @@ export function Chat({ conversation: c, initial }: { conversation: Conversation;
         </div>
       </form>
 
+      {rapport && <Rapport c={c} lukk={() => setRapport(false)} />}
       {zoom && (
         <div
           role="dialog"

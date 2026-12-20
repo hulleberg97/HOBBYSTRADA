@@ -4,7 +4,7 @@ import { decideOffer } from "@/lib/chat";
 
 type Ctx = { params: Promise<{ id: string }> };
 
-/** Selgeren godtar eller avslår et bud i samtalen. */
+/** Den som har fått et bud i samtalen, godtar eller avslår det. */
 export async function POST(req: Request, { params }: Ctx) {
   const user = await getUser();
   if (!user) return NextResponse.json({ error: "Logg inn." }, { status: 401 });

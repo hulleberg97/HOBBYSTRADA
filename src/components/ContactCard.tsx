@@ -23,6 +23,7 @@ export function ContactCard({ listing: l }: { listing: Listing }) {
   const [shared, setShared] = useState(false);
   const [barOpen, setBarOpen] = useState(false);
   const [mode, setMode] = useState<"question" | "offer">("question");
+  const meldingsfelt = useRef<HTMLTextAreaElement>(null);
   const card = useRef<HTMLDivElement>(null);
   const user = useUser();
   const router = useRouter();
@@ -222,7 +223,27 @@ export function ContactCard({ listing: l }: { listing: Listing }) {
                       <span className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 font-mono-data text-xs text-slate-500">kr</span>
                     </div>
                   )}
+                  {/* Forslag til første melding. De fyller feltet, og brukeren sender selv. */}
+                  {(mode === "question" || kunMelding) && (
+                    <div className="-mx-1 flex gap-2 overflow-x-auto px-1 [scrollbar-width:none]" aria-label="Forslag til melding">
+                      {["Er kortet fortsatt til salgs?", "Kan du sende flere bilder?", "Sender du i posten?"].map((f) => (
+                        <button
+                          key={f}
+                          type="button"
+                          onClick={() => {
+                            if (!meldingsfelt.current) return;
+                            meldingsfelt.current.value = f;
+                            meldingsfelt.current.focus();
+                          }}
+                          className="h-9 shrink-0 rounded-full border border-slate-300 px-3.5 text-[13px] font-medium tracking-[-0.01em] text-slate-800 transition hover:bg-slate-50"
+                        >
+                          {f}
+                        </button>
+                      ))}
+                    </div>
+                  )}
                   <textarea
+                    ref={meldingsfelt}
                     name="message"
                     required
                     rows={4}
