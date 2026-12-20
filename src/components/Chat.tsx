@@ -262,8 +262,8 @@ function Rapport({ c, lukk }: { c: Conversation; lukk: () => void }) {
 
 /** Ferdige forslag til svar. De fyller skrivefeltet, og brukeren sender selv. */
 const FORSLAG = {
-  buyer: ["Er kortet fortsatt ledig?", "Kan du sende flere bilder?", "Sender du i posten?"],
-  seller: ["Ja, kortet er ledig.", "Jeg kan sende i posten.", "Jeg sender flere bilder."],
+  buyer: ["Er kortet fortsatt til salgs?", "Kan du sende flere bilder?", "Sender du i posten?"],
+  seller: ["Ja, kortet er til salgs.", "Jeg kan sende i posten.", "Jeg sender flere bilder."],
 };
 
 export function Chat({ conversation: c, initial }: { conversation: Conversation; initial: ChatMessage[] }) {
