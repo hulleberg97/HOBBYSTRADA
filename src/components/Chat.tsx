@@ -336,8 +336,13 @@ export function Chat({ conversation: c, initial }: { conversation: Conversation;
     [c.id],
   );
 
+  // Ruller helt ned i siden. Skrivefeltet ligger fast nederst, så «scrollIntoView» på siste melding la den bak feltet.
+  const budApent = offer !== null;
   useEffect(() => {
-    end.current?.scrollIntoView({ block: "end" });
+    const side = document.scrollingElement ?? document.documentElement;
+    window.scrollTo({ top: side.scrollHeight });
+  }, [messages.length, budApent, accepted]);
+  useEffect(() => {
     window.dispatchEvent(new Event("hs:unread"));
   }, [messages.length]);
 
