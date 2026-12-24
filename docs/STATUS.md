@@ -300,6 +300,6 @@ Annonsevelgeren på annonseløft-siden viser to kort i bredden på telefon (før
 
 ## Konkurransevilkår (24.12.2026)
 
-- **Side:** `/konkurranse`. Teksten er Låvlis av 24.12.2026, lagt inn ordrett i `src/lib/konkurransevilkar.ts`. Bare lenker er lagt til (personvern og kontaktskjema). Satt live etter ønske fra eieren.
+- **Side:** `/konkurranse`. Teksten er Låvlis av 24.12.2026, lagt inn ordrett i `src/lib/konkurransevilkar.ts`. Bare lenker er lagt til (personvern og kontaktskjema). Overskriften ble rettet av eieren samme dag («Vinn et signert Haaland-kort med kampbrukt draktbit»); Låvli bør få beskjed. Satt live etter ønske fra eieren.
 - **Konkurransen:** 24.12.2026–30.01.2027 kl. 23.59, trekning 31.01.2027. Siden er ikke lenket fra bunnfeltet; den deles på Instagram.
 - **Bare annonser lagt ut i konkurranseperioden teller** (punkt 5 og 6). Deltakerlisten slettes når vinneren har tatt imot premien (punkt 8).

@@ -1,8 +1,9 @@
 import { COMPANY } from "./company";
 
-/** Konkurransevilkårene er Låvlis tekst av 24. desember 2026, lagt inn ordrett. Endringer skal komme fra Låvli.
+/** Konkurransevilkårene er Låvlis tekst av 24. desember 2026, lagt inn ordrett, med ett unntak: overskriften er rettet av eieren samme dag,
+ *  fordi premien er et kort og ikke en draktbit. Endringer skal ellers komme fra Låvli.
  *  Et avsnitt er en streng. Lenker skrives [tekst](/sti). */
-export const KONKURRANSE_TITTEL = "Konkurransevilkår – Vinn et signert og kampbrukt draktbit av Erling Haaland";
+export const KONKURRANSE_TITTEL = "Konkurransevilkår – Vinn et signert Haaland-kort med kampbrukt draktbit";
 export const KONKURRANSE_UPDATED = "24. desember 2026";
 
 export const KONKURRANSEVILKAR: { title: string; blocks: string[] }[] = [
