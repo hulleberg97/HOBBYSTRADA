@@ -23,6 +23,8 @@ import { readWebhookSetting } from "@/lib/vipps-webhook";
 import { FanSlotSelect } from "@/components/FanSlotSelect";
 import { ForsideMeny, type ForsideKort } from "@/components/ForsideMeny";
 import { frontpageRow, rowLabel } from "@/lib/frontpage-row";
+import { KonkurranseOversikt } from "@/components/KonkurranseOversikt";
+import { finnDeltakere } from "@/lib/konkurranse";
 
 export const metadata: Metadata = { title: "Administrasjon", robots: { index: false } };
 export const dynamic = "force-dynamic";
@@ -86,6 +88,7 @@ export default async function AdminPage() {
       created: new Date(u.created_at).toLocaleDateString("nb-NO"),
       listings: (all ?? []).filter((l) => l.owner_id === u.id).length,
     }));
+  const deltakere = finnDeltakere([...(pending ?? []), ...(all ?? [])], new Map(kontoer.map((k) => [k.id, k.name])), user!.id);
   // Samtaler og bud som finnes på eksempelannonser. Vises til gjennomsyn; de slettes ikke, og kan ikke føre til salg.
   const exampleSlugs = (all ?? []).filter((r) => r.owner_listing).map((r) => r.slug as string);
   const { data: exampleChats } = exampleSlugs.length
@@ -123,6 +126,10 @@ export default async function AdminPage() {
           <div className="mt-4">
             <ForsideMeny row={forsideRad} listings={forsideKort} />
           </div>
+        </section>
+        <section id="konkurranse" className="scroll-mt-24">
+          <h2 className={h2}>Konkurransen</h2>
+          <KonkurranseOversikt deltakere={deltakere} />
         </section>
         <section>
           <h2 className={h2}>Venter på godkjenning ({pending?.length ?? 0})</h2>
