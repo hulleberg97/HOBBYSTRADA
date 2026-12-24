@@ -6,7 +6,8 @@ import { COMPANY } from "@/lib/company";
 /** id: fast anker (f.eks. /vilkar#slik-sorteres-annonsene). Uten id lages den av tittelen. */
 export type LegalSection = { title: string; body: React.ReactNode; id?: string };
 
-export function LegalPage({ title, updated, sections }: { title: string; updated: string; sections: LegalSection[] }) {
+/** kontakt={false}: teksten har sitt eget kontaktpunkt, så det faste kontaktavsnittet nederst utelates. */
+export function LegalPage({ title, updated, sections, kontakt = true }: { title: string; updated: string; sections: LegalSection[]; kontakt?: boolean }) {
   return (
     <div className="min-h-screen">
       <PageHeader eyebrow="Juridisk" title={title} lead={`Sist oppdatert: ${updated}`} />
@@ -18,16 +19,18 @@ export function LegalPage({ title, updated, sections }: { title: string; updated
               {s.body}
             </section>
           ))}
-          <section>
-            <h2 className="mb-3 font-heading text-h4 font-semibold text-foreground">Kontakt</h2>
-            <p>
-              Du kan kontakte oss via{" "}
-              <Link href="/kontakt" className="text-brand underline underline-offset-2">
-                kontaktskjemaet
-              </Link>{" "}
-              eller på <a href={`mailto:${COMPANY.email}`} className="text-brand">{COMPANY.email}</a>.
-            </p>
-          </section>
+          {kontakt && (
+            <section>
+              <h2 className="mb-3 font-heading text-h4 font-semibold text-foreground">Kontakt</h2>
+              <p>
+                Du kan kontakte oss via{" "}
+                <Link href="/kontakt" className="text-brand underline underline-offset-2">
+                  kontaktskjemaet
+                </Link>{" "}
+                eller på <a href={`mailto:${COMPANY.email}`} className="text-brand">{COMPANY.email}</a>.
+              </p>
+            </section>
+          )}
         </div>
       </div>
     </div>
