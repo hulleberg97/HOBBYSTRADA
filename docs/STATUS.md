@@ -321,4 +321,4 @@ Annonsevelgeren på annonseløft-siden viser to kort i bredden på telefon (før
 ## Knapper til sosiale medier i bunnen (27.12.2026)
 
 - Instagram, TikTok og Facebook vises som runde knapper i bunnen. Adressene ligger i `src/lib/sosiale.ts`; en profil uten adresse vises ikke.
-- Facebook venter på adressen til siden fra eieren (kan ikke bekreftes uten innlogging). Legg den inn i `sosiale.ts` og publiser.
+- Alle tre er live. Får Facebook-siden et eget brukernavn senere, byttes adressen i `sosiale.ts` (dagens adresse med id virker fortsatt).
