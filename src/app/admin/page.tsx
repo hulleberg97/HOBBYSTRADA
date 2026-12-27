@@ -25,6 +25,9 @@ import { ForsideMeny, type ForsideKort } from "@/components/ForsideMeny";
 import { frontpageRow, rowLabel } from "@/lib/frontpage-row";
 import { KonkurranseOversikt } from "@/components/KonkurranseOversikt";
 import { finnDeltakere } from "@/lib/konkurranse";
+import { BesokOversikt } from "@/components/BesokOversikt";
+import { regnBesok } from "@/lib/besok";
+import { hentBesok } from "@/lib/besok-hent";
 
 export const metadata: Metadata = { title: "Administrasjon", robots: { index: false } };
 export const dynamic = "force-dynamic";
@@ -89,6 +92,11 @@ export default async function AdminPage() {
       listings: (all ?? []).filter((l) => l.owner_id === u.id).length,
     }));
   const deltakere = finnDeltakere([...(pending ?? []), ...(all ?? [])], new Map(kontoer.map((k) => [k.id, k.name])), user!.id);
+  // Besøksoversikten. Egne og eksempelannonser regnes ikke som nye annonser.
+  const besokRader = await hentBesok(db, since90(62));
+  const nyeBrukere = (users?.users ?? []).filter((u) => u.id !== user!.id).map((u) => u.created_at);
+  const nyeAnnonser = [...(pending ?? []), ...(all ?? [])].filter((r) => r.owner_id && r.owner_id !== user!.id && !r.owner_listing).map((r) => r.created_at as string);
+  const besok = (dager: number) => besokRader && regnBesok(besokRader, nyeBrukere, nyeAnnonser, new Date(), dager);
   // Samtaler og bud som finnes på eksempelannonser. Vises til gjennomsyn; de slettes ikke, og kan ikke føre til salg.
   const exampleSlugs = (all ?? []).filter((r) => r.owner_listing).map((r) => r.slug as string);
   const { data: exampleChats } = exampleSlugs.length
@@ -126,6 +134,10 @@ export default async function AdminPage() {
           <div className="mt-4">
             <ForsideMeny row={forsideRad} listings={forsideKort} />
           </div>
+        </section>
+        <section id="besok" className="scroll-mt-24">
+          <h2 className={h2}>Besøk</h2>
+          <BesokOversikt uke={besok(7)} maned={besok(30)} />
         </section>
         <section id="konkurranse" className="scroll-mt-24">
           <h2 className={h2}>Konkurransen</h2>

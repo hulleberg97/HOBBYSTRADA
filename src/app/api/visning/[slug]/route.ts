@@ -1,14 +1,12 @@
 import { NextResponse } from "next/server";
 import { getUser } from "@/lib/auth";
+import { ROBOT } from "@/lib/robot";
 import { adminClient } from "@/lib/supabase-admin";
 
 /**
  * Teller en visning av en annonse. Kalles fra annonsesiden i nettleseren, siden selve siden mellomlagres.
  * Selgerens egne visninger og roboter (søkemotorer, forhåndsvisninger, automatiske tester) telles ikke. Ingenting om den besøkende lagres, bare tallet.
  */
-/** Kjente roboter, forhåndsvisninger og verktøy. Bare nettleserens navn leses, og ingenting lagres. */
-const ROBOT = /bot\b|bot\/|crawl|spider|slurp|headless|lighthouse|pagespeed|facebookexternalhit|whatsapp|preview|monitor|uptime|pingdom|curl|wget|python|node-fetch|axios|go-http/i;
-
 export async function POST(req: Request, { params }: { params: Promise<{ slug: string }> }) {
   const agent = req.headers.get("user-agent") ?? "";
   if (!agent || ROBOT.test(agent)) return NextResponse.json({ ok: true, robot: true });

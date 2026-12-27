@@ -304,3 +304,12 @@ Annonsevelgeren på annonseløft-siden viser to kort i bredden på telefon (før
 - **Konkurransen:** 24.12.2026–30.01.2027 kl. 23.59, trekning 31.01.2027. Siden er ikke lenket fra bunnfeltet; den deles på Instagram.
 - **Bare annonser lagt ut i konkurranseperioden teller** (punkt 5 og 6). Deltakerlisten slettes når vinneren har tatt imot premien (punkt 8).
 - **Deltakeroversikt (bare admin):** avsnittet «Konkurransen» på `/admin` viser alle som har lagt ut kort i perioden, én linje per person (`src/lib/konkurranse.ts`). Den regnes ut fra annonsene hver gang siden åpnes; ingenting lagres. Eierens egne og eksempelannonser er utelatt. Slettede annonser forsvinner fra oversikten.
+
+## Besøksoversikt i admin (27.12.2026, bare på testadressen)
+
+- **Hva:** seksjonen «Besøk» på `/admin` viser besøk, sidevisninger, nye brukere og nye annonser for 7 eller 30 dager, besøk per dag, kilder og sidetyper. Bare eieren ser den.
+- **Kode:** `src/components/TellBesok.tsx` (i `layout.tsx`) sender én telling per side til `src/app/api/besok/route.ts`. Utregningen ligger i `src/lib/besok.ts`, visningen i `src/components/BesokOversikt.tsx`.
+- **Database:** `supabase/024_besok.sql` (**ikke kjørt ennå**, eieren kjører den). Tabellen `besok_dag` har bare summer per dag, sidetype, kilde og telefon/PC. Ingen IP-adresse, id eller klokkeslett. Nettleseren lagrer ingenting.
+- **Telles ikke:** eieren ved innlogging, roboter, `/admin`, oppfrisking som nytt besøk, og retur fra Vipps som nytt besøk. Testadressen teller aldri (samme database): det krever `VERCEL_ENV=production`, eller `TELL_BESOK=1` lokalt.
+- **Merking av lenker:** `?utm_source=instagram&utm_medium=annonse` vises som «Instagram, betalt annonse». Tilsvarende for `facebook`, `tiktok` og `google`.
+- **Før den settes live:** (1) SQL-en må være kjørt, (2) Låvli må gi tekst til personvernerklæringen punkt 2.4 og 9, siden om informasjonskapsler og vinduet «Om informasjonskapsler», som i dag sier at vi ikke bruker analyse, (3) eieren sier «sett live».
