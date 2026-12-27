@@ -316,3 +316,9 @@ Annonsevelgeren på annonseløft-siden viser to kort i bredden på telefon (før
 - **På `testside` ligger samtykket ferdig bygget** (`TELLING_PA = true` i `src/lib/besok.ts`, som styrer spørsmålet, tellingen og knappenavnet i bunnen). Vinduet «Om informasjonskapsler» spør med like Nei- og Ja-knapper. Ingenting leses eller sendes før et ja. Svaret ligger i nettleseren i 12 måneder (`src/lib/samtykke.ts`) og kan endres under «Innstillinger for informasjonskapsler». Summer eldre enn 5 år slettes av den nattlige oppryddingen.
 - **Låvlis tekst** til personvernerklæringen 2.4, 3 (satt inn som 3.12) og 9 er lagt inn ordrett. Kilde: `docs/juridisk/2026-12-27-personvern-besokstelling.md`. I punkt 9 er listen over informasjonskapsler beholdt under teksten, med én innledende setning.
 - **Må avklares med Låvli før live:** (1) teksten i vinduet og avsnittet «Besøkstelling» på siden om informasjonskapsler er våre utkast, (2) 2.4 sier «tre opplysninger», men nettleseren sender fire: også om den besøkende nettopp kom inn på nettsiden, (3) at listen i punkt 9 beholdes. Deretter trengs eierens «sett live».
+
+
+## Knapper til sosiale medier i bunnen (27.12.2026)
+
+- Instagram, TikTok og Facebook vises som runde knapper i bunnen. Adressene ligger i `src/lib/sosiale.ts`; en profil uten adresse vises ikke.
+- Facebook venter på adressen til siden fra eieren (kan ikke bekreftes uten innlogging). Legg den inn i `sosiale.ts` og publiser.
