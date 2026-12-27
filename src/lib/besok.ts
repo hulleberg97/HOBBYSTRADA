@@ -1,8 +1,8 @@
 /** Besøkstall: hvilke sider og kilder som telles, og utregningen til oversikten i admin.
  *  Det lagres bare summer per dag (tabellen besok_dag), aldri noe om den enkelte besøkende. */
 
-/** Av fra 27.12.2026: Låvlis tekst forutsetter at den besøkende har sagt ja, og nettsiden spør ikke ennå. Ikke slå på før samtykket er bygget. */
-export const TELLING_PA: boolean = false;
+/** Slår av og på hele besøkstellingen: spørsmålet, tekstene om den, og selve tellingen. */
+export const TELLING_PA: boolean = true;
 
 export const SIDER = {
   forside: "Forsiden",

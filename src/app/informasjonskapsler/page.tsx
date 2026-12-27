@@ -11,7 +11,7 @@ export default function CookiePage() {
   return (
     <LegalPage
       title="Informasjonskapsler"
-      updated="26. oktober 2026"
+      updated="27. desember 2026"
       sections={[
         {
           title: "Hva vi bruker",
@@ -28,9 +28,19 @@ export default function CookiePage() {
             </>
           ),
         },
+        // UTKAST: dette avsnittet og «Hva vi ikke bruker» er ikke fra Låvli ennå
+        {
+          title: "Besøkstelling",
+          body: (
+            <p>
+              Vi har en enkel besøkstelling som bare brukes hvis du sier ja i vinduet «Om informasjonskapsler». Tellingen setter ingen informasjonskapsler og bruker ingen id. Valget ditt (ja eller
+              nei) lagres i nettleseren din i 12 måneder. Du kan endre det når som helst under «Innstillinger for informasjonskapsler» nederst på siden.
+            </p>
+          ),
+        },
         {
           title: "Hva vi ikke bruker",
-          body: <p>Vi bruker ikke informasjonskapsler for sporing, analyse eller annonser. Derfor har vi ingen samtykkeverktøy. Knappen «Om informasjonskapsler» nederst på siden viser bare denne informasjonen.</p>,
+          body: <p>Vi bruker ikke informasjonskapsler for sporing, analyse eller annonser.</p>,
         },
         {
           title: "Slik sletter du dem",

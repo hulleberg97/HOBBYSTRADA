@@ -123,10 +123,10 @@ export function BesokOversikt({ uke, maned }: { uke: Besokstall | null; maned: B
   return (
     <>
       {!TELLING_PA && (
-        <p className={`mt-3 p-4 text-sm font-medium text-slate-950 ${kort}`}>Tellingen er slått av. Den starter igjen når nettsiden spør besøkende om lov.</p>
+        <p className={`mt-3 p-4 text-sm font-medium text-slate-950 ${kort}`}>Tellingen er slått av.</p>
       )}
       <p className="mt-1 max-w-3xl text-sm text-slate-600">
-        Et besøk er at noen kommer inn på nettsiden. Kommer samme person tilbake senere, telles det på nytt. Dine egne besøk telles ikke når du er innlogget.
+        Vi teller bare dem som har sagt ja til besøkstelling, så det ekte tallet er høyere. Kommer samme person tilbake senere, telles det på nytt. Dine egne besøk telles ikke når du er innlogget.
       </p>
       <div role="group" aria-label="Periode" className="mt-4 flex gap-2">
         {([7, 30] as const).map((n) => (

@@ -30,7 +30,7 @@ export default function PrivacyPage() {
   return (
     <LegalPage
       title="Personvernerklæring for hobbystrada.no"
-      updated="30. oktober 2026"
+      updated="27. desember 2026"
       sections={[
         {
           title: "1. Hvem er ansvarlig",
@@ -73,6 +73,9 @@ export default function PrivacyPage() {
                   "tekniske logger hos driftsleverandørene Supabase og Vercel: IP-adresse, tidspunkt, og hva som ble åpnet eller hentet",
                 ]}
               />
+              <p className="mt-3">
+                {"Besøkstelling: Hvis du har sagt ja til besøkstelling, sender nettleseren din tre opplysninger til vår egen server hver gang du åpner en side: hvilken type side du åpner (for eksempel forsiden), hvor besøket kom fra (for eksempel Instagram eller Google) og om du bruker telefon eller PC. Serveren bruker også nettlesertypen for å holde roboter utenfor tellingen, og sjekker om eieren er logget inn, slik at eierens egne besøk ikke telles. Opplysningene brukes bare til å legge ett besøk til en sum per dag. Vi lagrer ikke IP-adresse, brukerkonto, id eller klokkeslett i tellingen. Har du ikke sagt ja, sendes ingenting til tellingen. Se punkt 3 og 9."}
+              </p>
             </>
           ),
         },
@@ -161,6 +164,15 @@ export default function PrivacyPage() {
                   "Opplysninger: IP-adresse og tekniske logger.",
                   "Grunnlag: berettiget interesse.",
                   "Lagringstid: IP-adresse ved kontaktskjema og rapporter inntil ett døgn. Tekniske logger hos Supabase og Vercel inntil 7 dager.",
+                ]}
+              />
+              <Purpose
+                title="3.12 Besøkstelling"
+                lines={[
+                  "Formål: Vi teller besøk for å se hvor mange som besøker nettsiden, hvilke typer sider som blir åpnet og hvor besøkene kommer fra, slik at vi kan vurdere om annonsene våre virker.",
+                  "Grunnlag: Tellingen skjer bare hvis du har samtykket i vinduet «Om informasjonskapsler», jf. ekomloven § 3-15 og personvernforordningen artikkel 6 nr. 1 bokstav a. Du kan når som helst trekke samtykket tilbake under «Innstillinger for informasjonskapsler» nederst på siden. Det påvirker ikke tellingen som er gjort før du trakk samtykket tilbake.",
+                  "Lagringstid: Opplysningene fra besøket ditt brukes bare i øyeblikket for å øke dagens sum, og lagres ikke i tellingen. Vi lagrer bare summer per dag, som ikke kan knyttes til deg. Vi kan derfor ikke finne fram til, utlevere eller slette opplysninger om ditt besøk i summene. Vi beholder summene så lenge vi har bruk for dem til å sammenligne besøk over tid, og sletter dem senest etter fem år. Valget ditt i vinduet lagres i nettleseren din i 12 måneder. Deretter spør vi på nytt.",
+                  "Mottakere: Summene lagres i vår database hos Supabase, som behandler dem på våre vegne. Vi deler ikke tallene med Google, Meta eller andre til analyse eller annonsering.",
                 ]}
               />
               <p className="mt-4">Der grunnlaget er berettiget interesse, har vi vurdert at interessen vår ikke veier tyngre enn personvernet ditt.</p>
@@ -255,14 +267,12 @@ export default function PrivacyPage() {
           ),
         },
         {
-          title: "9. Informasjonskapsler og lagring i nettleseren",
+          title: "9. Informasjonskapsler og besøkstelling",
           id: "informasjonskapsler",
           body: (
             <>
-              <p>
-                Vi bruker bare det som trengs for at nettsiden skal virke, eller det du selv ber om. Vi bruker ingen informasjonskapsler for reklame, analyse
-                eller sporing.
-              </p>
+              <p>{"Vi bruker ingen informasjonskapsler eller lignende teknologi for reklame eller sporing, og vi deler ikke besøksdata med Google, Meta eller andre. Vi har en enkel besøkstelling som bare brukes hvis du sier ja i vinduet «Om informasjonskapsler». Selve tellingen setter ingen informasjonskapsler og bruker ingen id. Vi lagrer bare valget ditt (ja eller nei) i nettleseren din i 12 måneder. Du kan endre valget når som helst under «Innstillinger for informasjonskapsler» nederst på siden. Les mer i punkt 2.4 og 3 og på siden om informasjonskapsler."}</p>
+              <p className="mt-3">Ellers bruker vi bare det som trengs for at nettsiden skal virke, eller det du selv ber om.</p>
               <List
                 items={[
                   "Innlogging: holder deg innlogget. Slettes når du logger ut, og senest 90 dager etter siste besøk.",
@@ -270,10 +280,6 @@ export default function PrivacyPage() {
                   "Favoritter og lukkede varsler: lagres bare i nettleseren din, ikke hos oss, til du fjerner dem eller tømmer nettleseren.",
                 ]}
               />
-              <p className="mt-3">
-                Vi bruker ikke informasjonskapsler som krever samtykke, og har derfor ikke noe samtykkeverktøy. Knappen «Om informasjonskapsler» nederst på
-                siden viser denne informasjonen.
-              </p>
             </>
           ),
         },

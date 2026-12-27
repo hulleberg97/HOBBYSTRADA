@@ -18,11 +18,10 @@ export async function POST(req: Request) {
   const sted = req.headers.get("sec-fetch-site");
   if (!agent || ROBOT.test(agent) || (sted && sted !== "same-origin")) return nei("robot");
   const b = await req.json().catch(() => null);
-  if (!b || !Object.hasOwn(SIDER, String(b.side)) || !Object.hasOwn(KILDER, String(b.kilde))) return nei("ugyldig");
+  if (!b || !Object.hasOwn(SIDER, String(b.side)) || !Object.hasOwn(KILDER, String(b.kilde)) || !["telefon", "pc"].includes(b.enhet)) return nei("ugyldig");
   const db = adminClient();
   if (!db) return nei("database");
   if (isAdmin(await getUser())) return nei("eier");
-  const enhet = /mobi|android|iphone|ipad/i.test(agent) ? "telefon" : "pc";
-  const { error } = await db.rpc("tell_besok", { p_side: b.side, p_kilde: b.kilde, p_enhet: enhet, p_nytt: b.nytt === true });
+  const { error } = await db.rpc("tell_besok", { p_side: b.side, p_kilde: b.kilde, p_enhet: b.enhet, p_nytt: b.nytt === true });
   return NextResponse.json({ ok: !error });
 }

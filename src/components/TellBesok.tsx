@@ -3,19 +3,22 @@
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { kildeFor, sideFor, type Kilde } from "@/lib/besok";
+import { useSamtykke } from "@/lib/samtykke";
 
-/** Holdes bare i minnet så lenge siden er åpen. Ingenting lagres i nettleseren. */
+/** Holdes bare i minnet så lenge siden er åpen. */
 let forrige: string | null = null;
 let kilde: Kilde = "direkte";
 
 /**
- * Sender én telling for hver side som åpnes: sidetype, kilde (f.eks. «Instagram») og om det er et nytt besøk.
- * Et nytt besøk er når noen kommer inn utenfra. Oppfrisking, tilbakeknappen og retur fra Vipps regnes ikke som nye.
+ * Teller sider som åpnes, bare når den besøkende har sagt ja. Før et ja leses og sendes ingenting.
+ * Sender sidetype, kilde (f.eks. «Instagram»), telefon/PC, og om den besøkende nettopp kom inn på nettsiden.
+ * Oppfrisking, tilbakeknappen og retur fra Vipps regnes ikke som nye besøk.
  */
 export function TellBesok() {
   const sti = usePathname();
+  const ja = useSamtykke() === "ja";
   useEffect(() => {
-    if (navigator.webdriver || sti === forrige) return;
+    if (!ja || navigator.webdriver || sti === forrige) return;
     const forste = forrige === null;
     forrige = sti;
     let nytt = false;
@@ -27,11 +30,13 @@ export function TellBesok() {
       } catch {}
       const internt = vert === location.hostname || /(^|\.)(vipps\.no|vippsmobilepay\.com)$/.test(vert);
       nytt = !internt && (!nav || nav.type === "navigate");
-      if (!internt) kilde = kildeFor(location.search, document.referrer);
+      // Adressen de kom inn på, ikke den de står på nå: noen svarer først etter å ha gått videre
+      if (!internt) kilde = kildeFor(nav ? new URL(nav.name).search : location.search, document.referrer);
     }
     const side = sideFor(sti);
     if (!side) return;
-    fetch("/api/besok", { method: "POST", keepalive: true, headers: { "content-type": "application/json" }, body: JSON.stringify({ side, kilde, nytt }) }).catch(() => {});
-  }, [sti]);
+    const enhet = /mobi|android|iphone|ipad/i.test(navigator.userAgent) ? "telefon" : "pc";
+    fetch("/api/besok", { method: "POST", keepalive: true, headers: { "content-type": "application/json" }, body: JSON.stringify({ side, kilde, enhet, nytt }) }).catch(() => {});
+  }, [sti, ja]);
   return null;
 }

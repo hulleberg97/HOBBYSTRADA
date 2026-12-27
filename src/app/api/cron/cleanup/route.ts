@@ -10,6 +10,7 @@ import { brandedEmail, isPlaceholderEmail, sendEmail } from "@/lib/email";
  * - meldinger, samtaler og henvendelser eldre enn 12 måneder
  * - avviste annonser (med bilder) eldre enn 35 dager (klagefristen er 30 dager), solgte annonser eldre enn 12 måneder
  * - rapporter som er ferdigbehandlet for over 12 måneder siden
+ * - besøkstall (summer per dag) eldre enn 5 år
  * - bilder som ikke lenger hører til en samtale eller annonse
  * - sperrelisten: utestengte Vipps-ID-er eldre enn 2 år
  * - inaktive kontoer: e-postvarsel etter 23 måneder uten innlogging, sletting etter 24
@@ -40,6 +41,8 @@ export async function GET(req: Request) {
   );
   await del("contact_messages", db.from("contact_messages").delete({ count: "exact" }).lt("created_at", months(12)));
   await del("reports", db.from("reports").delete({ count: "exact" }).eq("handled", true).lt("created_at", months(12)));
+
+  await del("besok_dag", db.from("besok_dag").delete({ count: "exact" }).lt("dag", days(5 * 365).slice(0, 10)));
 
   // Avviste annonser slettes etter 35 dager (klagefristen er 30 dager), men ikke mens en klage er under behandling (complaint_at satt, complaint_resolved_at tom)
   const klageFilter = "complaint_at.is.null,complaint_resolved_at.not.is.null";
