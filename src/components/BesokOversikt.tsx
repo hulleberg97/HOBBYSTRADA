@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import type { Besokstall } from "@/lib/besok";
+import { TELLING_PA, type Besokstall } from "@/lib/besok";
 
 const tall = (n: number) => n.toLocaleString("nb-NO");
 const dagKort = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString("nb-NO", { day: "numeric", month: "short", timeZone: "UTC" });
@@ -122,6 +122,9 @@ export function BesokOversikt({ uke, maned }: { uke: Besokstall | null; maned: B
   if (!t) return <p className={`mt-3 p-6 text-sm text-slate-600 ${kort}`}>Tellingen er ikke satt opp i databasen ennå. Kjør SQL-en «024_besok» i Supabase.</p>;
   return (
     <>
+      {!TELLING_PA && (
+        <p className={`mt-3 p-4 text-sm font-medium text-slate-950 ${kort}`}>Tellingen er slått av. Den starter igjen når nettsiden spør besøkende om lov.</p>
+      )}
       <p className="mt-1 max-w-3xl text-sm text-slate-600">
         Et besøk er at noen kommer inn på nettsiden. Kommer samme person tilbake senere, telles det på nytt. Dine egne besøk telles ikke når du er innlogget.
       </p>
@@ -145,7 +148,7 @@ export function BesokOversikt({ uke, maned }: { uke: Besokstall | null; maned: B
         <Tall navn="Nye annonser" verdi={t.denne.annonser} forrige={t.forrige?.annonser} dager={dager} />
       </dl>
       {!t.siden ? (
-        <p className={`mt-3 p-6 text-sm text-slate-600 ${kort}`}>Ingen besøk er telt ennå. Tallene kommer når tellingen er satt live på hobbystrada.no.</p>
+        <p className={`mt-3 p-6 text-sm text-slate-600 ${kort}`}>Ingen besøk er telt ennå.</p>
       ) : (
         <>
           <div className="mt-3">

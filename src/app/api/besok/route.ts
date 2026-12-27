@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getUser, isAdmin } from "@/lib/auth";
-import { KILDER, SIDER } from "@/lib/besok";
+import { KILDER, SIDER, TELLING_PA } from "@/lib/besok";
 import { ROBOT } from "@/lib/robot";
 import { adminClient } from "@/lib/supabase-admin";
 
@@ -9,7 +9,7 @@ import { adminClient } from "@/lib/supabase-admin";
  * Ingen IP-adresse, ingen bruker, ingen id. Eierens egne besøk og roboter telles ikke.
  * Testadressen deler database med den ekte siden, så det telles bare på den ekte (eller lokalt med TELL_BESOK=1).
  */
-const TELLER = process.env.VERCEL_ENV === "production" || process.env.TELL_BESOK === "1";
+const TELLER = TELLING_PA && (process.env.VERCEL_ENV === "production" || process.env.TELL_BESOK === "1");
 
 export async function POST(req: Request) {
   const nei = (hvorfor: string) => NextResponse.json({ ok: false, hvorfor });

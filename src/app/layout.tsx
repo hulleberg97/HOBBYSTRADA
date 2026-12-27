@@ -5,6 +5,7 @@ import { Footer } from "@/components/Footer";
 import { CookieConsent } from "@/components/CookieConsent";
 import { BunnMeny } from "@/components/BunnMeny";
 import { TellBesok } from "@/components/TellBesok";
+import { TELLING_PA } from "@/lib/besok";
 import { BUNNMENY } from "@/lib/telefon-oppsett";
 import { hiddenFromSearch } from "@/lib/private";
 
@@ -35,7 +36,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Footer />
         {BUNNMENY && <BunnMeny />}
         <CookieConsent />
-        <TellBesok />
+        {TELLING_PA && <TellBesok />}
       </body>
     </html>
   );
