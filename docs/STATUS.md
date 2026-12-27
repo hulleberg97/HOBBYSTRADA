@@ -314,3 +314,8 @@ Annonsevelgeren på annonseløft-siden viser to kort i bredden på telefon (før
 - **Merking av lenker:** `?utm_source=instagram&utm_medium=annonse` vises som «Instagram, betalt annonse». Tilsvarende for `facebook`, `tiktok` og `google`.
 - **Live, men tellingen er AV (27.12.2026).** Den ble satt live samme dag og slått av igjen (`TELLING_PA = false` i `src/lib/besok.ts`, stopper både nettleseren og serveren), fordi Låvlis tekst til personvernerklæringen punkt 2.4 forutsetter samtykke («Hvis du har sagt ja til besøkstelling»). Teksten ligger i `docs/juridisk/2026-12-27-personvern-besokstelling.md` og er **ikke** lagt inn på siden ennå.
 - **Gjenstår før den slås på:** (1) resten av tekstene fra Låvli (punkt 2.4, 3 og 9 er mottatt): siden om informasjonskapsler, vinduet «Om informasjonskapsler», og spørsmålet med ja- og nei-knapp, (2) bygge samtykket: ingenting sendes før ja, nei er like lett som ja, valget kan endres, (3) nettleseren sender også om besøket er nytt, og telefon/PC leses i dag av serveren fra nettlesertypen. Koden eller teksten må stemme overens, (4) eieren sier «sett live».
+
+## Knapper til sosiale medier i bunnen (27.12.2026)
+
+- Instagram, TikTok og Facebook vises som runde knapper i bunnen. Adressene ligger i `src/lib/sosiale.ts`; en profil uten adresse vises ikke.
+- Facebook venter på adressen til siden fra eieren (kan ikke bekreftes uten innlogging). Legg den inn i `sosiale.ts` og publiser.

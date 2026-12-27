@@ -1,8 +1,21 @@
 import Link from "next/link";
 import { LOGO_NY, LOGO_NY_LIGGENDE_HVIT, LOGO_NY_FORHOLD } from "@/lib/logo-ny";
 import { CookieButton } from "./CookieConsent";
+import { SOSIALE } from "@/lib/sosiale";
 import { AccountLinks } from "./AccountLinks";
 import { GUIDER_LIVE } from "@/lib/guider";
+
+const IKON = {
+  Instagram: (
+    <>
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="0.9" fill="currentColor" stroke="none" />
+    </>
+  ),
+  TikTok: <path d="M21 7.9v4a9.9 9.9 0 0 1-5-1.9v4.5a6.5 6.5 0 1 1-8-6.3v4.3a2.5 2.5 0 1 0 4 2V3h4.1A6 6 0 0 0 21 7.9z" />,
+  Facebook: <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />,
+};
 
 const COLS = [
   {
@@ -52,19 +65,25 @@ export function Footer() {
               )}
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/60">Annonser for fotballkort i Norge. Kjøper og selger gjør avtalen direkte.</p>
-            <a
-              href="https://www.instagram.com/hobbystrada"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="HOBBYSTRADA på Instagram"
-              className="mt-5 inline-flex h-10 w-10 items-center justify-center rounded-full ring-1 ring-white/20 text-white/70 transition hover:bg-white/10 hover:text-white"
-            >
-              <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <rect x="3" y="3" width="18" height="18" rx="5" />
-                <circle cx="12" cy="12" r="4" />
-                <circle cx="17.5" cy="6.5" r="0.9" fill="currentColor" stroke="none" />
-              </svg>
-            </a>
+            <div className="mt-5 flex gap-3">
+              {SOSIALE.map(
+                ({ navn, href }) =>
+                  href && (
+                    <a
+                      key={navn}
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`HOBBYSTRADA på ${navn}`}
+                      className="inline-flex h-10 w-10 items-center justify-center rounded-full ring-1 ring-white/20 text-white/70 transition hover:bg-white/10 hover:text-white"
+                    >
+                      <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        {IKON[navn]}
+                      </svg>
+                    </a>
+                  ),
+              )}
+            </div>
           </div>
           <div className="fot-kol columns-2 gap-8 sm:grid sm:grid-cols-3 [&>div]:mb-8 [&>div]:break-inside-avoid sm:[&>div]:mb-0">
             {COLS.map((c) => (
