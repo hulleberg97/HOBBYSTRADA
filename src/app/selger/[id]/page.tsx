@@ -1,3 +1,4 @@
+import { examplesLast } from "@/lib/filters";
 import { Eyebrow } from "@/components/ui";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -75,7 +76,11 @@ export default async function SellerPage({ params }: Props) {
       </section>
       <div className="mx-auto max-w-[1320px] space-y-14 px-4 pb-24 pt-10 sm:px-6 lg:px-8">
         {examples.length > 0 && (
-          <p className="rounded-2xl bg-slate-900 px-5 py-4 text-sm text-white">Annonsene her er eksempelannonser fra HOBBYSTRADA. De er ikke til salgs.</p>
+          <p className="rounded-2xl bg-slate-900 px-5 py-4 text-sm text-white">
+            {onlyExamples
+              ? "Annonsene her er eksempelannonser fra HOBBYSTRADA. De er ikke til salgs."
+              : "Kortene som er merket «Eksempelannonse», er ikke til salgs. De andre kortene er til salgs."}
+          </p>
         )}
         <section>
           <h2 className="font-heading text-xl font-bold tracking-tight text-slate-950">
@@ -83,7 +88,7 @@ export default async function SellerPage({ params }: Props) {
           </h2>
           {active.length ? (
             <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-5 md:grid-cols-3 lg:grid-cols-4">
-              {active.map((l) => (
+              {examplesLast(active).map((l) => (
                 <ListingCard key={l.slug} listing={l} variant="market" />
               ))}
             </div>

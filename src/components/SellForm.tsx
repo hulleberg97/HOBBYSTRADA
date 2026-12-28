@@ -107,8 +107,7 @@ function PhotoSlot({
   );
 }
 
-/** owner: innehaveren av HOBBYSTRADA legger ut, og privat-avkryssingen vises ikke. */
-export function SellForm({ user, owner = false }: { user: { name: string; email: string; location?: string } | null; owner?: boolean }) {
+export function SellForm({ user }: { user: { name: string; email: string; location?: string } | null }) {
   const [v, setV] = useState({
     player: "",
     set: "",
@@ -653,12 +652,10 @@ export function SellForm({ user, owner = false }: { user: { name: string; email:
               beskjed på e-post.
             </p>
           )}
-          {owner ? null : (
-            <label className="mt-5 flex cursor-pointer items-start gap-3 text-sm text-muted-foreground">
-              <input type="checkbox" name="privat" required autoComplete="off" className="mt-0.5 h-4 w-4 shrink-0 accent-brand" />
-              <span>Jeg selger som privatperson og ikke som ledd i næringsvirksomhet.</span>
-            </label>
-          )}
+          <label className="mt-5 flex cursor-pointer items-start gap-3 text-sm text-muted-foreground">
+            <input type="checkbox" name="privat" required autoComplete="off" className="mt-0.5 h-4 w-4 shrink-0 accent-brand" />
+            <span>Jeg selger som privatperson og ikke som ledd i næringsvirksomhet.</span>
+          </label>
           <label className="mt-3 flex cursor-pointer items-start gap-3 text-sm text-muted-foreground">
             <input type="checkbox" name="confirm" required className="mt-0.5 h-4 w-4 shrink-0 accent-brand" />
             <span>

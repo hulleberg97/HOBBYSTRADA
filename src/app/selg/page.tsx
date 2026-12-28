@@ -3,7 +3,7 @@ import Link from "next/link";
 import { PageHeader } from "@/components/ui";
 import { SellForm } from "@/components/SellForm";
 import { SellGuide } from "@/components/SellGuide";
-import { getUser, getVerification, isAdmin } from "@/lib/auth";
+import { getUser, getVerification } from "@/lib/auth";
 import { hasVippsLogin } from "@/lib/vipps-login";
 import { VippsButton } from "@/components/VerifiedBadge";
 
@@ -54,7 +54,7 @@ export default async function SellPage() {
             </p>
           </div>
         ) : (
-          <SellForm user={user ? { name: user.name, email: user.email, location: user.location } : null} owner={isAdmin(user)} />
+          <SellForm user={user ? { name: user.name, email: user.email, location: user.location } : null} />
         )}
       </section>
       {/* Veiledningen vises til den som ikke er klar til å legge ut ennå, ikke over skjemaet */}

@@ -31,6 +31,8 @@ export const KILDER = {
   annet: "Andre nettsider",
 } as const;
 export type Kilde = keyof typeof KILDER;
+/** Disse står alltid i tabellen, også med 0 besøk. De andre vises bare når de har tall. */
+const ALLTID: readonly string[] = ["instagram", "facebook", "tiktok", "google"];
 
 /** Hvilken gruppe en side hører til, eller null for sider som ikke telles (admin). */
 export function sideFor(sti: string): Side | null {
@@ -117,10 +119,11 @@ export function regnBesok(rader: BesokRad[], brukere: string[], annonser: string
     kilder: Object.entries(KILDER)
       .map(([k, navn]) => {
         const r = na_.filter((x) => x.kilde === k);
-        return { navn, besok: sum(r, "besok"), selg: sum(r.filter((x) => x.side === "selg"), "visninger") };
+        return { k, navn, besok: sum(r, "besok"), selg: sum(r.filter((x) => x.side === "selg"), "visninger") };
       })
-      .filter((k) => k.besok || k.selg)
-      .sort((a, b) => b.besok - a.besok),
+      .filter((x) => x.besok || x.selg || ALLTID.includes(x.k))
+      .sort((a, b) => b.besok - a.besok)
+      .map(({ navn, besok, selg }) => ({ navn, besok, selg })),
     sider: Object.entries(SIDER)
       .map(([k, navn]) => ({ navn, visninger: sum(na_.filter((x) => x.side === k), "visninger") }))
       .filter((s) => s.visninger)
