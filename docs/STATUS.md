@@ -322,3 +322,10 @@ Annonsevelgeren på annonseløft-siden viser to kort i bredden på telefon (før
 
 - Instagram, TikTok og Facebook vises som runde knapper i bunnen. Adressene ligger i `src/lib/sosiale.ts`; en profil uten adresse vises ikke.
 - Alle tre er live. Facebook-siden fikk brukernavnet `hobbystrada` 27.12.2026 (side-id 61597819485051).
+
+## Konkurransen deles også på Facebook og TikTok (28.12.2026)
+
+- Vilkårene på `/konkurranse` er endret i punkt 1, 6, 8 og 10 etter Låvlis tekst av 28.12.2026, ordrett. Reglene for å delta er uendret: man deltar bare ved å legge ut et kort på Hobbystrada.
+- Vinnerens fornavn kan bare deles på Facebook og TikTok hvis vinneren har samtykket. Endringer i konkurransen skal kunngjøres på alle tre profilene og i vilkårene, med dato.
+- «Kampbrukt draktbit» er kontrollert av eieren: «Match-worn memorabilia» står på forsiden av kortet.
+- Ingen betalte annonser med filmer eller bilder som viser kort av kjente personer før eieren har avklart det (Låvli 28.12.2026).
