@@ -334,3 +334,9 @@ Annonsevelgeren på annonseløft-siden viser to kort i bredden på telefon (før
 - De gamle eksempelannonsene beholder merket og er fortsatt ikke til salgs. Skal en ny eksempelannonse lages, må `owner_listing` settes i databasen.
 - Eierens konto er fortsatt utenfor trekningen (`finnDeltakere` hopper over admin-kontoen). Husstanden må eieren holde utenfor selv.
 - Råd fra Låvli: ikke velg egne kort til forsiden, ikke gi dem gratis annonseløft, og ta betaling på privat Vipps.
+
+## E-post som havner i søppelpost (28.12.2026)
+
+- Kontrollert: SPF, DKIM (`default._domainkey`) og DMARC (p=none) finnes i DNS, og serveren var ikke på de svartelistene som svarte. Trolig årsak er nytt domene med lite sending. Ikke bekreftet med «Vis original» fra en e-post som havnet i søppelpost.
+- Alle automatiske e-poster har `Auto-Submitted: auto-generated`. Bare varsler om lagrede søk har avmelding (`List-Unsubscribe` med ett klikk, og lenke nederst til `/avmeld`). Avmelding sletter søket. Bare POST til `/api/avmeld` endrer noe.
+- Kvitteringen etter innsendt annonse ber selgeren sjekke søppelpost. Vises ikke for kontoer uten bekreftet e-post.

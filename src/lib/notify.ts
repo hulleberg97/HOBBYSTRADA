@@ -21,7 +21,8 @@ export async function notifySavedSearches(db: SupabaseClient, listingId: string)
     const sent = await sendEmail({
       to: s.email,
       subject: `Nytt kort: ${listing.title}`,
-      text: `Et nytt kort passer søket ditt «${s.label}»:\n\n${listing.title}\n${kr(listing.price)}\n${site}/annonse/${listing.slug}\n\nSe alle treff: ${site}/marked?${s.query}\n\nDu får denne e-posten fordi du har slått på varsler. Slå dem av på ${site}/account`,
+      text: `Et nytt kort passer søket ditt «${s.label}»:\n\n${listing.title}\n${kr(listing.price)}\n${site}/annonse/${listing.slug}\n\nSe alle treff: ${site}/marked?${s.query}\n\nDu får denne e-posten fordi du har slått på varsler. Slå av dette varselet: ${site}/avmeld?id=${s.id}`,
+      avmeld: `${site}/api/avmeld?id=${s.id}`,
       html: brandedEmail({
         title: "Nytt kort som passer søket ditt",
         intro: `Et nytt kort passer søket ditt «${s.label}».`,
@@ -29,7 +30,8 @@ export async function notifySavedSearches(db: SupabaseClient, listingId: string)
         button: "Se kortet",
         url: `${site}/annonse/${listing.slug}`,
         outro: `Se alle treff på søket: ${site}/marked?${s.query}`,
-        reason: "Du får denne e-posten fordi du har slått på varsler for et søk. Slå dem av under Min side.",
+        reason: "Du får denne e-posten fordi du har slått på varsler for et søk.",
+        avmeld: `${site}/avmeld?id=${s.id}`,
       }),
     });
     if (sent) await db.from("saved_searches").update({ last_sent_at: new Date().toISOString() }).eq("id", s.id);

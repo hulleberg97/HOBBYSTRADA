@@ -1,7 +1,7 @@
 import nodemailer, { type Transporter } from "nodemailer";
 
 export type Attachment = { filename: string; content: Buffer; contentType: string };
-type Mail = { to: string; subject: string; text: string; html?: string; replyTo?: string; attachments?: Attachment[] };
+type Mail = { to: string; subject: string; text: string; html?: string; replyTo?: string; attachments?: Attachment[]; avmeld?: string };
 
 const from = () => process.env.EMAIL_FROM ?? "HOBBYSTRADA <post@hobbystrada.no>";
 
@@ -16,13 +16,22 @@ function smtp() {
   return transport;
 }
 
+/**
+ * Auto-Submitted sier at e-posten er en automatisk beskjed (RFC 3834). avmeld gir avmeldingsknapp i Gmail, Apple Mail og flere,
+ * og brukes bare for varsler man kan slå av, ikke for beskjeder om egne annonser og samtaler.
+ */
+const hoder = (avmeld?: string) => ({
+  "Auto-Submitted": "auto-generated",
+  ...(avmeld ? { "List-Unsubscribe": `<${avmeld}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" } : {}),
+});
+
 /** Sender e-post via SMTP (Domene AS). Returnerer false hvis e-post ikke er satt opp eller sendingen feilet. */
-export async function sendEmail({ to, subject, text, html, replyTo, attachments }: Mail) {
+export async function sendEmail({ to, subject, text, html, replyTo, attachments, avmeld }: Mail) {
   if (isPlaceholderEmail(to)) return false;
   const mailer = smtp();
   if (mailer) {
     try {
-      await mailer.sendMail({ from: from(), to, subject, text, html, replyTo, attachments });
+      await mailer.sendMail({ from: from(), to, subject, text, html, replyTo, attachments, headers: hoder(avmeld) });
       return true;
     } catch (e) {
       console.error("E-post feilet", e);
@@ -54,6 +63,7 @@ export function brandedEmail({
   url,
   outro,
   reason = "Du får denne e-posten fordi du har en konto på HOBBYSTRADA.",
+  avmeld,
 }: {
   title: string;
   intro: string;
@@ -64,6 +74,8 @@ export function brandedEmail({
   url?: string;
   outro: string;
   reason?: string;
+  /** Adressen til siden der varselet slås av. */
+  avmeld?: string;
 }) {
   const site = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.hobbystrada.no";
   const font = "'Suisse Intl','Helvetica Neue',Arial,sans-serif";
@@ -105,7 +117,7 @@ export function brandedEmail({
       <tr><td align="center" style="padding:22px 16px 0;font-family:${font};font-size:12px;line-height:1.6;color:#525769">
         <a href="${site}" style="color:#13151B;font-weight:600;text-decoration:none;letter-spacing:.06em">HOBBYSTRADA</a><br>
         Fotballkort fra samlere<br>
-        ${esc(reason)}
+        ${esc(reason)}${avmeld ? `<br><a href="${esc(avmeld)}" style="color:#525769;text-decoration:underline">Slå av dette varselet</a>` : ""}
       </td></tr>
     </table>
   </td></tr>

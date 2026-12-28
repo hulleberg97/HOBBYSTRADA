@@ -256,6 +256,12 @@ export function SellForm({ user }: { user: { name: string; email: string; locati
         <p className="mt-2 text-sm leading-relaxed text-slate-600">
           Vi går raskt gjennom den, og den dukker opp i markedet så snart den er godkjent. Du ser statusen på Min side.
         </p>
+        {/* Kontoer uten bekreftet e-post fra Vipps får ikke e-post (isPlaceholderEmail i lib/email.ts) */}
+        {user && !user.email.endsWith("@brukere.hobbystrada.no") && (
+          <p className="mt-3 text-sm leading-relaxed text-slate-600">
+            Vi sender deg også en e-post når vi har sett på den. Finner du den ikke, kan du sjekke søppelpost og trykke «Ikke søppelpost».
+          </p>
+        )}
         <div className="mt-6 grid gap-2 sm:grid-cols-2">
           <Link href="/account" className={btnPrimary}>
             Se annonsene mine
