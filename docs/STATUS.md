@@ -327,3 +327,10 @@ Annonsevelgeren på annonseløft-siden viser to kort i bredden på telefon (før
 - Samme dag er et avsnitt om samtykke og en ny setning lagt til i punkt 8, og en endringslogg («Endringer 28. desember 2026») nederst. Ordrett fra Låvli.
 - «Kampbrukt draktbit» er kontrollert av eieren: «Match-worn memorabilia» står på forsiden av kortet.
 - Ingen betalte annonser med filmer eller bilder som viser kort av kjente personer før eieren har avklart det (Låvli 28.12.2026).
+
+## Eieren selger egne kort som privatperson (28.12.2026)
+
+- Nye annonser fra eierens konto er vanlige, private annonser: `owner_listing` settes alltid til `false`, og eieren krysser av for «Jeg selger som privatperson» som alle andre. Testet med oppdiktet eierkonto.
+- De gamle eksempelannonsene beholder merket og er fortsatt ikke til salgs. Skal en ny eksempelannonse lages, må `owner_listing` settes i databasen.
+- Eierens konto er fortsatt utenfor trekningen (`finnDeltakere` hopper over admin-kontoen). Husstanden må eieren holde utenfor selv.
+- Råd fra Låvli: ikke velg egne kort til forsiden, ikke gi dem gratis annonseløft, og ta betaling på privat Vipps.

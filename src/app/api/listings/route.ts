@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getUser, getVerification, isAdmin } from "@/lib/auth";
+import { getUser, getVerification } from "@/lib/auth";
 import { hasVippsLogin } from "@/lib/vipps-login";
 import { adminClient } from "@/lib/supabase-admin";
 import { slugify } from "@/lib/format";
@@ -53,8 +53,8 @@ export async function POST(req: Request) {
   if (!player || !set || !price || price < 1 || !username || !location || !email || !name || !f.get("confirm")) {
     return NextResponse.json({ error: "Fyll inn alle feltene som er merket med *." }, { status: 400 });
   }
-  // Innehaveren selger som foretak og krysser ikke av for privatperson
-  if (!isAdmin(user) && !f.get("privat")) return NextResponse.json({ error: "Bekreft at du selger som privatperson." }, { status: 400 });
+  // Gjelder alle, også eieren av HOBBYSTRADA: egne kort selges privat (eieren 28.12.2026)
+  if (!f.get("privat")) return NextResponse.json({ error: "Bekreft at du selger som privatperson." }, { status: 400 });
 
   const files = [f.get("front"), f.get("back"), ...f.getAll("extra")].filter((x): x is File => x instanceof File && x.size > 0).slice(0, 6);
   if (!(f.get("front") instanceof File)) return NextResponse.json({ error: "Legg til et bilde av forsiden." }, { status: 400 });
@@ -123,8 +123,7 @@ export async function POST(req: Request) {
   const full: Record<string, unknown> = {
     ...row,
     seller_verified: Boolean(verified),
-    // Annonser fra innehaveren merkes, og kan verken løftes eller festes
-    owner_listing: isAdmin(user), // administratorens annonser er eksempelannonser
+    owner_listing: false, // Nye annonser er aldri eksempelannonser, heller ikke eierens. De gamle eksempelannonsene beholder merket i databasen.
     private_seller_at: new Date().toISOString(),
   };
   // Kolonner som kommer med senere SQL-filer (004_vipps.sql, 016_innehaver.sql): mangler en, lagres annonsen uten den.
