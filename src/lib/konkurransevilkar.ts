@@ -2,7 +2,7 @@ import { COMPANY } from "./company";
 
 /** Konkurransevilkårene er Låvlis tekst av 24. desember 2026, lagt inn ordrett, med ett unntak: overskriften er rettet av eieren samme dag,
  *  fordi premien er et kort og ikke en draktbit. Endringer skal ellers komme fra Låvli.
- *  Punkt 1, andre avsnitt, er Låvlis tekst av 28. desember 2026 (Facebook og TikTok i tillegg til Instagram).
+ *  Punkt 1, andre avsnitt, og punkt 6, siste avsnitt, er Låvlis tekst av 28. desember 2026 (Facebook og TikTok i tillegg til Instagram).
  *  Et avsnitt er en streng. Lenker skrives [tekst](/sti). */
 export const KONKURRANSE_TITTEL = "Konkurransevilkår – Vinn et signert Haaland-kort med kampbrukt draktbit";
 export const KONKURRANSE_UPDATED = "28. desember 2026";
@@ -46,7 +46,7 @@ export const KONKURRANSEVILKAR: { title: string; blocks: string[] }[] = [
     blocks: [
       "Vinneren trekkes tilfeldig blant alle deltakere med minst én gyldig annonse i konkurranseperioden.",
       "Vinneren varsles via kontaktinformasjonen som er registrert på brukerkontoen på Hobbystrada. Vinneren må svare innen 7 dager etter varselet. Svarer vinneren ikke innen fristen, eller viser det seg at vinneren ikke oppfyller vilkårene, trekkes en ny vinner på samme måte.",
-      "Vinnerens fornavn, slik det vises på annonsene på Hobbystrada, offentliggjøres på Hobbystradas Instagram-profil etter trekningen.",
+      "Vinnerens fornavn, slik det vises på annonsene på Hobbystrada, offentliggjøres på Hobbystradas profil på Instagram etter trekningen. Hvis vinneren samtykker, offentliggjøres fornavnet også på Hobbystradas profiler på Facebook og TikTok.",
     ],
   },
   {
