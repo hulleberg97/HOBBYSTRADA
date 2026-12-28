@@ -61,7 +61,8 @@ export const KONKURRANSEVILKAR: { title: string; blocks: string[] }[] = [
       "Hobbystrada Ulleberg er behandlingsansvarlig for personopplysninger som behandles i konkurransen.",
       "For å gjennomføre trekningen bruker vi opplysninger vi allerede har om deg fra kontoen og annonsene dine: navn, e-post og hvilke annonser du har lagt ut i konkurranseperioden. For vinneren behandler vi i tillegg leveringsadressen vinneren oppgir, og fornavnet som offentliggjøres etter punkt 6.",
       "Opplysningene brukes bare til å gjennomføre trekningen, kontakte og offentliggjøre vinneren, sende premien og dokumentere at premien er delt ut. De brukes ikke til markedsføring. Grunnlaget for behandlingen er avtale, det vil si at du deltar i konkurransen på disse vilkårene (personvernforordningen artikkel 6 nr. 1 bokstav b).",
-      "Listen over deltakere slettes når vinneren har tatt imot premien. Opplysninger om vinneren og dokumentasjon på at premien er sendt, slettes 12 måneder etter at premien er sendt. Opplysningene deles ikke med andre enn fraktleverandøren som leverer premien.",
+      "Offentliggjøring av fornavnet på Facebook og TikTok skjer bare med vinnerens samtykke (personvernforordningen artikkel 6 nr. 1 bokstav a), og samtykket kan trekkes tilbake når som helst.",
+      "Listen over deltakere slettes når vinneren har tatt imot premien. Opplysninger om vinneren og dokumentasjon på at premien er sendt, slettes 12 måneder etter at premien er sendt. Bortsett fra fornavnet som offentliggjøres etter punkt 6, deles opplysningene ikke med andre enn fraktleverandøren som leverer premien.",
       `Du har rett til innsyn, retting, sletting, begrensning av behandlingen og dataportabilitet, og du kan klage til Datatilsynet. Skriv til ${COMPANY.email} for å bruke rettighetene dine. [Personvernerklæringen](/personvern) på hobbystrada.no gjelder i tillegg.`,
     ],
   },
@@ -71,6 +72,12 @@ export const KONKURRANSEVILKAR: { title: string; blocks: string[] }[] = [
     blocks: [
       "Hobbystrada kan avlyse eller endre konkurransen dersom det oppstår forhold utenfor Hobbystradas kontroll, for eksempel tekniske feil eller misbruk. Endringer skal ikke stille deltakerne dårligere, og de kunngjøres på Hobbystradas profiler på Instagram, Facebook og TikTok og her i vilkårene, med dato for endringen.",
       `Spørsmål om konkurransen kan sendes til ${COMPANY.email}, via [kontaktskjemaet](/kontakt) på hobbystrada.no eller som direktemelding på Instagram.`,
+    ],
+  },
+  {
+    title: "Endringer 28. desember 2026",
+    blocks: [
+      "Konkurransen deles nå også på Facebook og TikTok. Punkt 1: Lagt til at konkurransen ikke er tilknyttet Instagram, Facebook, Meta eller TikTok, og at deltakerne fritar dem for ansvar. Punkt 6 og 8: Vinnerens fornavn offentliggjøres på Facebook og TikTok bare med vinnerens samtykke. Punkt 10: Endringer kunngjøres på Instagram, Facebook og TikTok og her i vilkårene. Reglene for å delta er ikke endret.",
     ],
   },
 ];
