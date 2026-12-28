@@ -324,5 +324,6 @@ Annonsevelgeren på annonseløft-siden viser to kort i bredden på telefon (før
 
 - Vilkårene på `/konkurranse` er endret i punkt 1, 6, 8 og 10 etter Låvlis tekst av 28.12.2026, ordrett. Reglene for å delta er uendret: man deltar bare ved å legge ut et kort på Hobbystrada.
 - Vinnerens fornavn kan bare deles på Facebook og TikTok hvis vinneren har samtykket. Endringer i konkurransen skal kunngjøres på alle tre profilene og i vilkårene, med dato.
+- Samme dag er et avsnitt om samtykke og en ny setning lagt til i punkt 8, og en endringslogg («Endringer 28. desember 2026») nederst. Ordrett fra Låvli.
 - «Kampbrukt draktbit» er kontrollert av eieren: «Match-worn memorabilia» står på forsiden av kortet.
 - Ingen betalte annonser med filmer eller bilder som viser kort av kjente personer før eieren har avklart det (Låvli 28.12.2026).
