@@ -2,16 +2,17 @@ import { COMPANY } from "./company";
 
 /** Konkurransevilkårene er Låvlis tekst av 24. desember 2026, lagt inn ordrett, med ett unntak: overskriften er rettet av eieren samme dag,
  *  fordi premien er et kort og ikke en draktbit. Endringer skal ellers komme fra Låvli.
+ *  Punkt 1, andre avsnitt, er Låvlis tekst av 28. desember 2026 (Facebook og TikTok i tillegg til Instagram).
  *  Et avsnitt er en streng. Lenker skrives [tekst](/sti). */
 export const KONKURRANSE_TITTEL = "Konkurransevilkår – Vinn et signert Haaland-kort med kampbrukt draktbit";
-export const KONKURRANSE_UPDATED = "24. desember 2026";
+export const KONKURRANSE_UPDATED = "28. desember 2026";
 
 export const KONKURRANSEVILKAR: { title: string; blocks: string[] }[] = [
   {
     title: "1. Arrangør",
     blocks: [
       `Konkurransen arrangeres av Hobbystrada Ulleberg, org.nr. ${COMPANY.orgnr}, ${COMPANY.street}, ${COMPANY.postal}, e-post ${COMPANY.email} («Hobbystrada»).`,
-      "Konkurransen er ikke sponset, støttet eller administrert av Instagram eller Meta, og Instagram og Meta har ikke noe ansvar for konkurransen.",
+      "Konkurransen deles på Instagram, Facebook og TikTok, men du deltar bare på Hobbystrada, slik punkt 5 beskriver. Konkurransen er ikke sponset, støttet eller administrert av, eller tilknyttet, Instagram, Facebook, Meta eller TikTok. Ved å delta bekrefter du dette, og du fritar dem for ethvert ansvar knyttet til konkurransen. Konkurransen har heller ingen tilknytning til Erling Braut Haaland eller kortprodusenten, og er ikke godkjent av dem.",
     ],
   },
   {
