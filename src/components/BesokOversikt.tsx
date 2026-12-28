@@ -158,6 +158,7 @@ export function BesokOversikt({ uke, maned }: { uke: Besokstall | null; maned: B
             <section className={`${kort} p-4 sm:p-5`}>
               <h3 className="font-semibold text-slate-950">Hvor de kommer fra</h3>
               <Tabell navn="Kilder" kolonner={["Kilde", "Besøk", "Åpnet «Legg ut kort»"]} rader={t.kilder.map((k) => [k.navn, k.besok, k.selg])} />
+              {!TELLING_PA && <p className="mt-3 text-sm text-slate-600">0 betyr ikke at ingen kom derfra. Besøk telles ikke mens tellingen er av.</p>}
             </section>
             <section className={`${kort} p-4 sm:p-5`}>
               <h3 className="font-semibold text-slate-950">Hva de ser på</h3>
